@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T00:54:24.863699",
+  "generated_at": "2026-11-29T08:06:38.226657",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1373,8 +1373,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-11-29T00:54:24.863699",
-      "last_successful_fetch_at": "2026-11-29T00:54:24.863699"
+      "last_checked_at": "2026-11-29T08:06:38.226657",
+      "last_successful_fetch_at": "2026-11-29T08:06:38.226657"
     },
     "design": {
       "status": "stale",
@@ -1555,7 +1555,7 @@
         }
       ],
       "method": "http",
-      "last_checked_at": "2026-11-29T00:54:24.863699",
+      "last_checked_at": "2026-11-29T08:06:38.226657",
       "last_successful_fetch_at": "2026-11-23T13:51:58.816390",
       "error": "design: status=error (Design Arena: solo 0 filas parseadas)",
       "stale_since": "2026-11-24T01:21:10.085662"
@@ -1884,7 +1884,7 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-11-29T00:54:24.863699",
+      "last_checked_at": "2026-11-29T08:06:38.226657",
       "last_successful_fetch_at": null
     },
     "github": {
@@ -2240,7 +2240,7 @@
           "created_at": "2026-11-24T11:12:23Z"
         }
       ],
-      "last_checked_at": "2026-11-29T00:54:24.863699",
+      "last_checked_at": "2026-11-29T08:06:38.226657",
       "last_successful_fetch_at": "2026-11-24T21:41:03.616296",
       "error": "github: status=error (GitHub Search falló: GitHub Search devolvió 0 repositorios)",
       "stale_since": "2026-11-25T04:40:47.831497"
@@ -2297,85 +2297,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-11-29T00:54:24.863699",
-      "last_successful_fetch_at": "2026-11-29T00:54:24.863699"
+      "last_checked_at": "2026-11-29T08:06:38.226657",
+      "last_successful_fetch_at": "2026-11-29T08:06:38.226657"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 6610,
+          "likes": 6642,
           "downloads": 177012,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "unsloth/Inkling-2-Mini-GGUF",
-          "likes": 1691,
+          "likes": 1699,
           "downloads": 3621301,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 736,
+          "likes": 755,
           "downloads": 473980,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
           "id": "SulphurAI/Sulphur-3",
-          "likes": 1453,
+          "likes": 1465,
           "downloads": 759937,
           "pipeline_tag": "",
           "url": "https://huggingface.co/SulphurAI/Sulphur-3"
         },
         {
           "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-          "likes": 1106,
+          "likes": 1113,
           "downloads": 1297386,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
         },
         {
           "id": "inworld/voice-isolator",
-          "likes": 1053,
+          "likes": 1056,
           "downloads": 22810,
           "pipeline_tag": "audio-to-audio",
           "url": "https://huggingface.co/inworld/voice-isolator"
         },
         {
           "id": "Lightricks/LTX-2.5",
-          "likes": 13854,
+          "likes": 13875,
           "downloads": 3088512,
           "pipeline_tag": "image-to-video",
           "url": "https://huggingface.co/Lightricks/LTX-2.5"
         },
         {
           "id": "llamaindex/OCRia-nano-1",
-          "likes": 409,
+          "likes": 417,
           "downloads": 9982,
           "pipeline_tag": "image-to-text",
           "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
         },
         {
           "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-          "likes": 364,
+          "likes": 374,
           "downloads": 97896,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
         },
         {
           "id": "nvidia/Nemotron-Labs-Image-30B-A3B",
-          "likes": 390,
+          "likes": 397,
           "downloads": 2042,
           "pipeline_tag": "text-to-image",
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
         }
       ],
-      "last_checked_at": "2026-11-29T00:54:24.863699",
-      "last_successful_fetch_at": "2026-11-29T00:54:24.863699"
+      "last_checked_at": "2026-11-29T08:06:38.226657",
+      "last_successful_fetch_at": "2026-11-29T08:06:38.226657"
     }
   }
 }
