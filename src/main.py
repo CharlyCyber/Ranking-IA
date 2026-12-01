@@ -77,6 +77,13 @@ from src.insights import (
 )
 from src.keepalive import RUNTIME_STATE, run_flask, self_ping
 from src.live_search import search_live_web
+from src.send_guard import (
+    breaker_warning_text,
+    mark_breaker_warned,
+    render_stale_warning,
+    should_warn_breaker,
+    try_acquire_send_slot,
+)
 from src.transcriber import (
     MAX_AUDIO_BYTES,
     AudioTooLargeError,
@@ -704,6 +711,9 @@ async def build_hoy_text() -> str:
         if cached:
             return cached
 
+    stale_note = render_stale_warning(snapshot)
+    stale_block = f"\n\n{stale_note}" if stale_note else ""
+
     changes_24h = await asyncio.to_thread(db.get_changes, 1)
     rankings = _rankings_digest(snapshot, changes=changes_24h)
     sources = (snapshot or {}).get("sources") or {}
@@ -717,6 +727,7 @@ async def build_hoy_text() -> str:
         _, trending_plain = snapshot_briefing_parts(snapshot)
         draft = await asyncio.to_thread(brain.draft_briefing, _strip_html(rankings), trending_plain)
         if draft:
+            draft = f"{draft}{stale_block}"
             if cache_key:
                 await asyncio.to_thread(db.save_briefing_cache, cache_key, draft)
             return draft
@@ -725,7 +736,7 @@ async def build_hoy_text() -> str:
 
     age = snapshot_age_hours(snapshot)
     freshness = f" (datos hace {age:.1f} h)" if age is not None else ""
-    fallback = f"☀️ <b>Briefing de hoy</b>{freshness}\n\n{rankings}\n\n{trending}"
+    fallback = f"☀️ <b>Briefing de hoy</b>{freshness}\n\n{rankings}\n\n{trending}{stale_block}"
     if cache_key:
         await asyncio.to_thread(db.save_briefing_cache, cache_key, fallback)
     return fallback
@@ -781,6 +792,9 @@ async def build_weekly_digest_text() -> str:
         for m in or_models:
             lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b>")
 
+    stale_note = render_stale_warning(snapshot)
+    if stale_note:
+        lines.append(f"\n{stale_note}")
     lines.append("\n💡 <i>Usa /seguir &lt;modelo&gt; para recibir alertas personalizadas o /menu para explorar todo.</i>")
     return "\n".join(lines)
 
@@ -802,7 +816,16 @@ async def hoy(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await send_html(context.bot, update.effective_chat.id, text, reply_markup=build_main_keyboard())
 
 
-async def _deliver_scheduled_brief(bot, text: str) -> None:
+async def _deliver_scheduled_brief(bot, text: str, kind: str = "briefing") -> None:
+    if not await asyncio.to_thread(try_acquire_send_slot, db, kind):
+        logger.warning("🧯 Fusible de envíos alcanzado: se omite el %s programado.", kind)
+        if ADMIN_CHAT_ID and await asyncio.to_thread(should_warn_breaker, db):
+            try:
+                await send_html(bot, ADMIN_CHAT_ID, breaker_warning_text(kind))
+                await asyncio.to_thread(mark_breaker_warned, db)
+            except Exception as exc:  # noqa: BLE001
+                logger.error("No se pudo avisar al admin del fusible: %s", exc)
+        return
     channel_ok = False
     if PUBLIC_CHANNEL_ID:
         try:
@@ -850,7 +873,7 @@ async def weekly_digest(context: ContextTypes.DEFAULT_TYPE) -> None:
     except Exception as exc:  # noqa: BLE001
         logger.error("Resumen semanal falló: %s", exc, exc_info=True)
         return
-    await _deliver_scheduled_brief(context.bot, text)
+    await _deliver_scheduled_brief(context.bot, text, kind="weekly")
 
 
 # --------------------------------------------------------- callbacks de botones
