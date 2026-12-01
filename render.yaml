@@ -6,7 +6,9 @@ services:
     healthCheckPath: /health
     envVars:
       - key: UPDATE_INTERVAL_MINUTES
-        value: "1"
+        value: "60"
+      - key: ALERT_COOLDOWN_HOURS
+        value: "24"
       - key: SKIP_CHROMIUM_INSTALL
         value: "1"
       - key: TELEGRAM_TOKEN

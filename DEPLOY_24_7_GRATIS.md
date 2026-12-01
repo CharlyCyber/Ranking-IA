@@ -1,6 +1,6 @@
 # Guía de despliegue: opciones gratuitas y límites operativos
 
-Esta guía explica cómo desplegar **Ranking AI Agent** usando opciones que pueden incluir tiers gratuitos. El worker intenta revisar rankings cada minuto (`UPDATE_INTERVAL_MINUTES=1`), pero la frescura efectiva depende de cada fuente, límites de API y hosting. Los servicios gratuitos pueden dormir, limitar o cambiar sus condiciones; no se garantiza uptime ni coste cero permanente.
+Esta guía explica cómo desplegar **Ranking AI Agent** usando opciones que pueden incluir tiers gratuitos. El worker intenta revisar rankings cada hora (`UPDATE_INTERVAL_MINUTES=60`) y envía como máximo 1 aviso al día (`ALERT_COOLDOWN_HOURS=24`; solo los repos virales avisan al instante), pero la frescura efectiva depende de cada fuente, límites de API y hosting. Los servicios gratuitos pueden dormir, limitar o cambiar sus condiciones; no se garantiza uptime ni coste cero permanente.
 
 ---
 
@@ -31,7 +31,8 @@ Antes de desplegar, comprueba los recursos, límites de uso, política de suspen
      - *(Opcional)* `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `TAVILY_API_KEY`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`
    - `TAVILY_API_KEY` habilita búsqueda web para preguntas abiertas; consulta la cuota y condiciones actuales antes de habilitarla públicamente.
    - Añade como **Variables**:
-     - `UPDATE_INTERVAL_MINUTES` = `1`
+     - `UPDATE_INTERVAL_MINUTES` = `60`
+     - `ALERT_COOLDOWN_HOURS` = `24` *(máximo 1 aviso al día; 0 = instantáneo, no recomendado)*
 3. Sube o sincroniza tu repo de GitHub con el Space:
    - Añade en la parte superior del `README.md` del Space este encabezado YAML (o súbelo con `git push`):
      ```yaml
@@ -74,7 +75,7 @@ Este ping solo comprueba que el endpoint responde en ese momento. No elimina los
 Este repositorio ya incluye `render.yaml` configurado para usar **Docker** en vez del entorno nativo de Python:
 1. En Render → **New + → Blueprint** (o en tu Web Service actual cambia Runtime a **Docker**).
 2. Al usar nuestro `Dockerfile`, Chromium ya viene instalado en la imagen y el puerto abre en **<100 ms** (se acabaron los cuelgues de 2 minutos al despertar).
-3. Rellena tus variables (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`, `UPDATE_INTERVAL_MINUTES=1`) y conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health`.
+3. Rellena tus variables (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`, `UPDATE_INTERVAL_MINUTES=60`, `ALERT_COOLDOWN_HOURS=24`) y conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health`.
 
 > 💡 **Persistencia en despliegues efímeros**: configura una base de datos remota compatible con Turso/libSQL y añade `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`. Verifica el estado del servicio y conserva copias de seguridad; la persistencia depende de su disponibilidad y del plan.
 

@@ -10,6 +10,7 @@ pulir el boletín) y siempre con plantilla de fallback.
 
 import re
 
+from src import config as _cfg
 from src.html_utils import escape_html, strip_html
 from src.validator import is_legacy_snapshot
 
@@ -383,6 +384,8 @@ def _diff_items(
                         "source": source,
                         "category": "github",
                         "models": [name],
+                        "stars": stars,
+                        "delta": delta,
                         "text": base + _repo_what(item),
                     },
                 )
@@ -397,10 +400,33 @@ def _diff_items(
                     "source": source,
                     "category": "github",
                     "models": [name],
+                    "stars": stars,
+                    "delta": stars,
                     "text": base + _repo_what(item),
                 },
             )
     return events
+
+
+def is_viral_event(event: dict) -> bool:
+    """True si el evento es un repo de GitHub muy grande o viral.
+
+    Un repo es viral si supera ``VIRAL_MIN_STARS`` estrellas totales o crece
+    ``VIRAL_ACCEL_STARS`` estrellas en la ventana de 24 h. Los eventos virales
+    avisan al instante aunque el cooldown de alertas esté activo.
+    """
+    if not isinstance(event, dict) or event.get("source") != "github":
+        return False
+    stars = int(event.get("stars") or 0)
+    delta = int(event.get("delta") or 0)
+    return stars >= int(getattr(_cfg, "VIRAL_MIN_STARS", 10000)) or delta >= int(
+        getattr(_cfg, "VIRAL_ACCEL_STARS", 2000)
+    )
+
+
+def has_viral_event(events: list[dict]) -> bool:
+    """True si alguno de los eventos es viral (ver ``is_viral_event``)."""
+    return any(is_viral_event(e) for e in (events or []))
 
 
 def event_matches_watch(event: dict, watch_models: list[str]) -> bool:
