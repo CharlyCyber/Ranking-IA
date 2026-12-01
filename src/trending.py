@@ -1,13 +1,14 @@
 """Tendencias diarias de GitHub, Hacker News y Hugging Face con APIs oficiales (sin scraping).
 
-- GitHub Search API: repos **de IA** creados recientemente con más estrellas
-  (solo los de >1000 estrellas, para evitar notificaciones de repos pequeños).
+- GitHub Search API: repos **de IA** creados en los últimos 7 días con más de
+  1.000 estrellas (filtrados por palabras clave en nombre, descripción y topics).
 - Algolia HN API (con fallback a Firebase oficial): historias recientes con más puntos.
 - Hugging Face Trending API: modelos open-weights en tendencia.
 """
 
 import asyncio
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 
 import httpx
@@ -30,25 +31,69 @@ UA = (
 
 # GitHub: solo repos de IA y con popularidad extrema (>1k estrellas) para no saturar
 # las notificaciones con repos pequeños (los de 200-300 estrellas hay cientos).
-GITHUB_AI_TOPIC = "ai"
+# No se exige ``topic:ai``: muchos repos de IA virales usan ``llm``, ``ai-agents``,
+# ``transformer``… o ningún topic, y la combinación topic:ai + 24 h + >1k devolvía 0.
 GITHUB_MIN_STARS = 1000
+GITHUB_WINDOW_DAYS = 7
+GITHUB_SEARCH_PAGE = 100
 
-AI_KEYWORDS = (
-    "ai", "llm", "gpt", "claude", "gemini", "agent", "ml", "machine-learning",
-    "deep-learning", "neural", "rag", "inference", "model", "transformer", "diffusion",
+# Términos (tokens completos) que identifican un repo de IA en nombre, descripción o topics.
+# Se evita "model"/"mcp" sueltos por ser demasiado genéricos.
+# Fuertes: inequívocamente IA. Débiles: ambiguos si aparecen solos en la descripción
+# (p. ej. "...con un servidor MCP para asistentes AI" no hace de un descargador un repo de IA).
+AI_STRONG_KEYWORDS = (
+    "llm", "llms", "gpt", "chatgpt", "claude", "gemini", "agentic", "machine-learning",
+    "deep-learning", "transformer", "transformers", "diffusion", "openai", "anthropic", "llama",
+    "qwen", "deepseek", "mistral", "ollama", "vllm", "langchain", "fine-tuning", "finetuning",
+    "vlm", "multimodal", "genai", "generative-ai", "artificial-intelligence", "stable-diffusion",
+    "text-to-image", "text-to-video", "prompt-engineering", "lora", "huggingface", "ai-agent",
+    "ai-agents", "neural-network", "neural-networks",
 )
+AI_WEAK_KEYWORDS = (
+    "ai", "agent", "agents", "ml", "neural", "rag", "inference", "embedding", "embeddings",
+    "copilot", "codex", "speech-recognition", "tts", "asr", "prompt", "prompts", "chatbot",
+    "pytorch",
+)
+AI_KEYWORDS = AI_STRONG_KEYWORDS + AI_WEAK_KEYWORDS
+_AI_TOKENS = frozenset(AI_KEYWORDS)
+_AI_STRONG = frozenset(AI_STRONG_KEYWORDS)
+_TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def _tokens(text: str) -> set[str]:
+    out: set[str] = set()
+    for tok in _TOKEN_RE.findall(text.lower()):
+        out.add(tok)
+        out.update(tok.split("-"))
+    return out
+
+
+def is_ai_repo(repo: dict) -> bool:
+    """True si el repo es de IA.
+
+    - Cualquier término de IA en los **topics** o el **nombre** basta (señal deliberada del autor).
+    - En la **descripción** hace falta un término fuerte (LLM, GPT, diffusion…) o al menos
+      dos términos débiles distintos (p. ej. "AI" + "agent").
+    """
+    name = str(repo.get("full_name") or "").split("/")[-1]
+    topic_tokens = _tokens(" ".join(str(t) for t in (repo.get("topics") or [])))
+    if (topic_tokens | _tokens(name)) & _AI_TOKENS:
+        return True
+    desc_hits = _tokens(str(repo.get("description") or "")) & _AI_TOKENS
+    return bool(desc_hits & _AI_STRONG) or len(desc_hits) >= 2
 
 
 class TrendingError(Exception):
     """No se pudieron obtener las tendencias."""
 
 
-async def fetch_github_trending(days: int = 1, per_query: int = 15) -> dict:
-    """Repos de IA creados recientemente con más estrellas.
+async def fetch_github_trending(days: int = GITHUB_WINDOW_DAYS, per_query: int = 15) -> dict:
+    """Repos de IA creados en los últimos ``days`` días con más de 1.000 estrellas.
 
-    Única consulta (topic:ai, >1000 estrellas): los repos pequeños, aunque crezcan,
-    son demasiados y generarían notificaciones innecesarias. Se mantiene la clave
-    ``general`` vacía por compatibilidad con las plantillas existentes.
+    Busca todos los repos recientes con >1k estrellas (ordenados por estrellas) y se
+    queda con los de IA por palabras clave. Una semana sin repos de IA grandes es un
+    resultado válido (``items`` vacío), no un error: así la fuente no queda "stale".
+    Se mantiene la clave ``general`` vacía por compatibilidad con las plantillas.
     """
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": UA}
@@ -57,41 +102,44 @@ async def fetch_github_trending(days: int = 1, per_query: int = 15) -> dict:
 
     async with httpx.AsyncClient(headers=headers, timeout=20, follow_redirects=True) as client:
         try:
-            ai_resp = await client.get(
+            resp = await client.get(
                 GITHUB_SEARCH_URL,
                 params={
-                    "q": f"topic:{GITHUB_AI_TOPIC} created:>{since} stars:>{GITHUB_MIN_STARS}",
+                    "q": f"created:>{since} stars:>{GITHUB_MIN_STARS}",
                     "sort": "stars",
                     "order": "desc",
-                    "per_page": per_query,
+                    "per_page": GITHUB_SEARCH_PAGE,
                 },
             )
         except httpx.HTTPError as exc:
             raise TrendingError(f"GitHub API no disponible: {exc}") from exc
 
-    if ai_resp.status_code == 403:
-        logger.warning("GitHub Search rate limit (403) en la consulta AI.")
+    if resp.status_code != 200:
+        if resp.status_code in (403, 429):
+            logger.warning("GitHub Search rate limit (%s).", resp.status_code)
+        raise TrendingError(f"GitHub Search: status={resp.status_code}")
+
     try:
-        ai_repos = parse_github_search(ai_resp.json()) if ai_resp.status_code == 200 else []
-    except (ParseError, ValueError) as exc:
-        if ai_resp.status_code == 200:
-            raise TrendingError(f"GitHub Search falló: {exc}") from exc
-        ai_repos = []
+        payload = resp.json()
+    except ValueError as exc:
+        raise TrendingError(f"GitHub Search devolvió JSON inválido: {exc}") from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+        raise TrendingError("GitHub Search: respuesta sin items")
 
-    if not ai_repos:
-        raise TrendingError(f"GitHub Search: status={ai_resp.status_code} sin resultados")
+    try:
+        repos = parse_github_search(payload) if payload["items"] else []
+    except ParseError:
+        repos = []
 
-    # La lista ordenada por estrellas ya es la de mayor popularidad/crecimiento.
-    merged: dict[str, dict] = {}
-    for r in ai_repos[:15]:
-        merged.setdefault(r["full_name"], r)
+    ai_repos = [r for r in repos if r["stars"] > GITHUB_MIN_STARS and is_ai_repo(r)][:per_query]
 
     return {
         "status": "ok",
         "since": since,
+        "window_days": days,
         "ai": ai_repos[:10],
         "general": [],
-        "items": list(merged.values()),
+        "items": ai_repos,
     }
 
 
