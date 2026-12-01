@@ -32,7 +32,7 @@ Antes de desplegar, comprueba los recursos, límites de uso, política de suspen
    - `TAVILY_API_KEY` habilita búsqueda web para preguntas abiertas; consulta la cuota y condiciones actuales antes de habilitarla públicamente.
    - Añade como **Variables**:
      - `UPDATE_INTERVAL_MINUTES` = `60`
-     - `ALERT_COOLDOWN_HOURS` = `24` *(máximo 1 aviso al día; 0 = instantáneo, no recomendado)*
+     - `ALERT_COOLDOWN_HOURS` = `24` *(máximo 1 aviso al día para eventos normales; los repos virales avisan al instante; 0 = instantáneo, no recomendado)*
 3. Sube o sincroniza tu repo de GitHub con el Space:
    - Añade en la parte superior del `README.md` del Space este encabezado YAML (o súbelo con `git push`):
      ```yaml

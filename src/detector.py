@@ -401,7 +401,9 @@ def _diff_items(
                     "category": "github",
                     "models": [name],
                     "stars": stars,
-                    "delta": stars,
+                    # Repo recién descubierto: su crecimiento en 24 h es desconocido,
+                    # así que solo cuenta como viral por tamaño total (VIRAL_MIN_STARS).
+                    "delta": 0,
                     "text": base + _repo_what(item),
                 },
             )

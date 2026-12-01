@@ -140,6 +140,7 @@ class TestCooldown:
         assert res2["changes_detected"] is True
         assert len(bot.sent) == 2
         assert "viral/repo" in bot.sent[-1]["text"]
+        assert "model-2" not in bot.sent[-1]["text"], "el cambio de ranking debe quedar para el digest"
 
     async def test_cooldown_cero_restaura_avisos_instantaneos(self, tmp_path, monkeypatch):
         monkeypatch.setattr("src.config.ALERT_COOLDOWN_HOURS", 0)
@@ -159,7 +160,28 @@ class TestCooldown:
     def test_error_repetido_no_spamea_al_admin(self, tmp_path, monkeypatch):
         monkeypatch.setattr("src.updater.Database", lambda: Database(str(tmp_path / "err.db")))
         updater = DataUpdater(bot=FakeBot(), brain=FakeBrain())
-        msg = "Error en actualización: boom"
-        assert updater._should_notify_error(msg) is True
-        assert updater._should_notify_error(msg) is False
-        assert updater._should_notify_error("Error en actualización: otro") is True
+        boom, otro = "Error en actualización: boom", "Error en actualización: otro"
+        assert updater._should_notify_error(boom) is True
+        # Sin entrega confirmada no se marca: se reintenta en el siguiente fallo.
+        assert updater._should_notify_error(boom) is True
+        updater._mark_error_notified(boom)
+        assert updater._should_notify_error(boom) is False
+        # Errores alternados no reinician el cooldown del primero.
+        assert updater._should_notify_error(otro) is True
+        updater._mark_error_notified(otro)
+        assert updater._should_notify_error(boom) is False
+        assert updater._should_notify_error(otro) is False
+
+
+class TestViralNewRepo:
+    def test_repo_nuevo_mediano_no_salta_cooldown(self):
+        from src.detector import detect_changes
+
+        old = {"generated_at": "x", "sources": {"github": {"status": "ok", "items": []}}}
+        new = {
+            "generated_at": "y",
+            "sources": {"github": {"status": "ok", "items": [{"full_name": "mid/repo", "stars": 5000}]}},
+        }
+        events = [e for e in detect_changes(old, new) if e.get("source") == "github"]
+        assert events, "debe detectarse el repo nuevo >1k"
+        assert not any(is_viral_event(e) for e in events)

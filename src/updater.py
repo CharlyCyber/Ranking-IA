@@ -9,7 +9,7 @@ Reglas del safety net y mejoras v4.1 (24/7):
 - Digest diario (anti-spam): máximo 1 broadcast cada ``ALERT_COOLDOWN_HOURS`` (24 h por defecto).
   Los cambios del cooldown se guardan y aparecen en ``/hoy`` y en el briefing diario.
   Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante.
-- Los avisos de error al admin también se limitan (mismo error cada 6 h como máximo).
+- Los avisos de error al admin también se limitan (cada error, máximo 1 cada 6 h tras entrega confirmada).
 """
 
 import asyncio
@@ -145,22 +145,36 @@ class DataUpdater:
         except Exception as exc:  # noqa: BLE001
             logger.warning("No se pudo registrar el último broadcast: %s", exc)
 
+    @staticmethod
+    def _error_state_key(error_msg: str) -> str:
+        import hashlib
+
+        digest = hashlib.sha1(error_msg[:500].encode("utf-8", "ignore")).hexdigest()[:16]
+        return f"error_notify:{digest}"
+
     def _should_notify_error(self, error_msg: str, hours: int = 6) -> bool:
-        """Limita los avisos de error al admin: mismo error, máximo 1 cada ``hours``."""
+        """Limita los avisos de error al admin: cada error distinto, máximo 1 cada ``hours``.
+
+        El cooldown se guarda por error (hash del mensaje), así que alternar errores
+        no reinicia el límite de ninguno. Solo consulta; ``_mark_error_notified``
+        registra el aviso tras una entrega confirmada.
+        """
         try:
-            last_at = self.db.get_state("last_error_notify_at")
-            last_msg = self.db.get_state("last_error_notify_msg")
-            if last_at and str(last_msg or "") == error_msg[:500]:
-                last_dt = datetime.fromisoformat(str(last_at).replace("Z", "+00:00"))
-                if last_dt.tzinfo is None:
-                    last_dt = last_dt.replace(tzinfo=timezone.utc)
-                if (datetime.now(timezone.utc) - last_dt) < timedelta(hours=hours):
-                    return False
-            self.db.set_state("last_error_notify_at", utc_now_iso())
-            self.db.set_state("last_error_notify_msg", error_msg[:500])
-            return True
+            last_at = self.db.get_state(self._error_state_key(error_msg))
+            if not last_at:
+                return True
+            last_dt = datetime.fromisoformat(str(last_at).replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - last_dt) >= timedelta(hours=hours)
         except Exception:  # noqa: BLE001
             return True
+
+    def _mark_error_notified(self, error_msg: str) -> None:
+        try:
+            self.db.set_state(self._error_state_key(error_msg), utc_now_iso())
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo registrar el aviso de error: %s", exc)
 
     async def check_and_update(self, force: bool = False) -> dict:
         now_iso = utc_now_iso()
@@ -371,10 +385,12 @@ class DataUpdater:
                 if not cfg.SKIP_TELEGRAM_BROADCAST:
                     should_notify = await asyncio.to_thread(self._should_notify_error, error_msg)
                     if should_notify:
-                        await self._notify_admin(
+                        sent = await self._notify_admin(
                             f"⚠️ <b>Error en actualización automática</b>\n\n<code>{escape_html(error_msg[:500])}</code>",
                             is_error=True,
                         )
+                        if sent:
+                            await asyncio.to_thread(self._mark_error_notified, error_msg)
                     else:
                         logger.info("ℹ️ Error ya notificado recientemente; se omite aviso duplicado al admin.")
                 return result
@@ -481,13 +497,16 @@ class DataUpdater:
                         )
                     resp.raise_for_status()
 
-    async def _notify_admin(self, text: str, is_error: bool = False) -> None:
+    async def _notify_admin(self, text: str, is_error: bool = False) -> bool:
+        """Envía un aviso al admin. Devuelve True solo si la entrega se confirmó."""
         if not ADMIN_CHAT_ID:
-            return
+            return False
         try:
             await self._send_to(str(ADMIN_CHAT_ID), text)
+            return True
         except Exception as exc:  # noqa: BLE001
             logger.error("No se pudo notificar al admin: %s", exc)
+            return False
 
     # ------------------------------------------------------------------ estado
 
