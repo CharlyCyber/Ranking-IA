@@ -11,6 +11,7 @@ Mejoras clave v4:
 """
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -77,6 +78,14 @@ from src.insights import (
 )
 from src.keepalive import RUNTIME_STATE, run_flask, self_ping
 from src.live_search import search_live_web
+from src.send_guard import (
+    breaker_warning_text,
+    claim_breaker_warning,
+    release_breaker_warning,
+    release_send_slot,
+    render_stale_warning,
+    try_acquire_send_slot,
+)
 from src.transcriber import (
     MAX_AUDIO_BYTES,
     AudioTooLargeError,
@@ -142,9 +151,13 @@ def _strip_html(text: str) -> str:
     return strip_html(text)
 
 
-async def send_html(bot, chat_id: int | str, text: str, reply_markup=None) -> None:
-    """Envía en HTML sanitizado con fallback a texto plano por chunk."""
+async def send_html(bot, chat_id: int | str, text: str, reply_markup=None) -> bool:
+    """Envía en HTML sanitizado con fallback a texto plano por chunk.
+
+    Devuelve True solo si todos los fragmentos se entregaron (en HTML o en plano).
+    """
     chunks = split_message(text)
+    all_ok = True
     for idx, chunk in enumerate(chunks):
         markup = reply_markup if idx == len(chunks) - 1 else None
         try:
@@ -155,6 +168,8 @@ async def send_html(bot, chat_id: int | str, text: str, reply_markup=None) -> No
                 await bot.send_message(chat_id=chat_id, text=_strip_html(chunk), reply_markup=markup)
             except Exception as exc2:  # noqa: BLE001
                 logger.error("Fallo envío a %s: %s", chat_id, exc2)
+                all_ok = False
+    return all_ok
 
 
 # ------------------------------------------------------------------- snapshot
@@ -694,8 +709,13 @@ def _rankings_digest(snapshot: dict | None, changes: list[dict] | None = None) -
 async def build_hoy_text() -> str:
     """Compone el briefing /hoy y lo cachea por snapshot para no gastar cuota repetida."""
     snapshot = await load_snapshot()
+    # El aviso de fuentes caídas depende del día (no solo del snapshot): forma parte
+    # de la clave de caché para no servir un /hoy cacheado sin el aviso.
+    stale_note = render_stale_warning(snapshot)
+    stale_block = f"\n\n{stale_note}" if stale_note else ""
+    stale_tag = hashlib.sha1(stale_note.encode("utf-8")).hexdigest()[:8] if stale_note else "ok"
     cache_key = (
-        f"hoy:v4.4:{snapshot.get('generated_at')}"
+        f"hoy:v4.5:{snapshot.get('generated_at')}:{stale_tag}"
         if isinstance(snapshot, dict) and snapshot.get("generated_at")
         else ""
     )
@@ -717,6 +737,7 @@ async def build_hoy_text() -> str:
         _, trending_plain = snapshot_briefing_parts(snapshot)
         draft = await asyncio.to_thread(brain.draft_briefing, _strip_html(rankings), trending_plain)
         if draft:
+            draft = f"{draft}{stale_block}"
             if cache_key:
                 await asyncio.to_thread(db.save_briefing_cache, cache_key, draft)
             return draft
@@ -725,7 +746,7 @@ async def build_hoy_text() -> str:
 
     age = snapshot_age_hours(snapshot)
     freshness = f" (datos hace {age:.1f} h)" if age is not None else ""
-    fallback = f"☀️ <b>Briefing de hoy</b>{freshness}\n\n{rankings}\n\n{trending}"
+    fallback = f"☀️ <b>Briefing de hoy</b>{freshness}\n\n{rankings}\n\n{trending}{stale_block}"
     if cache_key:
         await asyncio.to_thread(db.save_briefing_cache, cache_key, fallback)
     return fallback
@@ -781,6 +802,9 @@ async def build_weekly_digest_text() -> str:
         for m in or_models:
             lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b>")
 
+    stale_note = render_stale_warning(snapshot)
+    if stale_note:
+        lines.append(f"\n{stale_note}")
     lines.append("\n💡 <i>Usa /seguir &lt;modelo&gt; para recibir alertas personalizadas o /menu para explorar todo.</i>")
     return "\n".join(lines)
 
@@ -802,12 +826,26 @@ async def hoy(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await send_html(context.bot, update.effective_chat.id, text, reply_markup=build_main_keyboard())
 
 
-async def _deliver_scheduled_brief(bot, text: str) -> None:
+async def _deliver_scheduled_brief(bot, text: str, kind: str = "briefing") -> int:
+    """Envía un briefing programado respetando el fusible global. Devuelve destinos entregados."""
+    if not await asyncio.to_thread(try_acquire_send_slot, db, kind):
+        logger.warning("🧯 Fusible de envíos alcanzado: se omite el %s programado.", kind)
+        if ADMIN_CHAT_ID and await asyncio.to_thread(claim_breaker_warning, db):
+            delivered_warning = False
+            try:
+                delivered_warning = await send_html(bot, ADMIN_CHAT_ID, breaker_warning_text(kind))
+            except Exception as exc:  # noqa: BLE001
+                logger.error("No se pudo avisar al admin del fusible: %s", exc)
+            if not delivered_warning:
+                await asyncio.to_thread(release_breaker_warning, db)
+        return 0
+
+    delivered = 0
     channel_ok = False
     if PUBLIC_CHANNEL_ID:
         try:
-            await send_html(bot, PUBLIC_CHANNEL_ID, text)
-            channel_ok = True
+            channel_ok = await send_html(bot, PUBLIC_CHANNEL_ID, text)
+            delivered += int(channel_ok)
         except Exception as exc:  # noqa: BLE001
             logger.error("No se pudo enviar briefing al canal público %s: %s", PUBLIC_CHANNEL_ID, exc)
 
@@ -821,7 +859,8 @@ async def _deliver_scheduled_brief(bot, text: str) -> None:
         cid = sub["chat_id"]
         try:
             target: int | str = int(cid) if str(cid).lstrip("-").isdigit() else str(cid)
-            await send_html(bot, target, text)
+            if await send_html(bot, target, text):
+                delivered += 1
         except Exception as exc:  # noqa: BLE001
             if any(t in str(exc).lower() for t in ("forbidden", "bot was blocked", "chat not found")):
                 await asyncio.to_thread(db.remove_subscriber, cid)
@@ -829,6 +868,11 @@ async def _deliver_scheduled_brief(bot, text: str) -> None:
                 logger.error("No se pudo enviar el briefing a %s: %s", cid, exc)
         if idx + 1 < len(subs):
             await asyncio.sleep(0.05)
+
+    if delivered == 0:
+        # Nada llegó a nadie: no consumir cupo del fusible por un intento vacío.
+        await asyncio.to_thread(release_send_slot, db, kind)
+    return delivered
 
 
 async def daily_briefing(context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -850,7 +894,7 @@ async def weekly_digest(context: ContextTypes.DEFAULT_TYPE) -> None:
     except Exception as exc:  # noqa: BLE001
         logger.error("Resumen semanal falló: %s", exc, exc_info=True)
         return
-    await _deliver_scheduled_brief(context.bot, text)
+    await _deliver_scheduled_brief(context.bot, text, kind="weekly")
 
 
 # --------------------------------------------------------- callbacks de botones

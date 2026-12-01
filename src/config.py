@@ -96,6 +96,14 @@ UPDATE_INTERVAL_MINUTES = _env_int("UPDATE_INTERVAL_MINUTES", 60, minimum=1, max
 # briefing diario, sin enviar mensajes intermedios. 0 = avisos instantáneos (ruidoso).
 ALERT_COOLDOWN_HOURS = _env_int("ALERT_COOLDOWN_HOURS", 24, minimum=0, maximum=168)
 
+# Fusible global (defensa en profundidad): nunca más de N envíos automáticos
+# (alertas + briefings) en 24 h, aunque la lógica de alertas falle. Al alcanzarlo
+# se avisa una sola vez al admin y se dejan de enviar mensajes hasta que pase la ventana.
+MAX_BROADCASTS_PER_DAY = _env_int("MAX_BROADCASTS_PER_DAY", 5, minimum=1, maximum=100)
+
+# Días sin datos nuevos a partir de los cuales una fuente se señala en el briefing diario.
+STALE_ALERT_DAYS = _env_int("STALE_ALERT_DAYS", 3, minimum=1, maximum=60)
+
 # Umbrales "viral": un repo de IA que los supere avisa al instante aunque haya cooldown.
 VIRAL_MIN_STARS = _env_int("VIRAL_MIN_STARS", 10000, minimum=1000)
 VIRAL_ACCEL_STARS = _env_int("VIRAL_ACCEL_STARS", 2000, minimum=500)

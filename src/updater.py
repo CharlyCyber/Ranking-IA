@@ -9,6 +9,7 @@ Reglas del safety net y mejoras v4.1 (24/7):
 - Digest diario (anti-spam): máximo 1 broadcast cada ``ALERT_COOLDOWN_HOURS`` (24 h por defecto).
   Los cambios del cooldown se guardan y aparecen en ``/hoy`` y en el briefing diario.
   Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante.
+- Fusible global (``src/send_guard.py``): máximo ``MAX_BROADCASTS_PER_DAY`` envíos automáticos en 24 h.
 - Los avisos de error al admin también se limitan (cada error, máximo 1 cada 6 h tras entrega confirmada).
 """
 
@@ -35,6 +36,13 @@ from src.detector import (
 from src.fetcher import DataFetcher
 from src.html_utils import escape_html, split_html_message, strip_html
 from src.keepalive import RUNTIME_STATE
+from src.send_guard import (
+    breaker_warning_text,
+    claim_breaker_warning,
+    release_breaker_warning,
+    release_send_slot,
+    try_acquire_send_slot,
+)
 from src.trending import fetch_trending
 from src.validator import is_legacy_snapshot, validate_source
 
@@ -342,6 +350,20 @@ class DataUpdater:
                                 "(digest diario; se incluirán en /hoy)"
                             )
                             logger.info("ℹ️ %s", result["message"])
+                        elif not await asyncio.to_thread(try_acquire_send_slot, self.db, "alert"):
+                            # Fusible global agotado: se guarda el cambio, no se envía nada
+                            # y se avisa al admin una sola vez por ventana de 24 h.
+                            alerted_sources = {e.get("source") for e in events if e.get("source")}
+                            await asyncio.to_thread(
+                                self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
+                            )
+                            await self._warn_breaker("alerta")
+                            result["broadcast_skipped"] = "daily_cap"
+                            result["message"] = (
+                                f"Cambios detectados ({len(events)}), broadcast omitido "
+                                "(fusible diario de envíos alcanzado)"
+                            )
+                            logger.warning("🧯 %s", result["message"])
                         else:
                             # Broadcast normal o viral: si hay cooldown solo se envían
                             # los repos virales; el resto va al digest diario.
@@ -356,6 +378,9 @@ class DataUpdater:
                             RUNTIME_STATE["last_broadcast_count"] = delivered
                             if delivered > 0:
                                 await asyncio.to_thread(self._mark_broadcast)
+                            else:
+                                # Sin destinatarios o todo falló: no consumir cupo del fusible.
+                                await asyncio.to_thread(release_send_slot, self.db, "alert")
                             alerted_sources = {e.get("source") for e in events if e.get("source")}
                             await asyncio.to_thread(
                                 self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
@@ -507,6 +532,13 @@ class DataUpdater:
                             json={"chat_id": target, "text": strip_html(chunk)},
                         )
                     resp.raise_for_status()
+
+    async def _warn_breaker(self, kind: str) -> None:
+        """Avisa al admin (una vez cada 24 h) de que el fusible de envíos bloqueó un mensaje."""
+        if not await asyncio.to_thread(claim_breaker_warning, self.db):
+            return
+        if not await self._notify_admin(breaker_warning_text(kind)):
+            await asyncio.to_thread(release_breaker_warning, self.db)
 
     async def _notify_admin(self, text: str, is_error: bool = False) -> bool:
         """Envía un aviso al admin. Devuelve True solo si la entrega se confirmó."""

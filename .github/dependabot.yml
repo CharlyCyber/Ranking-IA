@@ -1,0 +1,37 @@
+# Actualizaciones automáticas de dependencias. El CI valida cada PR antes del merge.
+# Para no generar ruido: las actualizaciones minor/patch de Python van en un solo PR
+# agrupado semanal (las major llegan en PRs individuales, máximo 3 abiertos a la vez)
+# y las de GitHub Actions en un PR agrupado mensual.
+#
+# ⚠️ Playwright se excluye a propósito: la versión del paquete `playwright` en
+# requirements.txt y la imagen base del Dockerfile
+# (mcr.microsoft.com/playwright/python:vX.Y.Z-noble) deben coincidir; si solo se
+# actualiza una, Chromium no arranca en producción y el CI no lo detecta (no
+# construye la imagen). Actualízalas juntas a mano.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: playwright
+    groups:
+      python-deps:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "deps(actions)"
