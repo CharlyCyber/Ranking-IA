@@ -14,6 +14,8 @@ MIN_MODELS = {
 }
 
 ITEM_SOURCES = {"github", "hackernews", "huggingface"}
+# Fuentes donde una lista vacía es un resultado legítimo (p. ej. semana sin repos de IA >1k★).
+EMPTY_OK_SOURCES = {"github"}
 MODEL_KEYS_REQUIRED = ("rank", "model")
 
 
@@ -84,7 +86,9 @@ def _validate_items(source: str, payload: dict) -> list[str]:
     if payload.get("status") != "ok":
         return [f"{source}: status={payload.get('status')} ({payload.get('error', 'sin detalle')})"]
     items = payload.get("items")
-    if not isinstance(items, list) or not items:
+    if not isinstance(items, list):
+        return [f"{source}: sin elementos"]
+    if not items and source not in EMPTY_OK_SOURCES:
         return [f"{source}: sin elementos"]
     return []
 

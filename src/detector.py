@@ -134,10 +134,16 @@ def detect_changes(
     new_sources = new.get("sources", {})
 
     for source, payload in new_sources.items():
-        if not isinstance(payload, dict) or payload.get("status") != "ok":
+        if not isinstance(payload, dict):
             continue
         old_payload = old_sources.get(source)
         if not isinstance(old_payload, dict) or old_payload.get("status") not in ("ok", "stale"):
+            continue
+        if payload.get("status") != "ok":
+            # Ranking de OpenRouter caído pero catálogo público refrescado: los nuevos
+            # modelos gratis siguen siendo noticia aunque el ranking esté stale.
+            if source == "openrouter" and payload.get("status") == "stale" and payload.get("catalog_refreshed_at"):
+                events.extend(_diff_free_models(old_payload, payload))
             continue
 
         if source in ("github", "hackernews", "huggingface"):
@@ -285,28 +291,37 @@ def _diff_models(
                         )
 
     if source == "openrouter":
-        old_free = old_payload.get("free_models")
-        new_free = new_payload.get("free_models")
-        if isinstance(old_free, list) and old_free and isinstance(new_free, list) and new_free:
-            old_ids = {m.get("id") or m.get("name") for m in old_free if isinstance(m, dict)}
-            for fm in new_free[:5]:
-                if not isinstance(fm, dict):
-                    continue
-                fid = fm.get("id") or fm.get("name")
-                if fid and fid not in old_ids and int(fm.get("context_length") or 0) >= 64_000:
-                    raw_name = fm.get("name") or fid
-                    name = escape_html(raw_name)
-                    ctx_k = int(fm["context_length"]) // 1000
-                    events.append(
-                        {
-                            "kind": "new",
-                            "source": "openrouter",
-                            "category": "free",
-                            "models": [str(raw_name), str(fid)],
-                            "text": f"🆓 <b>Nuevo modelo API gratis ($0):</b> {name} ({ctx_k}K contexto).",
-                        }
-                    )
+        events.extend(_diff_free_models(old_payload, new_payload))
 
+    return events
+
+
+def _diff_free_models(old_payload: dict, new_payload: dict) -> list[dict]:
+    """Nuevos modelos API gratis ($0) del catálogo de OpenRouter (≥64K de contexto)."""
+    events: list[dict] = []
+    old_free = old_payload.get("free_models")
+    new_free = new_payload.get("free_models")
+    # Una lista previa vacía es un baseline válido (catálogo respondió sin modelos gratis);
+    # solo se omite si nunca hubo catálogo (clave ausente), para no alertar de todo de golpe.
+    if isinstance(old_free, list) and isinstance(new_free, list) and new_free:
+        old_ids = {m.get("id") or m.get("name") for m in old_free if isinstance(m, dict)}
+        for fm in new_free[:5]:
+            if not isinstance(fm, dict):
+                continue
+            fid = fm.get("id") or fm.get("name")
+            if fid and fid not in old_ids and int(fm.get("context_length") or 0) >= 64_000:
+                raw_name = fm.get("name") or fid
+                name = escape_html(raw_name)
+                ctx_k = int(fm["context_length"]) // 1000
+                events.append(
+                    {
+                        "kind": "new",
+                        "source": "openrouter",
+                        "category": "free",
+                        "models": [str(raw_name), str(fid)],
+                        "text": f"🆓 <b>Nuevo modelo API gratis ($0):</b> {name} ({ctx_k}K contexto).",
+                    }
+                )
     return events
 
 

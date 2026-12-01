@@ -368,6 +368,7 @@ def parse_github_search(payload: dict) -> list[dict]:
                 "description": str(item.get("description") or "")[:280],
                 "url": str(item.get("html_url") or f"https://github.com/{item['full_name']}"),
                 "created_at": str(item.get("created_at") or ""),
+                "topics": [str(t) for t in (item.get("topics") or []) if t][:20],
             },
         )
     if not repos:

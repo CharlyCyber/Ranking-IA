@@ -249,6 +249,17 @@ class DataUpdater:
                             or previous.get("fetched_at"),
                             "stale_since": previous.get("stale_since") or snap_iso,
                         }
+                        if source == "openrouter" and isinstance(payload, dict):
+                            # El ranking de uso puede fallar, pero el catálogo público
+                            # (/api/v1/models) es independiente: refrescamos modelos
+                            # gratis y recientes para no congelarlos con el ranking.
+                            # La clave solo existe si el catálogo respondió; una lista vacía
+                            # también es válida y debe reemplazar modelos que ya no son gratis.
+                            fresh_free = payload.get("free_models")
+                            if isinstance(fresh_free, list):
+                                merged[source]["free_models"] = fresh_free
+                                merged[source]["recent_models"] = payload.get("recent_models") or []
+                                merged[source]["catalog_refreshed_at"] = snap_iso
                         logger.warning("🛡️ Safety net: %s inválida; se conservan datos previos. %s", source, errors[:3])
                     else:
                         merged[source] = (
