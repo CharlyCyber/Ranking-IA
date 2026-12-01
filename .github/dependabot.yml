@@ -1,5 +1,7 @@
 # Actualizaciones automáticas de dependencias. El CI valida cada PR antes del merge.
-# Agrupadas para no generar ruido (como máximo un PR por ecosistema a la vez).
+# Para no generar ruido: las actualizaciones minor/patch de Python van en un solo PR
+# agrupado semanal (las major llegan en PRs individuales, máximo 3 abiertos a la vez)
+# y las de GitHub Actions en un PR agrupado mensual.
 #
 # ⚠️ Playwright se excluye a propósito: la versión del paquete `playwright` en
 # requirements.txt y la imagen base del Dockerfile

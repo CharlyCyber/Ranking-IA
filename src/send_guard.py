@@ -2,11 +2,16 @@
 
 - **Fusible de envíos** (``try_acquire_send_slot``): como máximo
   ``MAX_BROADCASTS_PER_DAY`` envíos automáticos (alertas + briefings) en una
-  ventana móvil de 24 h. Es defensa en profundidad: si un bug futuro en el
+  ventana móvil de 24 h. Cada envío es *lógico*: un mismo mensaje a todos los
+  destinatarios cuenta como 1. Es defensa en profundidad: si un bug futuro en el
   detector, el cooldown o el failover intenta enviar en bucle, el daño queda
-  acotado a N mensajes en vez de decenas. El estado vive en ``app_state``
+  acotado a N envíos en vez de decenas. El estado vive en ``app_state``
   (SQLite/Turso), así que sobrevive a reinicios cuando Turso está configurado.
-- **Aviso único al admin** cuando el fusible salta (una vez por ventana).
+  Límites conocidos (best-effort): la reserva es atómica dentro del proceso
+  (lock), no entre procesos distintos; y si la BD falla se permite el envío
+  (fail-open) para que un fallo de BD no deje el bot mudo.
+- **Aviso único al admin** cuando el fusible salta (una vez por ventana; se
+  reserva antes de enviar y se libera si la entrega falla).
 - **Fuentes caídas** (``stale_source_warnings``): señala en el briefing las
   fuentes que llevan ``STALE_ALERT_DAYS`` o más días sin datos válidos, para
   que un fallo silencioso no pase semanas sin detectarse.
@@ -15,6 +20,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from datetime import datetime, timedelta, timezone
 
 import src.config as cfg
@@ -25,6 +31,10 @@ logger = logging.getLogger(__name__)
 SEND_LOG_KEY = "send_guard_log"
 BREAKER_WARNED_KEY = "send_guard_breaker_warned_at"
 WINDOW = timedelta(hours=24)
+
+# Serializa las secuencias leer-modificar-escribir del estado del fusible dentro del
+# proceso (el job horario y los briefings corren en hilos distintos vía to_thread).
+_STATE_LOCK = threading.Lock()
 
 SOURCE_LABELS = {
     "arena": "LMArena",
@@ -80,43 +90,68 @@ def try_acquire_send_slot(db, kind: str, now: datetime | None = None) -> bool:
     now = now or _now()
     limit = int(getattr(cfg, "MAX_BROADCASTS_PER_DAY", 5))
     try:
-        recent = _recent_log(db, now)
-        if len(recent) >= limit:
-            logger.warning(
-                "🧯 Fusible de envíos: %d/%d en 24 h; se omite envío '%s'.", len(recent), limit, kind
-            )
-            return False
-        recent.append({"at": now.isoformat(), "kind": kind})
-        db.set_state(SEND_LOG_KEY, recent)
-        return True
+        with _STATE_LOCK:
+            recent = _recent_log(db, now)
+            if len(recent) >= limit:
+                logger.warning(
+                    "🧯 Fusible de envíos: %d/%d en 24 h; se omite envío '%s'.", len(recent), limit, kind
+                )
+                return False
+            recent.append({"at": now.isoformat(), "kind": kind})
+            db.set_state(SEND_LOG_KEY, recent)
+            return True
     except Exception as exc:  # noqa: BLE001
         logger.warning("Fusible de envíos sin estado (%s); se permite el envío.", exc)
         return True
 
 
-def should_warn_breaker(db, now: datetime | None = None) -> bool:
-    """True si aún no se avisó al admin del fusible en las últimas 24 h."""
+def release_send_slot(db, kind: str, now: datetime | None = None) -> None:
+    """Devuelve el hueco más reciente de ``kind`` (el envío no llegó a nadie)."""
     now = now or _now()
     try:
-        last = _parse_ts(db.get_state(BREAKER_WARNED_KEY))
-        return last is None or now - last >= WINDOW
+        with _STATE_LOCK:
+            recent = _recent_log(db, now)
+            for idx in range(len(recent) - 1, -1, -1):
+                if recent[idx].get("kind") == kind:
+                    del recent[idx]
+                    db.set_state(SEND_LOG_KEY, recent)
+                    return
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("No se pudo liberar el hueco del fusible: %s", exc)
+
+
+def claim_breaker_warning(db, now: datetime | None = None) -> bool:
+    """Reserva atómicamente el aviso al admin (uno por ventana de 24 h).
+
+    True = este llamador debe enviar el aviso. Si la entrega falla, llamar a
+    ``release_breaker_warning`` para que el siguiente intento pueda avisar.
+    """
+    now = now or _now()
+    try:
+        with _STATE_LOCK:
+            last = _parse_ts(db.get_state(BREAKER_WARNED_KEY))
+            if last is not None and now - last < WINDOW:
+                return False
+            db.set_state(BREAKER_WARNED_KEY, now.isoformat())
+            return True
     except Exception:  # noqa: BLE001
         return True
 
 
-def mark_breaker_warned(db, now: datetime | None = None) -> None:
-    """Registra el aviso al admin (llamar solo tras una entrega confirmada)."""
+def release_breaker_warning(db) -> None:
+    """Anula la reserva del aviso al admin tras una entrega fallida."""
     try:
-        db.set_state(BREAKER_WARNED_KEY, (now or _now()).isoformat())
+        with _STATE_LOCK:
+            db.set_state(BREAKER_WARNED_KEY, "")
     except Exception as exc:  # noqa: BLE001
-        logger.warning("No se pudo registrar el aviso del fusible: %s", exc)
+        logger.warning("No se pudo liberar la reserva del aviso del fusible: %s", exc)
 
 
 def breaker_warning_text(kind: str) -> str:
     limit = int(getattr(cfg, "MAX_BROADCASTS_PER_DAY", 5))
     return (
         "🧯 <b>Fusible de envíos activado</b>\n\n"
-        f"El bot ya envió {limit} mensajes automáticos en las últimas 24 h y ha bloqueado "
+        f"El bot ya hizo {limit} envíos automáticos en las últimas 24 h y ha bloqueado "
         f"un envío más (<code>{escape_html(kind)}</code>). Esto suele indicar un bug o una "
         "racha anómala de cambios. Los cambios se siguen guardando y aparecen en /hoy.\n\n"
         "<i>Revisa los logs. El límite se ajusta con MAX_BROADCASTS_PER_DAY. "

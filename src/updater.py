@@ -38,8 +38,9 @@ from src.html_utils import escape_html, split_html_message, strip_html
 from src.keepalive import RUNTIME_STATE
 from src.send_guard import (
     breaker_warning_text,
-    mark_breaker_warned,
-    should_warn_breaker,
+    claim_breaker_warning,
+    release_breaker_warning,
+    release_send_slot,
     try_acquire_send_slot,
 )
 from src.trending import fetch_trending
@@ -377,6 +378,9 @@ class DataUpdater:
                             RUNTIME_STATE["last_broadcast_count"] = delivered
                             if delivered > 0:
                                 await asyncio.to_thread(self._mark_broadcast)
+                            else:
+                                # Sin destinatarios o todo falló: no consumir cupo del fusible.
+                                await asyncio.to_thread(release_send_slot, self.db, "alert")
                             alerted_sources = {e.get("source") for e in events if e.get("source")}
                             await asyncio.to_thread(
                                 self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
@@ -531,10 +535,10 @@ class DataUpdater:
 
     async def _warn_breaker(self, kind: str) -> None:
         """Avisa al admin (una vez cada 24 h) de que el fusible de envíos bloqueó un mensaje."""
-        if not await asyncio.to_thread(should_warn_breaker, self.db):
+        if not await asyncio.to_thread(claim_breaker_warning, self.db):
             return
-        if await self._notify_admin(breaker_warning_text(kind)):
-            await asyncio.to_thread(mark_breaker_warned, self.db)
+        if not await self._notify_admin(breaker_warning_text(kind)):
+            await asyncio.to_thread(release_breaker_warning, self.db)
 
     async def _notify_admin(self, text: str, is_error: bool = False) -> bool:
         """Envía un aviso al admin. Devuelve True solo si la entrega se confirmó."""

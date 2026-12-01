@@ -46,6 +46,10 @@ def evaluate(results: dict[str, dict]) -> tuple[list[dict], bool]:
             continue
         errors = validate_source(name, payload)
         ok = not errors
+        if errors and name in OPTIONAL_SOURCES:
+            # Complementaria: se informa del problema pero no abre un issue.
+            ok = True
+            errors = [f"(opcional) {e}" for e in errors]
         ok_global = ok_global and ok
         rows.append(
             {
@@ -72,7 +76,7 @@ def render_report(rows: list[dict], ok_global: bool) -> str:
     ]
     for r in rows:
         status = "✅" if r["ok"] else "❌"
-        detail = (r["detail"] or "").replace("|", "\\|")
+        detail = " ".join((r["detail"] or "").split()).replace("|", "\\|")
         lines.append(f"| {r['source']} | {status} | {r['count']} | {r['method']} | {detail} |")
     if not ok_global:
         lines += [
