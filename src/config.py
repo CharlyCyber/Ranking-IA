@@ -87,8 +87,18 @@ DATA_JSON_URL = (
     or "https://raw.githubusercontent.com/CharlyCyber/Ranking-IA/data/data/rankings.json"
 ).strip()
 
-# Intervalo objetivo de revisión en minutos (1 min por defecto; cada fuente puede publicar menos a menudo).
-UPDATE_INTERVAL_MINUTES = _env_int("UPDATE_INTERVAL_MINUTES", 1, minimum=1, maximum=1440)
+# Intervalo objetivo de revisión en minutos (60 min por defecto; cada fuente puede publicar menos a menudo).
+# Revisar cada minuto solo genera spam: los rankings (ELO) y GitHub cambian como máximo cada hora.
+UPDATE_INTERVAL_MINUTES = _env_int("UPDATE_INTERVAL_MINUTES", 60, minimum=1, maximum=1440)
+
+# Cooldown de alertas: máximo 1 broadcast cada N horas (digest diario por defecto).
+# Los cambios detectados durante el cooldown se guardan y aparecen en /hoy y en el
+# briefing diario, sin enviar mensajes intermedios. 0 = avisos instantáneos (ruidoso).
+ALERT_COOLDOWN_HOURS = _env_int("ALERT_COOLDOWN_HOURS", 24, minimum=0, maximum=168)
+
+# Umbrales "viral": un repo de IA que los supere avisa al instante aunque haya cooldown.
+VIRAL_MIN_STARS = _env_int("VIRAL_MIN_STARS", 10000, minimum=1000)
+VIRAL_ACCEL_STARS = _env_int("VIRAL_ACCEL_STARS", 2000, minimum=500)
 
 # all = compatibilidad (web + bot); bot permite escalar el dashboard por separado.
 APP_MODE = (os.getenv("APP_MODE") or "all").strip().lower()

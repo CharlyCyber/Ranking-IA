@@ -49,6 +49,7 @@ from src.brain import (
 from src.config import (
     ADMIN_CHAT_ID,
     ADMIN_USER_ID,
+    ALERT_COOLDOWN_HOURS,
     APP_MODE,
     DAILY_BRIEF_HOUR,
     DATA_JSON_URL,
@@ -545,6 +546,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"<b>Resultado:</b> {escape_html(str(last_msg)[:140])}\n"
         f"<b>Último cambio:</b> {escape_html(last_change_str)}\n"
         f"<b>Revisión automática:</b> cada {UPDATE_INTERVAL_MINUTES} min\n"
+        f"<b>Alertas:</b> {_alert_mode_label()}\n"
         f"<b>Base de datos:</b> {escape_html(db_mode)}\n"
         f"<b>Canal público:</b> {escape_html(channel_info)}\n"
         f"<b>Tus alertas:</b> {'✅ Activas' if is_sub else '❌ Sin suscripción'} ({escape_html(prefs.get('alerts', 'all'))})\n"
@@ -555,6 +557,14 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"<b>Uptime desde:</b> {escape_html(context.bot_data.get('start_time', 'N/A'))}",
         parse_mode="HTML",
     )
+
+
+def _alert_mode_label() -> str:
+    """Describe el modo de alertas activo para /status."""
+    if ALERT_COOLDOWN_HOURS <= 0:
+        return "avisos instantáneos (sin cooldown)"
+    period = "digest diario" if ALERT_COOLDOWN_HOURS == 24 else "digest"
+    return f"{period} (máx. 1 cada {ALERT_COOLDOWN_HOURS} h; repos virales al instante)"
 
 
 async def test_alerta(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

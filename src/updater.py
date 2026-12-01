@@ -6,6 +6,10 @@ Reglas del safety net y mejoras v4.1 (24/7):
 - Deduplicación idempotente de cambios recientes (evita alertas duplicadas si conviven bot + backup).
 - Soporte ``SKIP_TELEGRAM_BROADCAST`` para respaldo silencioso desde GitHub Actions cuando el bot
   24/7 ya está activo, con failover automático si el bot cae.
+- Digest diario (anti-spam): máximo 1 broadcast cada ``ALERT_COOLDOWN_HOURS`` (24 h por defecto).
+  Los cambios del cooldown se guardan y aparecen en ``/hoy`` y en el briefing diario.
+  Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante.
+- Los avisos de error al admin también se limitan (cada error, máximo 1 cada 6 h tras entrega confirmada).
 """
 
 import asyncio
@@ -24,6 +28,7 @@ from src.detector import (
     compact_snapshot_for_state,
     detect_changes,
     filter_events_for_preference,
+    is_viral_event,
     merge_notified_baseline,
     render_alert,
 )
@@ -108,6 +113,68 @@ class DataUpdater:
             return
         updated = merge_notified_baseline(baseline, new_snapshot, alerted_sources)
         setter("notified_snapshot", updated)
+
+    def _in_alert_cooldown(self) -> bool:
+        """True si ya se envió un broadcast dentro de ``ALERT_COOLDOWN_HOURS``.
+
+        El cooldown convierte las alertas instantáneas en un digest diario:
+        los cambios se siguen guardando (``/hoy`` y briefing diario) sin
+        enviar mensajes intermedios. ``ALERT_COOLDOWN_HOURS=0`` lo desactiva.
+        """
+        try:
+            cooldown_hours = float(getattr(cfg, "ALERT_COOLDOWN_HOURS", 24) or 0)
+        except (TypeError, ValueError):
+            cooldown_hours = 24.0
+        if cooldown_hours <= 0:
+            return False
+        try:
+            last = self.db.get_state("last_broadcast_at")
+            if not last:
+                return False
+            last_dt = datetime.fromisoformat(str(last).replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - last_dt) < timedelta(hours=cooldown_hours)
+        except Exception:  # noqa: BLE001
+            return False
+
+    def _mark_broadcast(self) -> None:
+        """Registra el instante del último broadcast (inicio del cooldown)."""
+        try:
+            self.db.set_state("last_broadcast_at", utc_now_iso())
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo registrar el último broadcast: %s", exc)
+
+    @staticmethod
+    def _error_state_key(error_msg: str) -> str:
+        import hashlib
+
+        digest = hashlib.sha1(error_msg[:500].encode("utf-8", "ignore")).hexdigest()[:16]
+        return f"error_notify:{digest}"
+
+    def _should_notify_error(self, error_msg: str, hours: int = 6) -> bool:
+        """Limita los avisos de error al admin: cada error distinto, máximo 1 cada ``hours``.
+
+        El cooldown se guarda por error (hash del mensaje), así que alternar errores
+        no reinicia el límite de ninguno. Solo consulta; ``_mark_error_notified``
+        registra el aviso tras una entrega confirmada.
+        """
+        try:
+            last_at = self.db.get_state(self._error_state_key(error_msg))
+            if not last_at:
+                return True
+            last_dt = datetime.fromisoformat(str(last_at).replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - last_dt) >= timedelta(hours=hours)
+        except Exception:  # noqa: BLE001
+            return True
+
+    def _mark_error_notified(self, error_msg: str) -> None:
+        try:
+            self.db.set_state(self._error_state_key(error_msg), utc_now_iso())
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo registrar el aviso de error: %s", exc)
 
     async def check_and_update(self, force: bool = False) -> dict:
         now_iso = utc_now_iso()
@@ -249,19 +316,49 @@ class DataUpdater:
                         result["message"] = f"Cambios detectados ({len(events)}), broadcast omitido ({reason})"
                         logger.info("ℹ️ %s", result["message"])
                     else:
-                        result["changes_detected"] = True
-                        result["comparison_result"] = summary
-                        if ADMIN_CHAT_ID:
-                            await asyncio.to_thread(self.db.ensure_subscriber, ADMIN_CHAT_ID)
-                        alert = await self._compose_alert(events, summary)
-                        delivered = await self._broadcast(alert, events=events)
-                        RUNTIME_STATE["last_broadcast_count"] = delivered
-                        alerted_sources = {e.get("source") for e in events if e.get("source")}
-                        await asyncio.to_thread(
-                            self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
-                        )
-                        result["message"] = f"Cambios detectados ({len(events)} eventos), enviado a {delivered} destino(s)"
-                        logger.info("📣 %s", result["message"])
+                        in_cooldown = await asyncio.to_thread(self._in_alert_cooldown)
+                        viral_events = [e for e in events if is_viral_event(e)]
+                        if in_cooldown and not viral_events:
+                            # Digest diario: el cambio queda guardado para /hoy y el
+                            # briefing, pero no se envía un mensaje intermedio.
+                            alerted_sources = {e.get("source") for e in events if e.get("source")}
+                            await asyncio.to_thread(
+                                self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
+                            )
+                            result["broadcast_skipped"] = "cooldown"
+                            result["message"] = (
+                                f"Cambios detectados ({len(events)}), broadcast omitido "
+                                "(digest diario; se incluirán en /hoy)"
+                            )
+                            logger.info("ℹ️ %s", result["message"])
+                        else:
+                            # Broadcast normal o viral: si hay cooldown solo se envían
+                            # los repos virales; el resto va al digest diario.
+                            send_events = viral_events if (in_cooldown and viral_events) else events
+                            send_summary = change_summary(send_events) if send_events is not events else summary
+                            result["changes_detected"] = True
+                            result["comparison_result"] = send_summary
+                            if ADMIN_CHAT_ID:
+                                await asyncio.to_thread(self.db.ensure_subscriber, ADMIN_CHAT_ID)
+                            alert = await self._compose_alert(send_events, send_summary)
+                            delivered = await self._broadcast(alert, events=send_events)
+                            RUNTIME_STATE["last_broadcast_count"] = delivered
+                            if delivered > 0:
+                                await asyncio.to_thread(self._mark_broadcast)
+                            alerted_sources = {e.get("source") for e in events if e.get("source")}
+                            await asyncio.to_thread(
+                                self._update_notified_baseline, baseline_snap, snapshot, alerted_sources
+                            )
+                            if in_cooldown and viral_events:
+                                result["message"] = (
+                                    f"Repo viral detectado ({len(viral_events)} evento(s)), "
+                                    f"enviado a {delivered} destino(s)"
+                                )
+                            else:
+                                result["message"] = (
+                                    f"Cambios detectados ({len(events)} eventos), enviado a {delivered} destino(s)"
+                                )
+                            logger.info("📣 %s", result["message"])
                 elif force:
                     result["message"] = "Actualización forzada completada"
                 elif stale:
@@ -286,10 +383,16 @@ class DataUpdater:
                 RUNTIME_STATE["last_update_check"] = utc_now_iso()
                 RUNTIME_STATE["last_update_message"] = error_msg[:200]
                 if not cfg.SKIP_TELEGRAM_BROADCAST:
-                    await self._notify_admin(
-                        f"⚠️ <b>Error en actualización automática</b>\n\n<code>{escape_html(error_msg[:500])}</code>",
-                        is_error=True,
-                    )
+                    should_notify = await asyncio.to_thread(self._should_notify_error, error_msg)
+                    if should_notify:
+                        sent = await self._notify_admin(
+                            f"⚠️ <b>Error en actualización automática</b>\n\n<code>{escape_html(error_msg[:500])}</code>",
+                            is_error=True,
+                        )
+                        if sent:
+                            await asyncio.to_thread(self._mark_error_notified, error_msg)
+                    else:
+                        logger.info("ℹ️ Error ya notificado recientemente; se omite aviso duplicado al admin.")
                 return result
 
     # ------------------------------------------------------------- notificaciones
@@ -394,13 +497,16 @@ class DataUpdater:
                         )
                     resp.raise_for_status()
 
-    async def _notify_admin(self, text: str, is_error: bool = False) -> None:
+    async def _notify_admin(self, text: str, is_error: bool = False) -> bool:
+        """Envía un aviso al admin. Devuelve True solo si la entrega se confirmó."""
         if not ADMIN_CHAT_ID:
-            return
+            return False
         try:
             await self._send_to(str(ADMIN_CHAT_ID), text)
+            return True
         except Exception as exc:  # noqa: BLE001
             logger.error("No se pudo notificar al admin: %s", exc)
+            return False
 
     # ------------------------------------------------------------------ estado
 
