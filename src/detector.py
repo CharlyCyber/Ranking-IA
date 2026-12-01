@@ -301,7 +301,9 @@ def _diff_free_models(old_payload: dict, new_payload: dict) -> list[dict]:
     events: list[dict] = []
     old_free = old_payload.get("free_models")
     new_free = new_payload.get("free_models")
-    if isinstance(old_free, list) and old_free and isinstance(new_free, list) and new_free:
+    # Una lista previa vacía es un baseline válido (catálogo respondió sin modelos gratis);
+    # solo se omite si nunca hubo catálogo (clave ausente), para no alertar de todo de golpe.
+    if isinstance(old_free, list) and isinstance(new_free, list) and new_free:
         old_ids = {m.get("id") or m.get("name") for m in old_free if isinstance(m, dict)}
         for fm in new_free[:5]:
             if not isinstance(fm, dict):

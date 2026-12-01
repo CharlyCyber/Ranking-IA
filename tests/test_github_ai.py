@@ -286,3 +286,36 @@ def test_free_models_nuevos_se_detectan_con_ranking_stale():
     # Sin catálogo refrescado no se inventan eventos desde un payload stale.
     new["sources"]["openrouter"].pop("catalog_refreshed_at")
     assert detect_changes(old, new) == []
+
+
+async def test_fallo_en_pagina_posterior_es_error(monkeypatch):
+    import pytest
+
+    page1 = [_gh_item(f"x/tool{i}", 5000 - i, "Generic CLI tool") for i in range(100)]
+
+    class _Client:
+        def __init__(self, *a, **k):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+        async def get(self, url, params=None):
+            if params["page"] == 1:
+                return _FakeResp({"items": page1})
+            return _FakeResp({"message": "rate limit"}, status=403)
+
+    monkeypatch.setattr(trending_mod.httpx, "AsyncClient", _Client)
+    with pytest.raises(trending_mod.TrendingError):
+        await fetch_github_trending()
+
+
+def test_free_models_baseline_vacio_alerta_y_sin_catalogo_previo_no():
+    from src.detector import _diff_free_models
+
+    new = {"free_models": [{"id": "n:free", "name": "N", "context_length": 128000}]}
+    assert _diff_free_models({"free_models": []}, new), "baseline vacío válido → alerta"
+    assert _diff_free_models({}, new) == [], "sin catálogo previo → no alertar de golpe"

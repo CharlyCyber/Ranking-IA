@@ -118,17 +118,14 @@ async def fetch_github_trending(days: int = GITHUB_WINDOW_DAYS, per_query: int =
                     },
                 )
             except httpx.HTTPError as exc:
-                if page > 1:
-                    logger.warning("GitHub Search página %d falló (%s); se usan las anteriores.", page, exc)
-                    break
-                raise TrendingError(f"GitHub API no disponible: {exc}") from exc
+                # Paginación incompleta = error: el updater conserva el snapshot previo (stale)
+                # en vez de "retirar" repos que estaban en la página que falló.
+                raise TrendingError(f"GitHub API no disponible (página {page}): {exc}") from exc
 
             if resp.status_code != 200:
                 if resp.status_code in (403, 429):
                     logger.warning("GitHub Search rate limit (%s).", resp.status_code)
-                if page > 1:
-                    break
-                raise TrendingError(f"GitHub Search: status={resp.status_code}")
+                raise TrendingError(f"GitHub Search: status={resp.status_code} (página {page})")
 
             try:
                 payload = resp.json()
