@@ -253,8 +253,10 @@ class DataUpdater:
                             # El ranking de uso puede fallar, pero el catálogo público
                             # (/api/v1/models) es independiente: refrescamos modelos
                             # gratis y recientes para no congelarlos con el ranking.
+                            # La clave solo existe si el catálogo respondió; una lista vacía
+                            # también es válida y debe reemplazar modelos que ya no son gratis.
                             fresh_free = payload.get("free_models")
-                            if isinstance(fresh_free, list) and fresh_free:
+                            if isinstance(fresh_free, list):
                                 merged[source]["free_models"] = fresh_free
                                 merged[source]["recent_models"] = payload.get("recent_models") or []
                                 merged[source]["catalog_refreshed_at"] = snap_iso

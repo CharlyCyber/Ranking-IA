@@ -192,3 +192,97 @@ class TestOpenRouterCatalogRefresh:
         assert len(orr["models"]) == 6, "se conserva el último ranking válido"
         assert orr["free_models"] == new_free, "el catálogo gratis se refresca"
         assert orr.get("catalog_refreshed_at")
+
+    async def test_catalogo_vacio_tambien_reemplaza(self, tmp_path, monkeypatch):
+        """Una lista vacía del catálogo es válida: retira modelos que ya no son gratis."""
+        monkeypatch.setattr("src.updater.Database", lambda: Database(str(tmp_path / "or2.db")))
+        old_snapshot = {
+            "generated_at": "2026-11-11T00:00:00",
+            "sources": {
+                "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m-{i}"} for i in range(10)]},
+                "openrouter": {
+                    "status": "ok",
+                    "models": [{"rank": i + 1, "model": f"or-{i}"} for i in range(6)],
+                    "free_models": [{"id": "gone:free"}],
+                },
+            },
+        }
+
+        class _Fetcher:
+            async def fetch_all(self):
+                return {
+                    "arena": old_snapshot["sources"]["arena"],
+                    "openrouter": {"status": "error", "error": "x", "free_models": [], "recent_models": []},
+                }
+
+        async def _no_trending():
+            return {}
+
+        monkeypatch.setattr("src.updater.DataFetcher", lambda: _Fetcher())
+        monkeypatch.setattr("src.updater.fetch_trending", _no_trending)
+        monkeypatch.setattr("src.updater.TELEGRAM_TOKEN", "")
+        updater = DataUpdater(bot=None, brain=object())
+        updater.output_path = str(tmp_path / "rankings.json")
+        with open(updater.output_path, "w", encoding="utf-8") as f:
+            json.dump(old_snapshot, f)
+        await updater.check_and_update()
+        with open(updater.output_path, encoding="utf-8") as f:
+            snap = json.load(f)
+        assert snap["sources"]["openrouter"]["free_models"] == []
+
+
+class TestReviewFixes:
+    def test_terminos_ambiguos_solos_no_bastan(self):
+        assert not is_ai_repo({"full_name": "a/x", "description": "LoRa mesh radio firmware for ESP32"})
+        assert not is_ai_repo({"full_name": "a/x", "description": "Babel transformer plugins for JSX"})
+        # Pero combinados con otro término sí: "LoRA fine-tuning" (fuerte) o "diffusion model inference".
+        assert is_ai_repo({"full_name": "a/x", "description": "LoRA fine-tuning toolkit"})
+        assert is_ai_repo({"full_name": "a/x", "description": "Fast diffusion inference"})
+
+    async def test_respuesta_no_parseable_es_error(self, monkeypatch):
+        import pytest
+
+        payload = {"items": [{"sin": "full_name"}]}
+        monkeypatch.setattr(trending_mod.httpx, "AsyncClient", _fake_client(payload))
+        with pytest.raises(trending_mod.TrendingError):
+            await fetch_github_trending()
+
+    async def test_pagina_hasta_encontrar_repos_de_ia(self, monkeypatch):
+        page1 = [_gh_item(f"x/tool{i}", 5000 - i, "Generic CLI tool") for i in range(100)]
+        page2 = [_gh_item("y/agentic-llm", 1500, "", ["llm"])]
+        captured: list[dict] = []
+
+        class _Client:
+            def __init__(self, *a, **k):
+                pass
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *exc):
+                return False
+
+            async def get(self, url, params=None):
+                captured.append(params)
+                items = page1 if params["page"] == 1 else page2
+                return _FakeResp({"items": items})
+
+        monkeypatch.setattr(trending_mod.httpx, "AsyncClient", _Client)
+        res = await fetch_github_trending()
+        assert [p["page"] for p in captured] == [1, 2]
+        assert [r["full_name"] for r in res["items"]] == ["y/agentic-llm"]
+
+
+def test_free_models_nuevos_se_detectan_con_ranking_stale():
+    from src.detector import detect_changes
+
+    old = {"generated_at": "a", "sources": {"openrouter": {
+        "status": "stale", "models": [], "free_models": [{"id": "old:free", "context_length": 128000}]}}}
+    new = {"generated_at": "b", "sources": {"openrouter": {
+        "status": "stale", "models": [], "catalog_refreshed_at": "b",
+        "free_models": [{"id": "brand-new:free", "name": "Brand New", "context_length": 128000}]}}}
+    events = detect_changes(old, new)
+    assert any(e["category"] == "free" and "Brand New" in e["text"] for e in events)
+    # Sin catálogo refrescado no se inventan eventos desde un payload stale.
+    new["sources"]["openrouter"].pop("catalog_refreshed_at")
+    assert detect_changes(old, new) == []

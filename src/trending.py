@@ -36,6 +36,7 @@ UA = (
 GITHUB_MIN_STARS = 1000
 GITHUB_WINDOW_DAYS = 7
 GITHUB_SEARCH_PAGE = 100
+GITHUB_SEARCH_MAX_PAGES = 3
 
 # Términos (tokens completos) que identifican un repo de IA en nombre, descripción o topics.
 # Se evita "model"/"mcp" sueltos por ser demasiado genéricos.
@@ -43,16 +44,18 @@ GITHUB_SEARCH_PAGE = 100
 # (p. ej. "...con un servidor MCP para asistentes AI" no hace de un descargador un repo de IA).
 AI_STRONG_KEYWORDS = (
     "llm", "llms", "gpt", "chatgpt", "claude", "gemini", "agentic", "machine-learning",
-    "deep-learning", "transformer", "transformers", "diffusion", "openai", "anthropic", "llama",
+    "deep-learning", "openai", "anthropic", "llama",
     "qwen", "deepseek", "mistral", "ollama", "vllm", "langchain", "fine-tuning", "finetuning",
     "vlm", "multimodal", "genai", "generative-ai", "artificial-intelligence", "stable-diffusion",
-    "text-to-image", "text-to-video", "prompt-engineering", "lora", "huggingface", "ai-agent",
+    "text-to-image", "text-to-video", "prompt-engineering", "huggingface", "ai-agent",
     "ai-agents", "neural-network", "neural-networks",
 )
 AI_WEAK_KEYWORDS = (
     "ai", "agent", "agents", "ml", "neural", "rag", "inference", "embedding", "embeddings",
     "copilot", "codex", "speech-recognition", "tts", "asr", "prompt", "prompts", "chatbot",
     "pytorch",
+    # Ambiguos fuera de IA: LoRa (radio), transformers de build en JS, difusión física.
+    "lora", "transformer", "transformers", "diffusion",
 )
 AI_KEYWORDS = AI_STRONG_KEYWORDS + AI_WEAK_KEYWORDS
 _AI_TOKENS = frozenset(AI_KEYWORDS)
@@ -100,36 +103,52 @@ async def fetch_github_trending(days: int = GITHUB_WINDOW_DAYS, per_query: int =
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
 
+    repos: list[dict] = []
     async with httpx.AsyncClient(headers=headers, timeout=20, follow_redirects=True) as client:
-        try:
-            resp = await client.get(
-                GITHUB_SEARCH_URL,
-                params={
-                    "q": f"created:>{since} stars:>{GITHUB_MIN_STARS}",
-                    "sort": "stars",
-                    "order": "desc",
-                    "per_page": GITHUB_SEARCH_PAGE,
-                },
-            )
-        except httpx.HTTPError as exc:
-            raise TrendingError(f"GitHub API no disponible: {exc}") from exc
+        for page in range(1, GITHUB_SEARCH_MAX_PAGES + 1):
+            try:
+                resp = await client.get(
+                    GITHUB_SEARCH_URL,
+                    params={
+                        "q": f"created:>{since} stars:>{GITHUB_MIN_STARS}",
+                        "sort": "stars",
+                        "order": "desc",
+                        "per_page": GITHUB_SEARCH_PAGE,
+                        "page": page,
+                    },
+                )
+            except httpx.HTTPError as exc:
+                if page > 1:
+                    logger.warning("GitHub Search página %d falló (%s); se usan las anteriores.", page, exc)
+                    break
+                raise TrendingError(f"GitHub API no disponible: {exc}") from exc
 
-    if resp.status_code != 200:
-        if resp.status_code in (403, 429):
-            logger.warning("GitHub Search rate limit (%s).", resp.status_code)
-        raise TrendingError(f"GitHub Search: status={resp.status_code}")
+            if resp.status_code != 200:
+                if resp.status_code in (403, 429):
+                    logger.warning("GitHub Search rate limit (%s).", resp.status_code)
+                if page > 1:
+                    break
+                raise TrendingError(f"GitHub Search: status={resp.status_code}")
 
-    try:
-        payload = resp.json()
-    except ValueError as exc:
-        raise TrendingError(f"GitHub Search devolvió JSON inválido: {exc}") from exc
-    if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
-        raise TrendingError("GitHub Search: respuesta sin items")
+            try:
+                payload = resp.json()
+            except ValueError as exc:
+                raise TrendingError(f"GitHub Search devolvió JSON inválido: {exc}") from exc
+            if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+                raise TrendingError("GitHub Search: respuesta sin items")
 
-    try:
-        repos = parse_github_search(payload) if payload["items"] else []
-    except ParseError:
-        repos = []
+            items = payload["items"]
+            if not items:
+                break  # resultado vacío explícito: válido (semana sin repos >1k★)
+            try:
+                repos.extend(parse_github_search(payload))
+            except ParseError as exc:
+                # Respuesta no vacía pero irreconocible: cambio de esquema → error, no "0 repos".
+                raise TrendingError(f"GitHub Search falló: {exc}") from exc
+
+            ai_so_far = sum(1 for r in repos if r["stars"] > GITHUB_MIN_STARS and is_ai_repo(r))
+            if len(items) < GITHUB_SEARCH_PAGE or ai_so_far >= per_query:
+                break
 
     ai_repos = [r for r in repos if r["stars"] > GITHUB_MIN_STARS and is_ai_repo(r)][:per_query]
 
