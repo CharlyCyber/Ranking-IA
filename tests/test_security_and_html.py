@@ -3,7 +3,9 @@
 import asyncio
 from types import SimpleNamespace
 
-import src.main as main_mod
+from src.bot import admin as bot_admin
+from src.bot import briefings as bot_briefings
+from src.bot import common as bot_common
 from src.brain import RankingBrain, build_context
 from src.db import Database
 from src.html_utils import safe_url, sanitize_telegram_html, split_html_message
@@ -123,7 +125,7 @@ class TestPromptGuardrailsAndFailover:
 
 class TestBotSecurityAndCache:
     async def test_forceupdate_bloqueado_para_no_admin(self, monkeypatch):
-        monkeypatch.setattr(main_mod, "ADMIN_CHAT_ID", "12345")
+        monkeypatch.setattr(bot_common, "ADMIN_CHAT_ID", "12345")
         replies = []
 
         async def fake_reply(text, parse_mode=None, reply_markup=None):
@@ -134,13 +136,13 @@ class TestBotSecurityAndCache:
             message=SimpleNamespace(reply_text=fake_reply),
         )
         context = SimpleNamespace(bot=SimpleNamespace())
-        await main_mod.force_update(update, context)
+        await bot_admin.force_update(update, context)
         assert len(replies) == 1
         assert "reservado al administrador" in replies[0]
 
     async def test_hoy_usa_cache_y_no_repite_llamada_llm(self, tmp_path, monkeypatch):
         test_db = Database(str(tmp_path / "cache.db"))
-        monkeypatch.setattr(main_mod, "db", test_db)
+        monkeypatch.setattr(bot_common, "db", test_db)
 
         snap = {
             "generated_at": "2026-11-05T09:00:00",
@@ -161,17 +163,17 @@ class TestBotSecurityAndCache:
             llm_calls += 1
             return "☀️ <b>Briefing cacheado</b> con más de cincuenta caracteres para pasar validación."
 
-        monkeypatch.setattr(main_mod, "load_snapshot", fake_load)
-        monkeypatch.setattr(main_mod.brain, "draft_briefing", fake_draft)
+        monkeypatch.setattr(bot_common, "load_snapshot", fake_load)
+        monkeypatch.setattr(bot_common.brain, "draft_briefing", fake_draft)
 
         r1, r2, r3 = await asyncio.gather(
-            main_mod.build_hoy_text(),
-            main_mod.build_hoy_text(),
-            main_mod.build_hoy_text(),
+            bot_briefings.build_hoy_text(),
+            bot_briefings.build_hoy_text(),
+            bot_briefings.build_hoy_text(),
         )
         # Incluso si la primera ola coincidió o se llama secuencialmente después, queda en caché
-        r4 = await main_mod.build_hoy_text()
+        r4 = await bot_briefings.build_hoy_text()
         assert r1 == r4 == r2 == r3
         before = llm_calls
-        await main_mod.build_hoy_text()
+        await bot_briefings.build_hoy_text()
         assert llm_calls == before  # 0 llamadas nuevas gracias al caché SQLite

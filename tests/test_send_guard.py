@@ -188,7 +188,8 @@ class TestCanary:
 
 class TestFusibleEnBriefing:
     async def test_briefing_bloqueado_avisa_admin_una_vez(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
         db.add_subscriber("777")
@@ -198,8 +199,8 @@ class TestFusibleEnBriefing:
             sent.append((str(chat_id), text))
             return True
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", fake_send_html)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", fake_send_html)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "999")
         monkeypatch.setattr("src.config.MAX_BROADCASTS_PER_DAY", 1)
@@ -213,7 +214,8 @@ class TestFusibleEnBriefing:
         assert len(warnings) == 1
 
     async def test_aviso_fallido_al_admin_se_reintenta(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
         db.add_subscriber("777")
@@ -223,8 +225,8 @@ class TestFusibleEnBriefing:
             attempts.append(str(chat_id))
             return str(chat_id) != "999"  # Telegram falla para el admin
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", failing_admin_send)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", failing_admin_send)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "999")
         monkeypatch.setattr("src.config.MAX_BROADCASTS_PER_DAY", 1)
@@ -235,15 +237,16 @@ class TestFusibleEnBriefing:
         assert attempts.count("999") == 2, "el aviso no entregado no se da por enviado"
 
     async def test_briefing_sin_destinatarios_no_consume_cupo(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
 
         async def fake_send_html(bot, chat_id, text):
             return True
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", fake_send_html)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", fake_send_html)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
         assert await m._deliver_scheduled_brief(None, "nadie lo recibe") == 0

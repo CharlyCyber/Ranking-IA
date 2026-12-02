@@ -40,7 +40,19 @@ Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API 
 
 ```text
 src/
-├── main.py        # Bot Telegram: menús inline (0 tokens), Modo Inline, /hoy cacheado, audio, auth admin
+├── main.py        # Punto de entrada: arranca Flask + bot y registra los handlers
+├── bot/           # Bot de Telegram, un módulo por responsabilidad:
+│   ├── common.py      # Estado compartido (db, brain, updater) + envío de mensajes y carga del snapshot
+│   ├── keyboards.py   # Teclados inline (menú y preferencias)
+│   ├── commands.py    # /start, /menu, /alertas, /seguir, /dejar, /buscar, /chart…
+│   ├── admin.py       # /status, /testalerta, /forceupdate (auth admin)
+│   ├── briefings.py   # /hoy cacheado, /semanal y envío programado (con fusible)
+│   ├── callbacks.py   # Botones inline (0 tokens)
+│   ├── inline.py      # Modo Inline (@bot <modelo>)
+│   ├── chat.py        # Chat libre, notas de voz/audio, /olvidar
+│   └── jobs.py        # Error handler, jobs programados y post_init
+├── send_guard.py  # Fusible global de envíos + aviso de fuentes caídas
+├── canary.py      # Prueba semanal de las fuentes contra las webs reales
 ├── transcriber.py # Notas de voz / audios → texto (Groq Whisper, con respaldo Gemini)
 ├── brain.py       # Multi-proveedor configurable + respuestas fundamentadas, citas y guardrails
 ├── live_search.py # Búsqueda web opcional bajo demanda (Tavily) con URLs/citas validadas
