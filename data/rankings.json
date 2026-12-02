@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:26:08.063282",
+  "generated_at": "2026-12-02T05:13:58.647098",
   "sources": {
     "arena": {
       "status": "ok",
@@ -11,8 +11,8 @@
           "score": 1539,
           "author": "google",
           "votes": 4255,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -23,8 +23,8 @@
           "score": 1528,
           "author": "google",
           "votes": 28856,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -191,8 +191,8 @@
           "score": 1563,
           "author": "google",
           "votes": 4255,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -227,8 +227,8 @@
           "score": 1540,
           "author": "google",
           "votes": 28856,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -405,8 +405,8 @@
           "score": 1769,
           "author": "google",
           "votes": 4255,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -750,8 +750,8 @@
           "win_rate_pct": 16.13,
           "author": "google",
           "votes": 4255,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -869,8 +869,8 @@
           "win_rate_pct": 10.25,
           "author": "google",
           "votes": 28856,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1048576,
           "is_free": false
         },
@@ -1373,8 +1373,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-01T07:26:08.063282",
-      "last_successful_fetch_at": "2026-12-01T07:26:08.063282"
+      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
     },
     "design": {
       "status": "stale",
@@ -1555,7 +1555,7 @@
         }
       ],
       "method": "http",
-      "last_checked_at": "2026-12-01T07:26:08.063282",
+      "last_checked_at": "2026-12-02T05:13:58.647098",
       "last_successful_fetch_at": "2026-11-23T13:51:58.816390",
       "error": "design: status=error (Design Arena: solo 0 filas parseadas)",
       "stale_since": "2026-11-24T01:21:10.085662"
@@ -1655,15 +1655,6 @@
       "method": "page",
       "free_models": [
         {
-          "id": "thinkingmachines/inkling-2-small:free",
-          "name": "Thinking Machines: Inkling 2 Small (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 1048576,
-          "is_free": true,
-          "created": 1794261847
-        },
-        {
           "id": "google/lyria-3-pro-preview",
           "name": "Google: Lyria 3 Pro Preview",
           "prompt_per_m": 0.0,
@@ -1680,6 +1671,24 @@
           "context_length": 1048576,
           "is_free": true,
           "created": 1774907255
+        },
+        {
+          "id": "baidu/ernie-5.5-flash-preview:free",
+          "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1024000,
+          "is_free": true,
+          "created": 1794333533
+        },
+        {
+          "id": "scaledown/toolcall:free",
+          "name": "ScaleDown: Toolcall (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1000000,
+          "is_free": true,
+          "created": 1796133865
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -1709,15 +1718,6 @@
           "created": 1780551208
         },
         {
-          "id": "dots-studio/dots-3-note-preview:free",
-          "name": "Dots Studio: Dots3-Note Preview (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 512000,
-          "is_free": true,
-          "created": 1786680361
-        },
-        {
           "id": "liquid/lfm-3-1.7b:free",
           "name": "LiquidAI: LFM3-1.7B (free)",
           "prompt_per_m": 0.0,
@@ -1736,15 +1736,6 @@
           "created": 1792622765
         },
         {
-          "id": "xingchen-agi/xing4.0-29b-a4b:free",
-          "name": "XingChen: Xing4.0 29B A4B (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 262144,
-          "is_free": true,
-          "created": 1792177496
-        },
-        {
           "id": "google/gemma-4-26b-a4b-it:free",
           "name": "Google: Gemma 4 26B A4B  (free)",
           "prompt_per_m": 0.0,
@@ -1761,15 +1752,6 @@
           "context_length": 262144,
           "is_free": true,
           "created": 1775148486
-        },
-        {
-          "id": "cohere/north-mini-code:free",
-          "name": "Cohere: North Mini Code (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 256000,
-          "is_free": true,
-          "created": 1781723748
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -1792,458 +1774,111 @@
       ],
       "recent_models": [
         {
-          "id": "baidu/ernie-5.5-flash-preview",
-          "name": "Baidu: ERNIE-5.5-Flash-Preview",
-          "prompt_per_m": 0.28,
-          "completion_per_m": 1.13,
-          "context_length": 1024000,
-          "is_free": false,
-          "created": 1794333533
-        },
-        {
-          "id": "baidu/ernie-light-dt-1.0-intl",
-          "name": "Baidu: ERNIE-Light-DT-1.0",
-          "prompt_per_m": 1.13,
-          "completion_per_m": 3.94,
-          "context_length": 1024000,
-          "is_free": false,
-          "created": 1794331260
-        },
-        {
-          "id": "google/gemini-4-carbon",
-          "name": "Google: Gemini 4 Carbon",
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1794326871
-        },
-        {
-          "id": "google/gemini-4-carbon:batch",
-          "name": "Google: Gemini 4 Carbon (batch)",
+          "id": "amazon/ergo-1.0",
+          "name": "Amazon Ergo",
           "prompt_per_m": 1.0,
-          "completion_per_m": 5.0,
+          "completion_per_m": 3.0,
           "context_length": 1048576,
           "is_free": false,
-          "created": 1794326871
+          "created": 1796147413
         },
         {
-          "id": "nex-agi/nex-n2.6",
-          "name": "Nex AGI: Nex-N2.6",
-          "prompt_per_m": 0.12,
-          "completion_per_m": 0.4,
-          "context_length": 262144,
-          "is_free": false,
-          "created": 1794282379
-        },
-        {
-          "id": "thinkingmachines/inkling-2-small:free",
-          "name": "Thinking Machines: Inkling 2 Small (free)",
+          "id": "scaledown/toolcall:free",
+          "name": "ScaleDown: Toolcall (free)",
           "prompt_per_m": 0.0,
           "completion_per_m": 0.0,
-          "context_length": 1048576,
-          "is_free": true,
-          "created": 1794261847
-        },
-        {
-          "id": "anthropic/claude-fable-5.2",
-          "name": "Anthropic: Claude Fable 5.2",
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
           "context_length": 1000000,
-          "is_free": false,
-          "created": 1794253781
+          "is_free": true,
+          "created": 1796133865
         },
         {
-          "id": "anthropic/claude-fable-5.2:batch",
-          "name": "Anthropic: Claude Fable 5.2 (batch)",
+          "id": "~google/gemini-hydrogen-latest",
+          "name": "Google: Gemini Hydrogen Latest",
+          "prompt_per_m": 1.5,
+          "completion_per_m": 7.5,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1796076157
+        },
+        {
+          "id": "~google/gemini-carbon-latest",
+          "name": "Google: Gemini Carbon Latest",
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "context_length": 1000000,
-          "is_free": false,
-          "created": 1794253781
-        },
-        {
-          "id": "meta/muse-ember",
-          "name": "Meta: Muse Ember",
-          "prompt_per_m": 0.1,
-          "completion_per_m": 0.5,
           "context_length": 1048576,
           "is_free": false,
-          "created": 1794247648
+          "created": 1796076156
         },
         {
-          "id": "liquid/lfm-3-1.7b",
-          "name": "LiquidAI: LFM3-1.7B",
-          "prompt_per_m": 0.08,
-          "completion_per_m": 0.2,
+          "id": "~google/gemini-neon-latest",
+          "name": "Google: Gemini Neon Latest",
+          "prompt_per_m": 3.0,
+          "completion_per_m": 15.0,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1796075579
+        },
+        {
+          "id": "~moonshotai/kimi-pro-latest",
+          "name": "MoonshotAI: Kimi Pro Latest",
+          "prompt_per_m": 0.2403,
+          "completion_per_m": 8.1523,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1796047803
+        },
+        {
+          "id": "stepfun/step-5",
+          "name": "StepFun: Step 5",
+          "prompt_per_m": 1.0,
+          "completion_per_m": 2.7,
+          "context_length": 1000000,
+          "is_free": false,
+          "created": 1796019325
+        },
+        {
+          "id": "inclusionai/lingsante-3.1-air-vl",
+          "name": "inclusionAI: LingSante 3.1 Air VL",
+          "prompt_per_m": 0.06,
+          "completion_per_m": 0.18,
+          "context_length": 131072,
+          "is_free": false,
+          "created": 1795705284
+        },
+        {
+          "id": "inclusionai/ling-3.2-air",
+          "name": "inclusionAI: Ling 3.2 Air",
+          "prompt_per_m": 0.5,
+          "completion_per_m": 1.0,
           "context_length": 262144,
           "is_free": false,
-          "created": 1794009477
+          "created": 1795589560
+        },
+        {
+          "id": "upstage/solar-mini-4-5",
+          "name": "Upstage: Solar Mini 4.5",
+          "prompt_per_m": 0.01,
+          "completion_per_m": 0.04,
+          "context_length": 524288,
+          "is_free": false,
+          "created": 1795562304
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-01T07:26:08.063282",
-      "last_successful_fetch_at": null
+      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_successful_fetch_at": null,
+      "catalog_refreshed_at": "2026-12-02T05:13:58.647098"
     },
     "github": {
-      "status": "stale",
-      "since": "2026-11-23",
-      "ai": [
-        {
-          "full_name": "mehmetleone50/ai-game-coach",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI game coach: replay analysis, tips, mistake patterns.",
-          "url": "https://github.com/mehmetleone50/ai-game-coach",
-          "created_at": "2026-11-24T15:34:54Z"
-        },
-        {
-          "full_name": "bNguyen2166/ai-tweet-to-video",
-          "stars": 66,
-          "language": "C++",
-          "description": "A tweet/post — vertical video with voiceover in a minute.",
-          "url": "https://github.com/bNguyen2166/ai-tweet-to-video",
-          "created_at": "2026-11-24T15:18:50Z"
-        },
-        {
-          "full_name": "BastiaanKang/ram-cleaner-ai",
-          "stars": 66,
-          "language": "C++",
-          "description": "Smart RAM cleanup: AI decides what to compress or unload — games stay protected.",
-          "url": "https://github.com/BastiaanKang/ram-cleaner-ai",
-          "created_at": "2026-11-24T12:25:09Z"
-        },
-        {
-          "full_name": "RenateFischer/ai-reels-remix",
-          "stars": 66,
-          "language": "C++",
-          "description": "Remix other people's Reels into yours: voice swap, subtitles, background.",
-          "url": "https://github.com/RenateFischer/ai-reels-remix",
-          "created_at": "2026-11-24T15:16:52Z"
-        },
-        {
-          "full_name": "ValejuJa62/ai-shorts-factory",
-          "stars": 66,
-          "language": "C++",
-          "description": "Shorts/Reels factory: text or article — vertical video.",
-          "url": "https://github.com/ValejuJa62/ai-shorts-factory",
-          "created_at": "2026-11-24T15:13:21Z"
-        },
-        {
-          "full_name": "siriporn484/stream-clips-ai",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Stream AutoClipper — ai and autoclipper in one tool.",
-          "url": "https://github.com/siriporn484/stream-clips-ai",
-          "created_at": "2026-11-24T15:10:20Z"
-        },
-        {
-          "full_name": "RagikeSo93/live-autoclipper",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Stream AutoClipper — stream and clips in one tool.",
-          "url": "https://github.com/RagikeSo93/live-autoclipper",
-          "created_at": "2026-11-24T15:10:50Z"
-        },
-        {
-          "full_name": "XuhaneDaqe78/game-settings-optimizer",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI picks the best graphics settings for your hardware.",
-          "url": "https://github.com/XuhaneDaqe78/game-settings-optimizer",
-          "created_at": "2026-11-24T13:02:51Z"
-        },
-        {
-          "full_name": "niklasr2589/ai-stream-autoclipper",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI stream monitoring: auto-clips of top moments with subtitles.",
-          "url": "https://github.com/niklasr2589/ai-stream-autoclipper",
-          "created_at": "2026-11-24T15:10:21Z"
-        },
-        {
-          "full_name": "IsabellePetridis/post-to-video",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Tweet to Video — tweet and voiceover in one tool.",
-          "url": "https://github.com/IsabellePetridis/post-to-video",
-          "created_at": "2026-11-24T15:18:52Z"
-        }
-      ],
-      "general": [
-        {
-          "full_name": "fxceless/victory-fork",
-          "stars": 1013,
-          "language": "Rust",
-          "description": "Work-in-progress fork of VIctory: getting an Xbox Series title to render and run on a Windows PC. No game files.",
-          "url": "https://github.com/fxceless/victory-fork",
-          "created_at": "2026-11-24T18:02:37Z"
-        },
-        {
-          "full_name": "ProjectLeonidaL/leonida",
-          "stars": 372,
-          "language": "Python",
-          "description": "Continuation of Project Leonida, aiming to bring GTA VI from Xbox to PC through static recompilation.",
-          "url": "https://github.com/ProjectLeonidaL/leonida",
-          "created_at": "2026-11-24T02:20:14Z"
-        },
-        {
-          "full_name": "ZigZagBoi1/ScarlettPort",
-          "stars": 151,
-          "language": "Rust",
-          "description": "Native PC port layer for an Xbox Series X|S title: the game's x64 code runs on your CPU and its RDNA2 GPU code is recompiled for your graphics card. Bring your own files.",
-          "url": "https://github.com/ZigZagBoi1/ScarlettPort",
-          "created_at": "2026-11-24T09:36:26Z"
-        },
-        {
-          "full_name": "avivetech/Leonida",
-          "stars": 147,
-          "language": "Python",
-          "description": "Leonida (GPL-3.0), continued here after ItsNotRexed/Leonida went offline on 2026-11-24. main = last upstream main; forge/* = the original maintainers' integration forge (git.notrexed.dev/enx/leonida).",
-          "url": "https://github.com/avivetech/Leonida",
-          "created_at": "2026-11-24T00:35:16Z"
-        },
-        {
-          "full_name": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-          "stars": 141,
-          "language": "Python",
-          "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
-          "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-          "created_at": "2026-11-24T02:39:01Z"
-        },
-        {
-          "full_name": "bonnet66/vega-x-executor-pc-portable",
-          "stars": 139,
-          "language": "C++",
-          "description": "Vega X Executor PC Portable [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/bonnet66/vega-x-executor-pc-portable",
-          "created_at": "2026-11-24T11:18:26Z"
-        },
-        {
-          "full_name": "UyenJansen57681/blox-fruits-script-portable",
-          "stars": 136,
-          "language": "C++",
-          "description": "Blox Fruits Script Portable [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/UyenJansen57681/blox-fruits-script-portable",
-          "created_at": "2026-11-24T11:19:07Z"
-        },
-        {
-          "full_name": "MatthiasLane84/rob-run-cheat-portable",
-          "stars": 135,
-          "language": "C++",
-          "description": "Rob Run Cheat Portable [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/MatthiasLane84/rob-run-cheat-portable",
-          "created_at": "2026-11-24T11:13:03Z"
-        },
-        {
-          "full_name": "Truong81752/trust-wallet-metamask-seed-recovery-v3",
-          "stars": 135,
-          "language": "Python",
-          "description": "Trust Wallet Metamask Seed Recovery V3 [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/Truong81752/trust-wallet-metamask-seed-recovery-v3",
-          "created_at": "2026-11-24T11:12:23Z"
-        },
-        {
-          "full_name": "liu9029/turbovnc-patcher-activator",
-          "stars": 135,
-          "language": "C#",
-          "description": "Turbovnc Patcher Activator [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/liu9029/turbovnc-patcher-activator",
-          "created_at": "2026-11-24T19:01:52Z"
-        }
-      ],
-      "items": [
-        {
-          "full_name": "mehmetleone50/ai-game-coach",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI game coach: replay analysis, tips, mistake patterns.",
-          "url": "https://github.com/mehmetleone50/ai-game-coach",
-          "created_at": "2026-11-24T15:34:54Z"
-        },
-        {
-          "full_name": "bNguyen2166/ai-tweet-to-video",
-          "stars": 66,
-          "language": "C++",
-          "description": "A tweet/post — vertical video with voiceover in a minute.",
-          "url": "https://github.com/bNguyen2166/ai-tweet-to-video",
-          "created_at": "2026-11-24T15:18:50Z"
-        },
-        {
-          "full_name": "BastiaanKang/ram-cleaner-ai",
-          "stars": 66,
-          "language": "C++",
-          "description": "Smart RAM cleanup: AI decides what to compress or unload — games stay protected.",
-          "url": "https://github.com/BastiaanKang/ram-cleaner-ai",
-          "created_at": "2026-11-24T12:25:09Z"
-        },
-        {
-          "full_name": "RenateFischer/ai-reels-remix",
-          "stars": 66,
-          "language": "C++",
-          "description": "Remix other people's Reels into yours: voice swap, subtitles, background.",
-          "url": "https://github.com/RenateFischer/ai-reels-remix",
-          "created_at": "2026-11-24T15:16:52Z"
-        },
-        {
-          "full_name": "ValejuJa62/ai-shorts-factory",
-          "stars": 66,
-          "language": "C++",
-          "description": "Shorts/Reels factory: text or article — vertical video.",
-          "url": "https://github.com/ValejuJa62/ai-shorts-factory",
-          "created_at": "2026-11-24T15:13:21Z"
-        },
-        {
-          "full_name": "siriporn484/stream-clips-ai",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Stream AutoClipper — ai and autoclipper in one tool.",
-          "url": "https://github.com/siriporn484/stream-clips-ai",
-          "created_at": "2026-11-24T15:10:20Z"
-        },
-        {
-          "full_name": "RagikeSo93/live-autoclipper",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Stream AutoClipper — stream and clips in one tool.",
-          "url": "https://github.com/RagikeSo93/live-autoclipper",
-          "created_at": "2026-11-24T15:10:50Z"
-        },
-        {
-          "full_name": "XuhaneDaqe78/game-settings-optimizer",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI picks the best graphics settings for your hardware.",
-          "url": "https://github.com/XuhaneDaqe78/game-settings-optimizer",
-          "created_at": "2026-11-24T13:02:51Z"
-        },
-        {
-          "full_name": "niklasr2589/ai-stream-autoclipper",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI stream monitoring: auto-clips of top moments with subtitles.",
-          "url": "https://github.com/niklasr2589/ai-stream-autoclipper",
-          "created_at": "2026-11-24T15:10:21Z"
-        },
-        {
-          "full_name": "IsabellePetridis/post-to-video",
-          "stars": 66,
-          "language": "C++",
-          "description": "AI Tweet to Video — tweet and voiceover in one tool.",
-          "url": "https://github.com/IsabellePetridis/post-to-video",
-          "created_at": "2026-11-24T15:18:52Z"
-        },
-        {
-          "full_name": "fxceless/victory-fork",
-          "stars": 1013,
-          "language": "Rust",
-          "description": "Work-in-progress fork of VIctory: getting an Xbox Series title to render and run on a Windows PC. No game files.",
-          "url": "https://github.com/fxceless/victory-fork",
-          "created_at": "2026-11-24T18:02:37Z"
-        },
-        {
-          "full_name": "ProjectLeonidaL/leonida",
-          "stars": 372,
-          "language": "Python",
-          "description": "Continuation of Project Leonida, aiming to bring GTA VI from Xbox to PC through static recompilation.",
-          "url": "https://github.com/ProjectLeonidaL/leonida",
-          "created_at": "2026-11-24T02:20:14Z"
-        },
-        {
-          "full_name": "ZigZagBoi1/ScarlettPort",
-          "stars": 151,
-          "language": "Rust",
-          "description": "Native PC port layer for an Xbox Series X|S title: the game's x64 code runs on your CPU and its RDNA2 GPU code is recompiled for your graphics card. Bring your own files.",
-          "url": "https://github.com/ZigZagBoi1/ScarlettPort",
-          "created_at": "2026-11-24T09:36:26Z"
-        },
-        {
-          "full_name": "avivetech/Leonida",
-          "stars": 147,
-          "language": "Python",
-          "description": "Leonida (GPL-3.0), continued here after ItsNotRexed/Leonida went offline on 2026-11-24. main = last upstream main; forge/* = the original maintainers' integration forge (git.notrexed.dev/enx/leonida).",
-          "url": "https://github.com/avivetech/Leonida",
-          "created_at": "2026-11-24T00:35:16Z"
-        },
-        {
-          "full_name": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-          "stars": 141,
-          "language": "Python",
-          "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
-          "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-          "created_at": "2026-11-24T02:39:01Z"
-        },
-        {
-          "full_name": "bonnet66/vega-x-executor-pc-portable",
-          "stars": 139,
-          "language": "C++",
-          "description": "Vega X Executor PC Portable [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/bonnet66/vega-x-executor-pc-portable",
-          "created_at": "2026-11-24T11:18:26Z"
-        },
-        {
-          "full_name": "UyenJansen57681/blox-fruits-script-portable",
-          "stars": 136,
-          "language": "C++",
-          "description": "Blox Fruits Script Portable [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/UyenJansen57681/blox-fruits-script-portable",
-          "created_at": "2026-11-24T11:19:07Z"
-        },
-        {
-          "full_name": "MatthiasLane84/rob-run-cheat-portable",
-          "stars": 135,
-          "language": "C++",
-          "description": "Rob Run Cheat Portable [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/MatthiasLane84/rob-run-cheat-portable",
-          "created_at": "2026-11-24T11:13:03Z"
-        },
-        {
-          "full_name": "Truong81752/trust-wallet-metamask-seed-recovery-v3",
-          "stars": 135,
-          "language": "Python",
-          "description": "Trust Wallet Metamask Seed Recovery V3 [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/Truong81752/trust-wallet-metamask-seed-recovery-v3",
-          "created_at": "2026-11-24T11:12:23Z"
-        },
-        {
-          "full_name": "liu9029/turbovnc-patcher-activator",
-          "stars": 135,
-          "language": "C#",
-          "description": "Turbovnc Patcher Activator [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/liu9029/turbovnc-patcher-activator",
-          "created_at": "2026-11-24T19:01:52Z"
-        },
-        {
-          "full_name": "AdrianVieira80315/linusware-keyless-executor",
-          "stars": 134,
-          "language": "C++",
-          "description": "Linusware Keyless Executor [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/AdrianVieira80315/linusware-keyless-executor",
-          "created_at": "2026-11-24T19:12:00Z"
-        },
-        {
-          "full_name": "Volkov78996/fisch-script-macro-portable",
-          "stars": 134,
-          "language": "C++",
-          "description": "Fisch Script Macro Portable [2026] — Standalone Windows 10/11 (x64) Portable Release & Config Suite",
-          "url": "https://github.com/Volkov78996/fisch-script-macro-portable",
-          "created_at": "2026-11-24T11:19:07Z"
-        },
-        {
-          "full_name": "lesuzuki40434/bip39-mnemonic-seed-balance-scanner-v3",
-          "stars": 134,
-          "language": "Python",
-          "description": "Bip39 Mnemonic Seed Balance Scanner V3 [2026] — Standalone Windows 10/11 (x64) Release & Config",
-          "url": "https://github.com/lesuzuki40434/bip39-mnemonic-seed-balance-scanner-v3",
-          "created_at": "2026-11-24T11:12:23Z"
-        }
-      ],
-      "last_checked_at": "2026-12-01T07:26:08.063282",
-      "last_successful_fetch_at": "2026-11-24T21:41:03.616296",
-      "error": "github: status=error (GitHub Search falló: GitHub Search devolvió 0 repositorios)",
-      "stale_since": "2026-11-25T04:40:47.831497"
+      "status": "ok",
+      "since": "2026-11-25",
+      "window_days": 7,
+      "ai": [],
+      "general": [],
+      "items": [],
+      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
     },
     "hackernews": {
       "status": "ok",
@@ -2297,85 +1932,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-01T07:26:08.063282",
-      "last_successful_fetch_at": "2026-12-01T07:26:08.063282"
+      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 6989,
-          "downloads": 241735,
+          "likes": 7175,
+          "downloads": 264829,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
+          "id": "baidu/Unlimited-SVG",
+          "likes": 954,
+          "downloads": 206,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG"
+        },
+        {
+          "id": "Amazon-FMR/Ergo",
+          "likes": 850,
+          "downloads": 41,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1028,
-          "downloads": 659285,
+          "likes": 1161,
+          "downloads": 793413,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
           "id": "SulphurAI/Sulphur-3",
-          "likes": 1588,
-          "downloads": 966925,
+          "likes": 1647,
+          "downloads": 1033077,
           "pipeline_tag": "",
           "url": "https://huggingface.co/SulphurAI/Sulphur-3"
         },
         {
-          "id": "unsloth/Inkling-2-Mini-GGUF",
-          "likes": 1829,
-          "downloads": 4246128,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
-        },
-        {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 530,
-          "downloads": 2958,
+          "likes": 617,
+          "downloads": 4002,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
-          "id": "Lightricks/LTX-2.5",
-          "likes": 14142,
-          "downloads": 3074880,
-          "pipeline_tag": "image-to-video",
-          "url": "https://huggingface.co/Lightricks/LTX-2.5"
+          "id": "ibm-granite/granite-docling-v2-2b",
+          "likes": 290,
+          "downloads": 602,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        },
+        {
+          "id": "mistralai/Mistral-Multimodal-Embed-1B",
+          "likes": 261,
+          "downloads": 932,
+          "pipeline_tag": "feature-extraction",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+        },
+        {
+          "id": "unsloth/Inkling-2-Mini-GGUF",
+          "likes": 1897,
+          "downloads": 4564134,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
         },
         {
           "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-          "likes": 490,
-          "downloads": 171591,
+          "likes": 548,
+          "downloads": 201798,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
-        },
-        {
-          "id": "baidu/Unlimited-SVG",
-          "likes": 207,
-          "downloads": 0,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/baidu/Unlimited-SVG"
-        },
-        {
-          "id": "nvidia/Nemotron-Labs-Image-30B-A3B",
-          "likes": 517,
-          "downloads": 2688,
-          "pipeline_tag": "text-to-image",
-          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
-        },
-        {
-          "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-          "likes": 1217,
-          "downloads": 1626620,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
         }
       ],
-      "last_checked_at": "2026-12-01T07:26:08.063282",
-      "last_successful_fetch_at": "2026-12-01T07:26:08.063282"
+      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
     }
   }
 }
