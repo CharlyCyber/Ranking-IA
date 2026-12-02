@@ -22,6 +22,8 @@ from datetime import datetime, timedelta, timezone
 import httpx
 
 import src.config as cfg
+from src.artificial_analysis import SOURCE as AA_SOURCE
+from src.artificial_analysis import fetch_artificial_analysis
 from src.config import ADMIN_CHAT_ID, PUBLIC_CHANNEL_ID, TELEGRAM_TOKEN
 from src.db import Database, utc_now_iso
 from src.detector import (
@@ -212,6 +214,11 @@ class DataUpdater:
                 # 1. Captura: rankings + tendencias
                 fetched = await self.fetcher.fetch_all()
                 fetched.update(await fetch_trending())
+                prev_sources = (old or {}).get("sources") if isinstance(old, dict) else None
+                prev_aa = prev_sources.get(AA_SOURCE) if isinstance(prev_sources, dict) else None
+                aa_payload = await fetch_artificial_analysis(prev_aa)
+                if aa_payload is not None:  # None = sin clave: la fuente no existe
+                    fetched[AA_SOURCE] = aa_payload
                 result["sources_scraped"] = list(fetched)
 
                 # 2. Safety net: fuente inválida conserva sus datos anteriores
@@ -242,7 +249,9 @@ class DataUpdater:
                         merged[source] = {
                             **payload,
                             "last_checked_at": snap_iso,
-                            "last_successful_fetch_at": snap_iso,
+                            # Captura reutilizada (Artificial Analysis cada N h): conserva su fecha real.
+                            "last_successful_fetch_at": (payload.get("fetched_at") if payload.get("cached") else None)
+                            or snap_iso,
                         }
                         continue
 

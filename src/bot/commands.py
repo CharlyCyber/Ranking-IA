@@ -11,6 +11,7 @@ from telegram.ext import (
     ContextTypes,
 )
 
+import src.config as cfg
 from src.bot import common
 from src.bot.keyboards import _format_prefs_header, build_main_keyboard, build_prefs_keyboard
 from src.config import (
@@ -34,6 +35,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     chat_id = str(update.effective_chat.id)
     await asyncio.to_thread(common.db.add_subscriber, chat_id)
     channel_line = f"📢 Canal público rápido: <b>{escape_html(PUBLIC_CHANNEL_ID)}</b>\n" if PUBLIC_CHANNEL_ID else ""
+    aa_line = "Artificial Analysis, " if cfg.ARTIFICIAL_ANALYSIS_API_KEY else ""
     search_line = (
         "🔎 <b>Búsqueda web:</b> clave configurada; se intenta buscar en cada pregunta abierta.\n"
         if TAVILY_API_KEY
@@ -41,7 +43,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
     await update.message.reply_text(
         "¡Hola! Soy <b>Ranking AI Agent</b> 🏆, herramienta open-source para explorar rankings de IA.\n\n"
-        "📊 <b>Fuentes:</b> LMSYS Arena, OpenRouter, GitHub AI, Hugging Face y HN; revisa la hora del snapshot.\n"
+        f"📊 <b>Fuentes:</b> LMSYS Arena, {aa_line}OpenRouter, GitHub AI, Hugging Face y HN; revisa la hora del snapshot.\n"
         "⚡ <b>Consultas instantáneas:</b> usa los botones o <code>/buscar claude</code>.\n"
         f"{search_line}"
         "🧠 Las preguntas abiertas usan proveedores de IA configurados; no envíes información sensible.\n"

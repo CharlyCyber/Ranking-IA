@@ -10,6 +10,7 @@ from src.parsers import ParseError, parse_json
 MIN_MODELS = {
     "arena": 10,
     "openrouter": 5,
+    "artificialanalysis": 10,
 }
 
 ITEM_SOURCES = {"github", "hackernews", "huggingface"}

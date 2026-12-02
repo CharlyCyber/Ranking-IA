@@ -42,6 +42,7 @@ SOURCE_LABELS = {
     "github": "GitHub",
     "hackernews": "Hacker News",
     "huggingface": "Hugging Face",
+    "artificialanalysis": "Artificial Analysis",
 }
 
 

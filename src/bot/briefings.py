@@ -26,6 +26,7 @@ from src.config import (
 from src.html_utils import (
     escape_html,
 )
+from src.insights import AA_CREDIT, aa_models, fmt_aa_metrics
 from src.send_guard import (
     breaker_warning_text,
     claim_breaker_warning,
@@ -62,6 +63,12 @@ def _rankings_digest(snapshot: dict | None, changes: list[dict] | None = None) -
             for m in top_text:
                 parts.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code> elo")
 
+        top_aa = aa_models(snapshot, limit=3)
+        if top_aa:
+            parts.append("\n🧠 <b>Top Inteligencia (Artificial Analysis)</b>")
+            for m in top_aa:
+                parts.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — {fmt_aa_metrics(m)}")
+
         top_code = sorted(
             [m for m in arena_models if m.get("category") == "Code" and m.get("rank", 99) <= 4],
             key=lambda m: m.get("rank", 99),
@@ -92,9 +99,12 @@ async def build_hoy_text() -> str:
     # de la clave de caché para no servir un /hoy cacheado sin el aviso.
     stale_note = render_stale_warning(snapshot)
     stale_block = f"\n\n{stale_note}" if stale_note else ""
+    # La atribución a Artificial Analysis es obligatoria: se añade fuera del texto del LLM.
+    if aa_models(snapshot, limit=1):
+        stale_block += f"\n\n{AA_CREDIT}"
     stale_tag = hashlib.sha1(stale_note.encode("utf-8")).hexdigest()[:8] if stale_note else "ok"
     cache_key = (
-        f"hoy:v4.5:{snapshot.get('generated_at')}:{stale_tag}"
+        f"hoy:v4.6:{snapshot.get('generated_at')}:{stale_tag}"
         if isinstance(snapshot, dict) and snapshot.get("generated_at")
         else ""
     )
@@ -169,6 +179,12 @@ async def build_weekly_digest_text() -> str:
         for m in top_code:
             lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code> elo")
 
+    top_aa = aa_models(snapshot, limit=3)
+    if top_aa:
+        lines.append("\n🧠 <b>Top 3 Inteligencia (Artificial Analysis):</b>")
+        for m in top_aa:
+            lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — {fmt_aa_metrics(m)}")
+
     or_models = sorted((sources.get("openrouter") or {}).get("models") or [], key=lambda m: m.get("rank", 999))[:3]
     if or_models:
         lines.append("\n⚡ <b>Top 3 Uso OpenRouter:</b>")
@@ -178,6 +194,8 @@ async def build_weekly_digest_text() -> str:
     stale_note = render_stale_warning(snapshot)
     if stale_note:
         lines.append(f"\n{stale_note}")
+    if top_aa:
+        lines.append(f"\n{AA_CREDIT}")
     lines.append("\n💡 <i>Usa /seguir &lt;modelo&gt; para recibir alertas personalizadas o /menu para explorar todo.</i>")
     return "\n".join(lines)
 

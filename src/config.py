@@ -32,6 +32,10 @@ GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip() or None
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip() or None
 OPENROUTER_API_KEY = (os.getenv("OPENROUTER_API_KEY") or "").strip() or None
 TAVILY_API_KEY = (os.getenv("TAVILY_API_KEY") or "").strip() or None
+# Artificial Analysis (opcional): índice de inteligencia, velocidad y precio por modelo.
+# API gratuita con clave: 100 peticiones / 24 h compartidas (bot + GitHub Actions), así que
+# solo se consulta cada AA_REFRESH_HOURS y entre medias se reutiliza la última captura.
+ARTIFICIAL_ANALYSIS_API_KEY = (os.getenv("ARTIFICIAL_ANALYSIS_API_KEY") or "").strip() or None
 
 # Modelos configurables sin editar código. OpenRouter puede enrutar a un modelo gratuito
 # actualmente disponible; mantener una alternativa fija como respaldo.
@@ -93,6 +97,7 @@ UPDATE_INTERVAL_MINUTES = _env_int("UPDATE_INTERVAL_MINUTES", 60, minimum=1, max
 # Cooldown de alertas: máximo 1 broadcast cada N horas (digest diario por defecto).
 # Los cambios detectados durante el cooldown se guardan y aparecen en /hoy y en el
 # briefing diario, sin enviar mensajes intermedios. 0 = avisos instantáneos (ruidoso).
+AA_REFRESH_HOURS = _env_int("AA_REFRESH_HOURS", 6, minimum=1, maximum=48)
 ALERT_COOLDOWN_HOURS = _env_int("ALERT_COOLDOWN_HOURS", 24, minimum=0, maximum=168)
 
 # Fusible global (defensa en profundidad): nunca más de N envíos automáticos

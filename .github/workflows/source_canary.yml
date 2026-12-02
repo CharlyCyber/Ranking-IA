@@ -44,6 +44,7 @@ jobs:
         env:
           # Solo lectura de APIs públicas; sin Telegram ni base de datos.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}  # opcional
           SKIP_TELEGRAM_BROADCAST: "1"
         run: python -m src.canary --report canary_report.md
 

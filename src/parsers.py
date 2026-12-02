@@ -542,3 +542,64 @@ def parse_json(text: str):
         return json.loads(text)
     except (json.JSONDecodeError, TypeError) as exc:
         raise ParseError(f"JSON inválido: {exc}") from exc
+
+
+AA_TOP_N = 50  # Solo la cabeza del ranking: suficiente para vistas, búsqueda y alertas.
+
+
+def _num(value) -> float | None:
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def parse_artificial_analysis(pages: list[dict], top_n: int = AA_TOP_N) -> list[dict]:
+    """Parsea ``/api/v2/language/models/free`` (una o varias páginas) de Artificial Analysis.
+
+    Ordena por Intelligence Index (0-100) con ranking de competición: los empates comparten
+    puesto (1, 1, 3…), así un empate no hace "bailar" el nº1 entre ejecuciones.
+    """
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for page in pages or []:
+        data = page.get("data") if isinstance(page, dict) else None
+        if not isinstance(data, list):
+            raise ParseError("Artificial Analysis: respuesta sin 'data'")
+        for item in data:
+            if not isinstance(item, dict) or not item.get("name"):
+                continue
+            index = _num((item.get("evaluations") or {}).get("artificial_analysis_intelligence_index"))
+            if index is None:
+                continue  # sin medir: null nunca significa cero
+            uid = str(item.get("id") or item.get("slug") or item["name"])
+            if uid in seen:
+                continue
+            seen.add(uid)
+            pricing = item.get("pricing") or {}
+            perf3 = item.get("performance_v3") or {}
+            perf = item.get("performance") or {}
+            tps = _num(perf3.get("mean_output_tokens_per_second"))
+            if tps is None:
+                tps = _num(perf.get("median_output_tokens_per_second"))
+            rows.append(
+                {
+                    "model": str(item["name"]).strip()[:120],
+                    "slug": item.get("slug"),
+                    "creator": (item.get("model_creator") or {}).get("name"),
+                    "index": round(index, 1),
+                    "prompt_per_m": _num(pricing.get("price_1m_input_tokens")),
+                    "completion_per_m": _num(pricing.get("price_1m_output_tokens")),
+                    "tokens_per_second": round(tps) if tps is not None else None,
+                    "release_date": item.get("release_date"),
+                }
+            )
+
+    if len(rows) < 3:
+        raise ParseError(f"Artificial Analysis: solo {len(rows)} modelos con índice")
+    rows.sort(key=lambda r: (-r["index"], r["model"].lower()))
+    rank = 0
+    prev = None
+    for pos, row in enumerate(rows, 1):
+        if row["index"] != prev:
+            rank, prev = pos, row["index"]
+        row["rank"] = rank
+        row["score"] = int(round(row["index"]))  # entero para validador/histórico; "index" conserva el decimal
+    return rows[:top_n]

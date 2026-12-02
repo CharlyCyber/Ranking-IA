@@ -19,6 +19,7 @@ Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API 
 - **Scraping y APIs resilientes (2026+)**:
   - **LMSYS / Arena**: soporte dual de tablas clásicas y tarjetas modernas (12 categorías: `Text`, `Agent`, `WebDev`, `Vision`, `Document`, `Search`, imagen y vídeo).
   - **OpenRouter**: uso semanal de tokens (con soporte de crecimientos `>999%` y negativos) + cruce automático con la **API pública gratuita `/api/v1/models`** para precios `$/1M tokens`, contexto y modelos `:free`.
+  - **Artificial Analysis** (opcional, con `ARTIFICIAL_ANALYSIS_API_KEY`): Intelligence Index 0-100, velocidad (tok/s) y precio por modelo vía su API gratuita. Se refresca cada `AA_REFRESH_HOURS` (6 h) para no agotar la cuota de 100 peticiones/día; solo alerta de nuevo nº1, entradas al Top 10 y podio. Datos atribuidos a [artificialanalysis.ai](https://artificialanalysis.ai/) en cada vista.
   - **GitHub Search API**, **Hugging Face Trending (Open-Weights)** y **Hacker News** (Algolia + fallback Firebase).
 - **Ingeniería de IA segura y sin coste descontrolado**:
   - **Menús interactivos y buscador a 0 tokens** (`/menu`, `/buscar`, `/chart`): las consultas habituales responden en `<50 ms` sin gastar llamadas al LLM.
@@ -53,6 +54,7 @@ src/
 │   └── jobs.py        # Error handler, jobs programados y post_init
 ├── send_guard.py  # Fusible global de envíos + aviso de fuentes caídas
 ├── canary.py      # Prueba semanal de las fuentes contra las webs reales
+├── artificial_analysis.py # Fuente opcional Artificial Analysis (índice, velocidad, precio) con caché de cuota
 ├── transcriber.py # Notas de voz / audios → texto (Groq Whisper, con respaldo Gemini)
 ├── brain.py       # Multi-proveedor configurable + respuestas fundamentadas, citas y guardrails
 ├── live_search.py # Búsqueda web opcional bajo demanda (Tavily) con URLs/citas validadas

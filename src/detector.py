@@ -23,6 +23,11 @@ HF_MIN_LIKES = 100
 MAX_EVENTS = 10
 
 SCORE_SOURCES = {"arena"}
+# Nombre legible en los textos de alerta (el resto usa su clave tal cual).
+SOURCE_DISPLAY = {"artificialanalysis": "Artificial Analysis"}
+# Artificial Analysis ordena cientos de modelos: solo noticias de cabeza (nº1, entradas
+# al Top 10 y podio). Sin "movimientos" para no generar ruido con cada reajuste.
+SOURCE_EVENT_KINDS = {"artificialanalysis": {"top1", "new", "podium"}}
 CODING_CATEGORIES = {"code", "coding", "webdev", "image-to-webdev"}
 
 
@@ -176,7 +181,8 @@ def _diff_models(
         if not old_group:
             continue
         base_group = base_groups.get(category) or {}
-        raw_label = f"{source}" if category == "default" else f"{source} · {category}"
+        shown = SOURCE_DISPLAY.get(source, source)
+        raw_label = shown if category == "default" else f"{shown} · {category}"
         label = escape_html(raw_label)
 
         # 1. Cambio de top-1 (usando clave canónica para ignorar cambios de formato entre fuentes)
@@ -293,6 +299,9 @@ def _diff_models(
     if source == "openrouter":
         events.extend(_diff_free_models(old_payload, new_payload))
 
+    allowed = SOURCE_EVENT_KINDS.get(source)
+    if allowed is not None:
+        events = [e for e in events if e.get("kind") in allowed]
     return events
 
 
