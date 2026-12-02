@@ -598,7 +598,7 @@ def parse_artificial_analysis(pages: list[dict], top_n: int = AA_TOP_N) -> list[
                     "index": round(index, 1),
                     "prompt_per_m": price_in if price_in is not None and price_in >= 0 else None,
                     "completion_per_m": price_out if price_out is not None and price_out >= 0 else None,
-                    "tokens_per_second": round(tps) if tps is not None else None,
+                    "tokens_per_second": round(tps) if tps is not None and tps >= 0 else None,
                     "release_date": item.get("release_date"),
                 }
             )

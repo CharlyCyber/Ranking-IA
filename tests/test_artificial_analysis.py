@@ -394,3 +394,8 @@ class TestRevisionCubic:
         no_v3.pop("performance_v3")
         models = parse_artificial_analysis([_page([no_v3, _item(2, 70), _item(3, 60)])])
         assert models[0]["tokens_per_second"] is None, "no mezcla la mediana v1 con la media v3"
+
+    def test_velocidad_negativa_se_descarta(self):
+        bad = _item(1, 80, performance_v3={"mean_output_tokens_per_second": -5})
+        models = parse_artificial_analysis([_page([bad, _item(2, 70), _item(3, 60)])])
+        assert models[0]["tokens_per_second"] is None
