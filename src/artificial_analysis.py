@@ -71,17 +71,24 @@ async def fetch_artificial_analysis(previous: dict | None = None, now: datetime 
             timeout=20,
         ) as client:
             for page in range(1, MAX_PAGES + 1):
-                resp = await client.get(API_URL, params={"page": page})
-                if resp.status_code == 429:
-                    if pages:
-                        break  # con la 1.ª página basta para el top
-                    return _error("cuota diaria de la API agotada (429)")
-                if resp.status_code in (401, 403):
-                    return _error(f"clave inválida o sin acceso al endpoint gratuito ({resp.status_code})")
-                resp.raise_for_status()
-                body = resp.json()
+                try:
+                    resp = await client.get(API_URL, params={"page": page})
+                    if resp.status_code == 429 and not pages:
+                        return _error("cuota diaria de la API agotada (429)")
+                    if resp.status_code in (401, 403):
+                        return _error(f"clave inválida o sin acceso al endpoint gratuito ({resp.status_code})")
+                    resp.raise_for_status()
+                    body = resp.json()
+                except (httpx.HTTPError, ValueError) as exc:
+                    if pages:  # fallo en la página 2+: la 1.ª basta para el top
+                        logger.info("Artificial Analysis página %s omitida: %s", page, exc)
+                        break
+                    raise
+                if not isinstance(body, dict):
+                    raise ParseError("respuesta no es un objeto JSON")
                 pages.append(body)
-                if not (body.get("pagination") or {}).get("has_more"):
+                pagination = body.get("pagination")
+                if not (isinstance(pagination, dict) and pagination.get("has_more")):
                     break
         models = parse_artificial_analysis(pages)
     except (httpx.HTTPError, ValueError, ParseError) as exc:

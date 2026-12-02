@@ -62,12 +62,9 @@ class TestParser:
         models = parse_artificial_analysis([_page([_item(1, None), _item(2, 40), _item(3, 30), _item(4, 20)])])
         assert "Model 1" not in [m["model"] for m in models]
 
-    def test_fallback_a_performance_v1_y_paginas_sin_duplicados(self):
-        no_v3 = _item(1, 80)
-        no_v3.pop("performance_v3")
-        models = parse_artificial_analysis([_page([no_v3, _item(2, 70)]), _page([_item(2, 70), _item(3, 60)])])
+    def test_paginas_sin_duplicados(self):
+        models = parse_artificial_analysis([_page([_item(1, 80), _item(2, 70)]), _page([_item(2, 70), _item(3, 60)])])
         assert len(models) == 3
-        assert models[0]["tokens_per_second"] == 80
 
     def test_basura_lanza_error(self):
         with pytest.raises(ParseError):
@@ -213,7 +210,7 @@ class TestVistas:
         from src.brain import _context_freshness_footer as _provenance_footer
 
         ctx = build_context(_snap(parse_artificial_analysis([_models_page()])))
-        assert "[ARTIFICIAL ANALYSIS" in ctx and "índice 70.0, 62 tok/s, $1.25/$10.00" in ctx
+        assert "[ARTIFICIAL ANALYSIS" in ctx and "índice 70.0 · 62 tok/s · $1.25 / $10.00 por 1M tok" in ctx
         assert "https://artificialanalysis.ai/" in _provenance_footer(ctx)
 
     def test_boton_del_menu_solo_con_clave(self, monkeypatch):
@@ -295,3 +292,105 @@ class TestUpdater:
         await updater.check_and_update()
         with open(updater.output_path, encoding="utf-8") as f:
             assert "artificialanalysis" not in json.load(f)["sources"]
+
+
+class TestRevisionCubic:
+    """Fallos detectados en la revisión del PR #25."""
+
+    async def test_excepcion_inesperada_de_aa_no_tumba_la_actualizacion(self, tmp_path, monkeypatch):
+        from tests.test_updater import OLD_V3, _make_updater, _models
+
+        async def boom(previous=None, now=None):
+            raise RuntimeError("cambio de formato inesperado")
+
+        monkeypatch.setattr("src.updater.fetch_artificial_analysis", boom)
+        updater, _ = _make_updater(tmp_path, monkeypatch, {"arena": {"status": "ok", "models": _models()}},
+                                   old_snapshot=OLD_V3)
+        result = await updater.check_and_update()
+        assert result["success"] is True
+        with open(updater.output_path, encoding="utf-8") as f:
+            saved = json.load(f)
+        assert saved["sources"]["arena"]["status"] == "ok"
+        assert saved["sources"]["artificialanalysis"]["status"] == "error"
+
+    async def test_canary_sobrevive_a_excepcion_de_aa(self, monkeypatch):
+        import src.canary as canary
+
+        class Fetcher:
+            async def fetch_all(self):
+                return {}
+
+        async def no_trending():
+            return {}
+
+        async def boom():
+            raise RuntimeError("x")
+
+        monkeypatch.setattr(canary, "DataFetcher", Fetcher)
+        monkeypatch.setattr(canary, "fetch_trending", no_trending)
+        monkeypatch.setattr(canary, "fetch_artificial_analysis", boom)
+        report, _ = await canary.run()
+        aa_line = next(line for line in report.splitlines() if line.startswith("| artificialanalysis"))
+        assert "✅" in aa_line and "(opcional)" in aa_line
+
+    def test_buscador_aa_no_pisa_precio_ni_gratis_de_openrouter(self):
+        snap = _snap(parse_artificial_analysis([_page([_item(i, 70 - i, "Kimi K3" if i == 0 else None)
+                                                         for i in range(12)])]))
+        snap["sources"]["openrouter"] = {"status": "ok", "models": [
+            {"rank": 2, "model": "Kimi K3", "prompt_per_m": 0.0, "completion_per_m": 0.0,
+             "context_length": 262144, "is_free": True}]}
+        hit = search_models(snap, "kimi")[0]
+        assert hit["is_free"] is True and hit["context_length"] == 262144
+        assert hit["prompt_per_m"] == 0.0
+
+    def test_precio_parcial_no_se_muestra_como_cero(self):
+        from src.insights import fmt_aa_metrics
+
+        m = {"index": 70, "tokens_per_second": 50, "prompt_per_m": 1.0, "completion_per_m": None}
+        assert "$" not in fmt_aa_metrics(m)
+        snap = _snap([{**m, "rank": i + 1, "model": f"m{i}", "score": 70} for i in range(3)])
+        assert "$0.00" not in build_context(snap)
+
+    async def test_fallo_5xx_en_pagina_2_usa_la_1(self, monkeypatch):
+        monkeypatch.setattr("src.config.ARTIFICIAL_ANALYSIS_API_KEY", "k")
+
+        def handler(request):
+            if request.url.params["page"] == "1":
+                return httpx.Response(200, json=_page([_item(i, 70 - i) for i in range(12)], has_more=True))
+            return httpx.Response(503, text="upstream down")
+
+        _mock_http(monkeypatch, handler)
+        res = await aa.fetch_artificial_analysis(now=NOW)
+        assert res["status"] == "ok" and len(res["models"]) == 12
+
+    def test_salto_grande_al_top10_o_al_podio_si_avisa(self):
+        base = parse_artificial_analysis([_models_page(20)])
+
+        def moved(frm, to):
+            new = [dict(m) for m in base]
+            for m in new:
+                if m["rank"] == frm:
+                    m["rank"] = to
+                elif to <= m["rank"] < frm:
+                    m["rank"] += 1
+            return detect_changes(_snap(base), _snap(new))
+
+        assert any(e["kind"] == "new" and "13 → 10" in e["text"] for e in moved(13, 10))
+        assert any(e["kind"] == "podium" and "5 → 2" in e["text"] for e in moved(5, 2))
+        jump_to_1 = moved(6, 1)
+        assert [e["kind"] for e in jump_to_1].count("top1") == 1
+        assert not any(e["kind"] == "podium" for e in jump_to_1), "sin duplicar el aviso del nº1"
+        assert moved(18, 14) == [], "un movimiento en la cola no es noticia"
+
+    def test_indices_imposibles_y_esquema_cambiado(self):
+        weird = [_item(1, float("nan")), _item(2, 140), _item(3, float("inf")),
+                 _item(4, 50, model_creator="Lab raro", pricing=None), _item(5, 40), _item(6, 30)]
+        models = parse_artificial_analysis([_page(weird)])
+        assert [m["model"] for m in models] == ["Model 4", "Model 5", "Model 6"]
+        assert models[0]["creator"] is None and models[0]["prompt_per_m"] is None
+
+    def test_solo_performance_v3(self):
+        no_v3 = _item(1, 80)
+        no_v3.pop("performance_v3")
+        models = parse_artificial_analysis([_page([no_v3, _item(2, 70), _item(3, 60)])])
+        assert models[0]["tokens_per_second"] is None, "no mezcla la mediana v1 con la media v3"

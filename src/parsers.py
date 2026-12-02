@@ -9,6 +9,7 @@ cuando no encuentran filas utilizables, para que la capa de validación decida.
 """
 
 import json
+import math
 import re
 
 
@@ -548,7 +549,16 @@ AA_TOP_N = 50  # Solo la cabeza del ranking: suficiente para vistas, búsqueda y
 
 
 def _num(value) -> float | None:
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+    """Número finito o None (bool, NaN, ±inf y no numéricos → None)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    return value if math.isfinite(value) else None
+
+
+def _obj(value) -> dict:
+    """Objeto anidado o {} si la API cambia su forma (evita AttributeError fuera del parser)."""
+    return value if isinstance(value, dict) else {}
 
 
 def parse_artificial_analysis(pages: list[dict], top_n: int = AA_TOP_N) -> list[dict]:
@@ -566,27 +576,28 @@ def parse_artificial_analysis(pages: list[dict], top_n: int = AA_TOP_N) -> list[
         for item in data:
             if not isinstance(item, dict) or not item.get("name"):
                 continue
-            index = _num((item.get("evaluations") or {}).get("artificial_analysis_intelligence_index"))
-            if index is None:
-                continue  # sin medir: null nunca significa cero
+            index = _num(_obj(item.get("evaluations")).get("artificial_analysis_intelligence_index"))
+            if index is None or not 0 <= index <= 100:
+                continue  # sin medir (null nunca es cero) o fuera de la escala 0-100
             uid = str(item.get("id") or item.get("slug") or item["name"])
             if uid in seen:
                 continue
             seen.add(uid)
-            pricing = item.get("pricing") or {}
-            perf3 = item.get("performance_v3") or {}
-            perf = item.get("performance") or {}
-            tps = _num(perf3.get("mean_output_tokens_per_second"))
-            if tps is None:
-                tps = _num(perf.get("median_output_tokens_per_second"))
+            pricing = _obj(item.get("pricing"))
+            # Solo Performance v3 (media): los campos "performance" (mediana) devuelven null desde
+            # el 10-dic-2026 y mezclar ambos estadísticos en una columna confundiría la comparación.
+            tps = _num(_obj(item.get("performance_v3")).get("mean_output_tokens_per_second"))
+            price_in = _num(pricing.get("price_1m_input_tokens"))
+            price_out = _num(pricing.get("price_1m_output_tokens"))
+            creator = _obj(item.get("model_creator")).get("name")
             rows.append(
                 {
                     "model": str(item["name"]).strip()[:120],
-                    "slug": item.get("slug"),
-                    "creator": (item.get("model_creator") or {}).get("name"),
+                    "slug": item.get("slug") if isinstance(item.get("slug"), str) else None,
+                    "creator": str(creator)[:60] if creator else None,
                     "index": round(index, 1),
-                    "prompt_per_m": _num(pricing.get("price_1m_input_tokens")),
-                    "completion_per_m": _num(pricing.get("price_1m_output_tokens")),
+                    "prompt_per_m": price_in if price_in is not None and price_in >= 0 else None,
+                    "completion_per_m": price_out if price_out is not None and price_out >= 0 else None,
                     "tokens_per_second": round(tps) if tps is not None else None,
                     "release_date": item.get("release_date"),
                 }

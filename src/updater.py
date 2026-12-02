@@ -216,7 +216,11 @@ class DataUpdater:
                 fetched.update(await fetch_trending())
                 prev_sources = (old or {}).get("sources") if isinstance(old, dict) else None
                 prev_aa = prev_sources.get(AA_SOURCE) if isinstance(prev_sources, dict) else None
-                aa_payload = await fetch_artificial_analysis(prev_aa)
+                try:
+                    aa_payload = await fetch_artificial_analysis(prev_aa)
+                except Exception as exc:  # noqa: BLE001 — opcional: nunca tumba el resto de fuentes
+                    logger.error("Artificial Analysis: %s", exc, exc_info=True)
+                    aa_payload = {"status": "error", "error": f"Artificial Analysis: {exc}"[:300]}
                 if aa_payload is not None:  # None = sin clave: la fuente no existe
                     fetched[AA_SOURCE] = aa_payload
                 result["sources_scraped"] = list(fetched)

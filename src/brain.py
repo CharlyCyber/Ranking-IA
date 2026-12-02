@@ -31,7 +31,7 @@ from src.config import (
 )
 from src.db import Database
 from src.html_utils import escape_html, safe_url, sanitize_telegram_html, strip_html
-from src.insights import render_offline_answer
+from src.insights import fmt_aa_metrics, render_offline_answer
 from src.live_search import format_search_evidence, is_public_http_url
 
 logger = logging.getLogger(__name__)
@@ -661,11 +661,7 @@ def build_context(snapshot: dict | None) -> str:
         if source == "artificialanalysis":
             lines.append(f"\n[ARTIFICIAL ANALYSIS{stale_note}] (Intelligence Index 0-100; más = más capaz)")
             for m in sorted(payload.get("models") or [], key=lambda x: x.get("rank", 999))[:12]:
-                metric = f"índice {m.get('index', m.get('score'))}"
-                if m.get("tokens_per_second") is not None:
-                    metric += f", {m['tokens_per_second']} tok/s"
-                if m.get("prompt_per_m") is not None:
-                    metric += f", ${m['prompt_per_m']:.2f}/${m.get('completion_per_m') or 0:.2f} /1M tok"
+                metric = strip_html(fmt_aa_metrics(m))
                 lines.append(f"    {m.get('rank')}. {m.get('model')} ({m.get('creator') or '?'}) — {metric}")
             continue
 

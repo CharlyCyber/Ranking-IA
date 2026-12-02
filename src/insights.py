@@ -60,8 +60,9 @@ def fmt_aa_metrics(m: dict) -> str:
     parts = [f"índice <code>{escape_html(str(idx))}</code>"]
     if m.get("tokens_per_second") is not None:
         parts.append(f"{m['tokens_per_second']} tok/s")
-    if m.get("prompt_per_m") is not None or m.get("completion_per_m") is not None:
-        parts.append(fmt_price(m.get("prompt_per_m"), m.get("completion_per_m")))
+    # Solo con ambos precios: uno ausente (null = sin medir) no puede mostrarse como $0.
+    if m.get("prompt_per_m") is not None and m.get("completion_per_m") is not None:
+        parts.append(fmt_price(m["prompt_per_m"], m["completion_per_m"]))
     return " · ".join(parts)
 
 
@@ -75,7 +76,8 @@ def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[di
     aggregated: dict[str, dict] = {}
 
     sources = snapshot["sources"]
-    for src_name in ("arena", AA_SOURCE, "openrouter"):
+    # AA va al final: su precio solo rellena huecos y no pisa el de OpenRouter (contexto, gratis).
+    for src_name in ("arena", "openrouter", AA_SOURCE):
         src = sources.get(src_name)
         if not isinstance(src, dict) or src.get("status") not in ("ok", "stale"):
             continue

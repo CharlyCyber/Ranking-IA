@@ -249,7 +249,30 @@ def _diff_models(
             new_rank = entry.get("rank", 0)
             delta_step = old_rank - new_rank
             delta_base = base_rank - new_rank
-            if delta_step != 0 and abs(delta_base) >= MOVE_THRESHOLD:
+            if (
+                delta_step > 0
+                and source in SOURCE_EVENT_KINDS
+                and "move" not in SOURCE_EVENT_KINDS[source]
+                and new_rank != 1  # el nº1 ya tiene su evento "top1"
+                and (old_rank > 10 >= new_rank or (new_rank <= 3 and old_rank > 3))
+            ):
+                # Fuente sin "movimientos" (AA): un salto grande que cruza al Top 10 o al
+                # podio sigue siendo noticia y se clasifica como tal en vez de filtrarse.
+                into_podium = new_rank <= 3
+                events.append(
+                    {
+                        "kind": "podium" if into_podium else "new",
+                        "source": source,
+                        "category": category,
+                        "models": [model],
+                        "text": (
+                            f"{'🏅' if into_podium else '🆕'} <b>{escape_html(model)}</b> "
+                            f"{'sube al podio' if into_podium else 'entra al Top 10'} de {label}: "
+                            f"puesto {old_rank} → {new_rank}."
+                        ),
+                    },
+                )
+            elif delta_step != 0 and abs(delta_base) >= MOVE_THRESHOLD:
                 arrow = "📈" if delta_base > 0 else "📉"
                 events.append(
                     {
