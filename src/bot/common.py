@@ -29,6 +29,7 @@ from src.html_utils import (
     split_html_message,
     strip_html,
 )
+from src.telegram_errors import is_unreachable_chat_error  # noqa: F401  (reexportado)
 from src.updater import DataUpdater
 
 logger = logging.getLogger(__name__)
@@ -81,14 +82,6 @@ def split_message(text: str, limit: int = 4000) -> list[str]:
 def _strip_html(text: str) -> str:
     """Fallback plano si Telegram rechaza el HTML."""
     return strip_html(text)
-
-
-_UNREACHABLE_MARKERS = ("forbidden", "bot was blocked", "chat not found", "user is deactivated")
-
-
-def is_unreachable_chat_error(exc: BaseException) -> bool:
-    """El chat ya no puede recibir mensajes (bloqueó el bot, no existe o cuenta borrada)."""
-    return any(t in str(exc).lower() for t in _UNREACHABLE_MARKERS)
 
 
 async def send_html(bot, chat_id: int | str, text: str, reply_markup=None, *, raise_unreachable: bool = False) -> bool:

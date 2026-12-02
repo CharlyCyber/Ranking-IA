@@ -359,6 +359,8 @@ class Database:
         limit: int = 8,
     ) -> dict[str, list]:
         """Devuelve series temporales compactas desde elo_history sin leer snapshots JSON completos."""
+        if source in RETIRED_SOURCES:
+            return {}
         if source == "arena" and not category:
             category = "Text"
         cutoff = (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=days)).isoformat()
@@ -399,10 +401,10 @@ class Database:
         sql = "SELECT created_at, data FROM snapshots WHERE created_at >= ? ORDER BY id DESC"
         remote = self._turso_exec(sql, (cutoff,))
         if remote is not None:
-            return [{"created_at": r[0], "data": json.loads(r[1])} for r in remote]
+            return [{"created_at": r[0], "data": strip_retired_sources(json.loads(r[1]))} for r in remote]
         with self._connect() as conn:
             rows = conn.execute(sql, (cutoff,)).fetchall()
-            return [{"created_at": r[0], "data": json.loads(r[1])} for r in rows]
+            return [{"created_at": r[0], "data": strip_retired_sources(json.loads(r[1]))} for r in rows]
 
     # ----------------------------------------------------------------- changes
 

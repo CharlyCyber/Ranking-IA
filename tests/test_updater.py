@@ -463,5 +463,7 @@ def test_lectura_de_snapshot_elimina_fuentes_retiradas(tmp_path):
     }})
     data = db.get_latest_snapshot()["data"]
     assert set(data["sources"]) == {"arena"}
+    assert all("design" not in s["data"]["sources"] for s in db.get_snapshots(days=3650))
+    assert db.get_elo_series(source="design", days=3650) == {}
     clean = {"sources": {"arena": {}}}
     assert strip_retired_sources(clean) is clean, "sin fuentes retiradas no copia"

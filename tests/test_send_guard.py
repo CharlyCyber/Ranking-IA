@@ -291,3 +291,33 @@ class TestSuscriptorInalcanzable:
                 raise Exception("Forbidden: bot was blocked by the user")
 
         assert await common.send_html(Bot(), 1, "hola") is False
+
+
+    async def test_fallo_al_dar_de_baja_no_corta_el_reparto(self, tmp_path, monkeypatch):
+        from src.bot import briefings as m
+        from src.bot import common
+
+        db = _db(tmp_path)
+        for cid in ("111", "888", "999"):
+            db.add_subscriber(cid)
+
+        def broken_remove(cid):
+            raise RuntimeError("database is locked")
+
+        monkeypatch.setattr(db, "remove_subscriber", broken_remove)
+
+        class Bot:
+            def __init__(self):
+                self.sent = []
+
+            async def send_message(self, chat_id, text, **kwargs):
+                if str(chat_id) == "888":
+                    raise Exception("Forbidden: user is deactivated")
+                self.sent.append(str(chat_id))
+
+        bot = Bot()
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
+        monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
+        assert await m._deliver_scheduled_brief(bot, "b") == 2
+        assert sorted(bot.sent) == ["111", "999"]

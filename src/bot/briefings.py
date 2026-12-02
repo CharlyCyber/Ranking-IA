@@ -237,7 +237,10 @@ async def _deliver_scheduled_brief(bot, text: str, kind: str = "briefing") -> in
         except Exception as exc:  # noqa: BLE001
             if common.is_unreachable_chat_error(exc):
                 logger.info("Suscriptor %s inalcanzable (%s); se da de baja.", cid, exc)
-                await asyncio.to_thread(common.db.remove_subscriber, cid)
+                try:
+                    await asyncio.to_thread(common.db.remove_subscriber, cid)
+                except Exception as db_exc:  # noqa: BLE001 — no cortar el reparto al resto
+                    logger.error("No se pudo dar de baja a %s: %s", cid, db_exc)
             else:
                 logger.error("No se pudo enviar el briefing a %s: %s", cid, exc)
         if idx + 1 < len(subs):
