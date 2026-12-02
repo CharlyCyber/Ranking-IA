@@ -46,9 +46,12 @@ async def olvidar_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     )
 
 
-async def _answer_open_query(update: Update, context: ContextTypes.DEFAULT_TYPE, user_text: str) -> None:
-    """Pipeline compartido de chat abierto: rate limit → presupuesto → Multi-LLM."""
-    user_id = update.effective_user.id if update.effective_user else update.effective_chat.id
+# La Bot API solo deja descargar archivos de hasta 20 MB (getFile), menos que los 25 MB de Groq.
+TELEGRAM_MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024
+
+
+async def _check_chat_quota(update: Update, user_id: int | str) -> bool:
+    """Rate limit por usuario + presupuesto diario compartido. Responde y devuelve False si no hay cupo."""
 
     allowed = await asyncio.to_thread(
         common.db.consume_limit, f"chat:{user_id}", USER_RATE_LIMIT, 3600
@@ -60,7 +63,7 @@ async def _answer_open_query(update: Update, context: ContextTypes.DEFAULT_TYPE,
             parse_mode="HTML",
             reply_markup=build_main_keyboard(),
         )
-        return
+        return False
 
     if budget_remaining() <= 0:
         await update.message.reply_text(
@@ -69,6 +72,24 @@ async def _answer_open_query(update: Update, context: ContextTypes.DEFAULT_TYPE,
             parse_mode="HTML",
             reply_markup=build_main_keyboard(),
         )
+        return False
+    return True
+
+
+def _user_id(update: Update) -> int | str:
+    return update.effective_user.id if update.effective_user else update.effective_chat.id
+
+
+async def _answer_open_query(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, user_text: str, *, quota_checked: bool = False
+) -> None:
+    """Pipeline compartido de chat abierto: rate limit → presupuesto → Multi-LLM.
+
+    ``quota_checked=True`` cuando el llamador (notas de voz) ya cobró la cuota antes
+    de transcribir: así se cobra una sola vez y no se transcribe sin cupo.
+    """
+    user_id = _user_id(update)
+    if not quota_checked and not await _check_chat_quota(update, user_id):
         return
 
     await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
@@ -132,11 +153,15 @@ async def handle_voice_message(update: Update, context: ContextTypes.DEFAULT_TYP
         return
 
     file_size = getattr(media, "file_size", None) or 0
-    if file_size > MAX_AUDIO_BYTES:
+    if file_size > min(MAX_AUDIO_BYTES, TELEGRAM_MAX_DOWNLOAD_BYTES):
         await message.reply_text(
-            "🎙️ El audio es demasiado grande (el límite son ~25 MB / 20 minutos). "
+            "🎙️ El audio es demasiado grande (Telegram permite descargar hasta ~20 MB). "
             "Envía una nota más corta, por favor."
         )
+        return
+
+    # Cuota ANTES de descargar y transcribir: sin cupo no se gasta Groq/Gemini.
+    if not await _check_chat_quota(update, _user_id(update)):
         return
 
     await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
@@ -157,7 +182,7 @@ async def handle_voice_message(update: Update, context: ContextTypes.DEFAULT_TYP
     try:
         transcript = await asyncio.to_thread(transcribe_audio, audio_bytes, filename, mime_type)
     except AudioTooLargeError:
-        await message.reply_text("🎙️ El audio supera el límite permitido (~25 MB). Envía uno más corto.")
+        await message.reply_text("🎙️ El audio supera el límite permitido (~20 MB). Envía uno más corto.")
         return
     except Exception as e:  # noqa: BLE001
         logger.error("Error inesperado transcribiendo audio: %s", e, exc_info=True)
@@ -172,4 +197,4 @@ async def handle_voice_message(update: Update, context: ContextTypes.DEFAULT_TYP
 
     preview = transcript if len(transcript) <= 300 else transcript[:300].rstrip() + "…"
     await message.reply_text(f"🎙️ Entendí: <i>{escape_html(preview)}</i>", parse_mode="HTML")
-    await _answer_open_query(update, context, transcript)
+    await _answer_open_query(update, context, transcript, quota_checked=True)

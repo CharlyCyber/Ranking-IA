@@ -450,3 +450,18 @@ async def test_fuente_retirada_desaparece_del_snapshot_sin_avisos(tmp_path, monk
         saved = json.load(f)
     assert "design" not in saved["sources"]
     assert bot.sent == []
+
+
+def test_lectura_de_snapshot_elimina_fuentes_retiradas(tmp_path):
+    """Turso/SQLite/rankings.json antiguos con Design Arena: nunca llega a /status, LLM ni web."""
+    from src.db import strip_retired_sources
+
+    db = Database(str(tmp_path / "s.db"))
+    db.save_snapshot({"generated_at": "2026-11-30T08:00:00", "sources": {
+        "arena": {"status": "ok", "models": _models()},
+        "design": {"status": "stale", "models": _models(6)},
+    }})
+    data = db.get_latest_snapshot()["data"]
+    assert set(data["sources"]) == {"arena"}
+    clean = {"sources": {"arena": {}}}
+    assert strip_retired_sources(clean) is clean, "sin fuentes retiradas no copia"

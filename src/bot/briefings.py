@@ -232,10 +232,11 @@ async def _deliver_scheduled_brief(bot, text: str, kind: str = "briefing") -> in
         cid = sub["chat_id"]
         try:
             target: int | str = int(cid) if str(cid).lstrip("-").isdigit() else str(cid)
-            if await common.send_html(bot, target, text):
+            if await common.send_html(bot, target, text, raise_unreachable=True):
                 delivered += 1
         except Exception as exc:  # noqa: BLE001
-            if any(t in str(exc).lower() for t in ("forbidden", "bot was blocked", "chat not found")):
+            if common.is_unreachable_chat_error(exc):
+                logger.info("Suscriptor %s inalcanzable (%s); se da de baja.", cid, exc)
                 await asyncio.to_thread(common.db.remove_subscriber, cid)
             else:
                 logger.error("No se pudo enviar el briefing a %s: %s", cid, exc)

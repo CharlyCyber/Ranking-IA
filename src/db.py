@@ -16,7 +16,7 @@ from uuid import uuid4
 
 import httpx
 
-from src.config import TURSO_AUTH_TOKEN, TURSO_DATABASE_URL
+from src.config import RETIRED_SOURCES, TURSO_AUTH_TOKEN, TURSO_DATABASE_URL
 
 logger = logging.getLogger(__name__)
 _ORIG_HTTPX_POST = httpx.post
@@ -37,6 +37,15 @@ def _normalize_turso_url(url: str) -> str:
         url = "https://" + url[len("libsql://") :]
     return url.rstrip("/") + "/v2/pipeline"
 
+
+
+def strip_retired_sources(data):
+    """Quita ``RETIRED_SOURCES`` del snapshot (sin mutar el original)."""
+    if not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
+        return data
+    if not RETIRED_SOURCES.intersection(data["sources"]):
+        return data
+    return {**data, "sources": {k: v for k, v in data["sources"].items() if k not in RETIRED_SOURCES}}
 
 class Database:
     def __init__(self, db_path: str = DB_PATH, turso_url: str | None = None, turso_token: str | None = None):
@@ -300,11 +309,11 @@ class Database:
         sql = "SELECT created_at, data FROM snapshots ORDER BY id DESC LIMIT 1"
         remote = self._turso_exec(sql)
         if remote:
-            return {"created_at": remote[0][0], "data": json.loads(remote[0][1])}
+            return {"created_at": remote[0][0], "data": strip_retired_sources(json.loads(remote[0][1]))}
         with self._connect() as conn:
             row = conn.execute(sql).fetchone()
             if row:
-                return {"created_at": row[0], "data": json.loads(row[1])}
+                return {"created_at": row[0], "data": strip_retired_sources(json.loads(row[1]))}
         return None
 
     def get_or_seed_latest_snapshot(self, json_path: str = os.path.join("data", "rankings.json")) -> dict | None:
@@ -316,7 +325,7 @@ class Database:
                 with open(json_path, "r", encoding="utf-8") as f:
                     loaded = json.load(f)
                 if isinstance(loaded, dict) and loaded:
-                    seed_data = loaded
+                    seed_data = strip_retired_sources(loaded)
             except (OSError, json.JSONDecodeError) as exc:
                 logger.warning("No se pudo leer %s: %s", json_path, exc)
 

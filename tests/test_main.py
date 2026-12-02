@@ -4,6 +4,8 @@ Cada parche apunta al módulo que posee el nombre: los singletons compartidos
 (``db``, ``load_snapshot``…) se parchean en ``src.bot.common``.
 """
 
+import pytest
+
 import src.main as m
 from src.bot import admin, briefings, chat, commands, common, jobs
 
@@ -197,6 +199,13 @@ class TestAdminIdentity:
 
 
 class TestVoiceHandler:
+    @pytest.fixture(autouse=True)
+    def _quota_ok(self, monkeypatch):
+        async def ok(update, user_id):
+            return True
+
+        monkeypatch.setattr(chat, "_check_chat_quota", ok)
+
     def _fake_update(self, replies, media_file_size=1000):
         from types import SimpleNamespace
 
@@ -234,7 +243,7 @@ class TestVoiceHandler:
         monkeypatch.setattr(chat, "transcribe_audio", lambda data, filename, mime: "¿cuál es el top 1?")
         routed = []
 
-        async def fake_answer(update, context, text):
+        async def fake_answer(update, context, text, **kw):
             routed.append(text)
 
         monkeypatch.setattr(chat, "_answer_open_query", fake_answer)
@@ -252,7 +261,7 @@ class TestVoiceHandler:
         monkeypatch.setattr(chat, "transcribe_audio", lambda *a: called.append(a) or "texto")
         routed = []
 
-        async def fake_answer(update, context, text):
+        async def fake_answer(update, context, text, **kw):
             routed.append(text)
 
         monkeypatch.setattr(chat, "_answer_open_query", fake_answer)
@@ -270,7 +279,7 @@ class TestVoiceHandler:
         monkeypatch.setattr(chat, "transcribe_audio", lambda *a: None)
         routed = []
 
-        async def fake_answer(update, context, text):
+        async def fake_answer(update, context, text, **kw):
             routed.append(text)
 
         monkeypatch.setattr(chat, "_answer_open_query", fake_answer)
@@ -286,7 +295,7 @@ class TestVoiceHandler:
         monkeypatch.setattr(chat, "transcription_available", lambda: True)
         routed = []
 
-        async def fake_answer(update, context, text):
+        async def fake_answer(update, context, text, **kw):
             routed.append(text)
 
         monkeypatch.setattr(chat, "_answer_open_query", fake_answer)
@@ -297,6 +306,66 @@ class TestVoiceHandler:
 
         assert routed == []
         assert any("demasiado grande" in r for r in replies)
+
+
+class TestVoiceQuotaAndLimits:
+    """Fallos detectados en la revisión (heredados del main.py original)."""
+
+    async def test_sin_cupo_no_descarga_ni_transcribe(self, monkeypatch):
+        tv = TestVoiceHandler()
+        monkeypatch.setattr(chat, "transcription_available", lambda: True)
+        transcribed = []
+        monkeypatch.setattr(chat, "transcribe_audio", lambda *a: transcribed.append(a) or "x")
+
+        async def no_quota(update, user_id):
+            return False
+
+        monkeypatch.setattr(chat, "_check_chat_quota", no_quota)
+        downloads = []
+        ctx = tv._fake_context()
+        real_get_file = ctx.bot.get_file
+
+        async def spy_get_file(file_id):
+            downloads.append(file_id)
+            return await real_get_file(file_id)
+
+        ctx.bot.get_file = spy_get_file
+        await chat.handle_voice_message(tv._fake_update([]), ctx)
+        assert transcribed == [] and downloads == []
+
+    async def test_cuota_se_cobra_una_sola_vez(self, monkeypatch):
+        tv = TestVoiceHandler()
+        monkeypatch.setattr(chat, "transcription_available", lambda: True)
+        monkeypatch.setattr(chat, "transcribe_audio", lambda *a: "¿top 1?")
+        charges = []
+
+        async def quota(update, user_id):
+            charges.append(user_id)
+            return False if len(charges) > 1 else True  # un segundo cobro cortaría la respuesta
+
+        monkeypatch.setattr(chat, "_check_chat_quota", quota)
+        answered = []
+
+        async def fake_send_chat_action(**kw):
+            answered.append("typing")
+            raise RuntimeError("stop")  # basta con saber que pasó el control de cuota
+
+        ctx = tv._fake_context()
+        ctx.bot.send_chat_action = fake_send_chat_action
+        try:
+            await chat.handle_voice_message(tv._fake_update([]), ctx)
+        except RuntimeError:
+            pass
+        assert charges == [42]
+        assert answered, "con la cuota ya cobrada, la consulta llega al LLM"
+
+    async def test_audio_entre_20_y_25_mb_se_rechaza_antes_de_descargar(self, monkeypatch):
+        tv = TestVoiceHandler()
+        monkeypatch.setattr(chat, "transcription_available", lambda: True)
+        replies = []
+        upd = tv._fake_update(replies, media_file_size=22 * 1024 * 1024)
+        await chat.handle_voice_message(upd, tv._fake_context())
+        assert any("20 MB" in r for r in replies)
 
 
 class TestApplicationWiring:

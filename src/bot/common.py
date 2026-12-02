@@ -3,7 +3,7 @@
 Único punto para los singletons (``db``, ``brain``, ``updater``) y helpers de E/S
 (``send_html``, ``load_snapshot``). El resto de módulos los usan como
 ``common.db`` / ``common.send_html(...)``: así un test parchea un solo sitio y
-el parche afecta a todo el bot (y nunca se escribe en la BD real por error).
+el parche afecta a todo el bot.
 """
 
 import asyncio
@@ -24,7 +24,7 @@ from src.config import (
     ADMIN_USER_ID,
     DATA_JSON_URL,
 )
-from src.db import Database
+from src.db import Database, strip_retired_sources
 from src.html_utils import (
     split_html_message,
     strip_html,
@@ -83,10 +83,20 @@ def _strip_html(text: str) -> str:
     return strip_html(text)
 
 
-async def send_html(bot, chat_id: int | str, text: str, reply_markup=None) -> bool:
+_UNREACHABLE_MARKERS = ("forbidden", "bot was blocked", "chat not found", "user is deactivated")
+
+
+def is_unreachable_chat_error(exc: BaseException) -> bool:
+    """El chat ya no puede recibir mensajes (bloqueó el bot, no existe o cuenta borrada)."""
+    return any(t in str(exc).lower() for t in _UNREACHABLE_MARKERS)
+
+
+async def send_html(bot, chat_id: int | str, text: str, reply_markup=None, *, raise_unreachable: bool = False) -> bool:
     """Envía en HTML sanitizado con fallback a texto plano por chunk.
 
     Devuelve True solo si todos los fragmentos se entregaron (en HTML o en plano).
+    Con ``raise_unreachable=True`` relanza el error si el chat es inalcanzable, para
+    que el llamador pueda dar de baja al suscriptor (``is_unreachable_chat_error``).
     """
     chunks = split_message(text)
     all_ok = True
@@ -95,6 +105,8 @@ async def send_html(bot, chat_id: int | str, text: str, reply_markup=None) -> bo
         try:
             await bot.send_message(chat_id=chat_id, text=chunk, parse_mode="HTML", reply_markup=markup)
         except Exception as exc:  # noqa: BLE001
+            if raise_unreachable and is_unreachable_chat_error(exc):
+                raise  # reintentar en texto plano no sirve: el chat no existe o bloqueó el bot
             logger.warning("Fallo envío HTML (%s); reintentando plano.", exc)
             try:
                 await bot.send_message(chat_id=chat_id, text=_strip_html(chunk), reply_markup=markup)
@@ -119,7 +131,7 @@ async def load_snapshot() -> dict | None:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict):
-                return data
+                return strip_retired_sources(data)
         except (OSError, json.JSONDecodeError) as exc:
             logger.warning("Snapshot local ilegible: %s", exc)
 
@@ -131,7 +143,7 @@ async def load_snapshot() -> dict | None:
                     data = resp.json()
                     if isinstance(data, dict):
                         logger.info("Snapshot cargado desde respaldo remoto.")
-                        return data
+                        return strip_retired_sources(data)
         except Exception as exc:  # noqa: BLE001
             logger.warning("No se pudo cargar desde respaldo remoto: %s", exc)
 

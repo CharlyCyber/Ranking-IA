@@ -161,3 +161,32 @@ def test_seed_auto_actualiza_sqlite_cuando_json_es_mas_reciente(tmp_path, monkey
     assert snap["data"]["generated_at"] == "2026-11-07T12:30:00"
     assert snap["data"]["sources"]["arena"]["models"][0]["model"] == "Claude Opus 5.5 (High)"
 
+
+
+async def test_inline_describe_la_fuente_del_mejor_puesto(monkeypatch):
+    """La descripción usaba la primera aparición, no la del mejor puesto."""
+    from types import SimpleNamespace
+
+    from src.bot import inline as bot_inline
+
+    async def snap():
+        return {"sources": {}}
+
+    monkeypatch.setattr(bot_common, "load_snapshot", snap)
+    monkeypatch.setattr(
+        bot_inline,
+        "search_models",
+        lambda s, q, limit=10: [{
+            "model": "M", "best_rank": 1,
+            "appearances": [{"source": "arena/Text", "rank": 3}, {"source": "openrouter", "rank": 1}],
+        }],
+    )
+    monkeypatch.setattr(bot_inline, "render_model_card_html", lambda item: "card")
+    answered = []
+
+    async def answer(results, **kw):
+        answered.extend(results)
+
+    upd = SimpleNamespace(inline_query=SimpleNamespace(query="m", answer=answer))
+    await bot_inline.handle_inline_query(upd, None)
+    assert answered[0].description == "Mejor puesto: #1 (openrouter)"

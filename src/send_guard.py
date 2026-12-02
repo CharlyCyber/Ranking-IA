@@ -45,11 +45,6 @@ SOURCE_LABELS = {
 }
 
 
-# Fuentes retiradas a propósito: un snapshot antiguo (p. ej. en Turso) puede traerlas
-# como "stale" hasta la siguiente actualización; no son fuentes caídas.
-RETIRED_SOURCES = frozenset({"design"})
-
-
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -178,7 +173,7 @@ def stale_source_warnings(
     threshold = int(min_days if min_days is not None else getattr(cfg, "STALE_ALERT_DAYS", 3))
     out: list[tuple[str, int]] = []
     for name, payload in sources.items():
-        if name in RETIRED_SOURCES:
+        if name in cfg.RETIRED_SOURCES:  # por si llega un snapshot sin limpiar
             continue
         if not isinstance(payload, dict) or payload.get("status") not in ("stale", "error"):
             continue

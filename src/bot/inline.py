@@ -51,7 +51,8 @@ async def handle_inline_query(update: Update, context: ContextTypes.DEFAULT_TYPE
     else:
         for item in search_models(snapshot, q, limit=10):
             card = render_model_card_html(item)
-            top_app = item["appearances"][0] if item.get("appearances") else {}
+            apps = item.get("appearances") or []
+            top_app = min(apps, key=lambda a: a.get("rank") or 999) if apps else {}
             desc = f"Mejor puesto: #{item['best_rank']} ({top_app.get('source', '')})"
             articles.append(
                 InlineQueryResultArticle(

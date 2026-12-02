@@ -196,7 +196,7 @@ class TestFusibleEnBriefing:
         db.add_subscriber("777")
         sent: list[tuple] = []
 
-        async def fake_send_html(bot, chat_id, text):
+        async def fake_send_html(bot, chat_id, text, **kwargs):
             sent.append((str(chat_id), text))
             return True
 
@@ -222,7 +222,7 @@ class TestFusibleEnBriefing:
         db.add_subscriber("777")
         attempts: list[str] = []
 
-        async def failing_admin_send(bot, chat_id, text):
+        async def failing_admin_send(bot, chat_id, text, **kwargs):
             attempts.append(str(chat_id))
             return str(chat_id) != "999"  # Telegram falla para el admin
 
@@ -243,7 +243,7 @@ class TestFusibleEnBriefing:
 
         db = _db(tmp_path)
 
-        async def fake_send_html(bot, chat_id, text):
+        async def fake_send_html(bot, chat_id, text, **kwargs):
             return True
 
         monkeypatch.setattr(common, "db", db)
@@ -252,3 +252,42 @@ class TestFusibleEnBriefing:
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
         assert await m._deliver_scheduled_brief(None, "nadie lo recibe") == 0
         assert send_guard.sends_in_window(db) == 0
+
+
+class TestSuscriptorInalcanzable:
+    async def test_briefing_da_de_baja_a_quien_bloqueo_el_bot(self, tmp_path, monkeypatch):
+        """send_html se tragaba el Forbidden: los chats bloqueados nunca se daban de baja."""
+        from src.bot import briefings as m
+        from src.bot import common
+
+        db = _db(tmp_path)
+        db.add_subscriber("777")
+        db.add_subscriber("888")
+
+        class Bot:
+            def __init__(self):
+                self.sent = []
+
+            async def send_message(self, chat_id, text, **kwargs):
+                if str(chat_id) == "888":
+                    raise Exception("Forbidden: bot was blocked by the user")
+                self.sent.append(str(chat_id))
+
+        bot = Bot()
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
+        monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
+
+        assert await m._deliver_scheduled_brief(bot, "briefing") == 1
+        assert bot.sent == ["777"], "al bloqueado no se le reintenta en texto plano"
+        remaining = {str(s["chat_id"]) for s in db.list_subscribers_with_prefs()}
+        assert remaining == {"777"}
+
+    async def test_send_html_por_defecto_no_relanza(self):
+        from src.bot import common
+
+        class Bot:
+            async def send_message(self, chat_id, text, **kwargs):
+                raise Exception("Forbidden: bot was blocked by the user")
+
+        assert await common.send_html(Bot(), 1, "hola") is False
