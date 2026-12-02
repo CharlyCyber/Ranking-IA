@@ -19,7 +19,7 @@ Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API 
 - **Scraping y APIs resilientes (2026+)**:
   - **LMSYS / Arena**: soporte dual de tablas clásicas y tarjetas modernas (12 categorías: `Text`, `Agent`, `WebDev`, `Vision`, `Document`, `Search`, imagen y vídeo).
   - **OpenRouter**: uso semanal de tokens (con soporte de crecimientos `>999%` y negativos) + cruce automático con la **API pública gratuita `/api/v1/models`** para precios `$/1M tokens`, contexto y modelos `:free`.
-  - **Design Arena**, **GitHub Search API**, **Hugging Face Trending (Open-Weights)** y **Hacker News** (Algolia + fallback Firebase).
+  - **GitHub Search API**, **Hugging Face Trending (Open-Weights)** y **Hacker News** (Algolia + fallback Firebase).
 - **Ingeniería de IA segura y sin coste descontrolado**:
   - **Menús interactivos y buscador a 0 tokens** (`/menu`, `/buscar`, `/chart`): las consultas habituales responden en `<50 ms` sin gastar llamadas al LLM.
   - **Caché global de `/hoy`**: el briefing diario se redacta **1 sola vez por snapshot** y se sirve desde caché a miles de usuarios.
@@ -40,14 +40,26 @@ Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API 
 
 ```text
 src/
-├── main.py        # Bot Telegram: menús inline (0 tokens), Modo Inline, /hoy cacheado, audio, auth admin
+├── main.py        # Punto de entrada: arranca Flask + bot y registra los handlers
+├── bot/           # Bot de Telegram, un módulo por responsabilidad:
+│   ├── common.py      # Estado compartido (db, brain, updater) + envío de mensajes y carga del snapshot
+│   ├── keyboards.py   # Teclados inline (menú y preferencias)
+│   ├── commands.py    # /start, /menu, /alertas, /seguir, /dejar, /buscar, /chart…
+│   ├── admin.py       # /status, /testalerta, /forceupdate (auth admin)
+│   ├── briefings.py   # /hoy cacheado, /semanal y envío programado (con fusible)
+│   ├── callbacks.py   # Botones inline (0 tokens)
+│   ├── inline.py      # Modo Inline (@bot <modelo>)
+│   ├── chat.py        # Chat libre, notas de voz/audio, /olvidar
+│   └── jobs.py        # Error handler, jobs programados y post_init
+├── send_guard.py  # Fusible global de envíos + aviso de fuentes caídas
+├── canary.py      # Prueba semanal de las fuentes contra las webs reales
 ├── transcriber.py # Notas de voz / audios → texto (Groq Whisper, con respaldo Gemini)
 ├── brain.py       # Multi-proveedor configurable + respuestas fundamentadas, citas y guardrails
 ├── live_search.py # Búsqueda web opcional bajo demanda (Tavily) con URLs/citas validadas
 ├── insights.py    # Analítica determinista: Calidad/Precio, modelos gratis, buscador y gráficas SVG/QuickChart
 ├── html_utils.py  # Sanitizador HTML estricto para Telegram y partición segura de mensajes largos
 ├── fetcher.py     # Captura: OpenRouter Catalog API + Playwright con navegador único y espera de hidratación
-├── parsers.py     # Parsers deterministas (Arena clásico/2026, OpenRouter, Design, GitHub, HF, HN)
+├── parsers.py     # Parsers deterministas (Arena clásico/2026, OpenRouter, GitHub, HF, HN)
 ├── validator.py   # Safety net por fuente antes de persistir
 ├── detector.py    # Diff local determinista + delta histórico de estrellas + filtro por preferencias
 ├── trending.py    # APIs oficiales de GitHub, Hugging Face y Hacker News (sin scraping)

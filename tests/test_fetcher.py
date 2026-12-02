@@ -21,7 +21,11 @@ def test_html_to_text_limpia_tags_y_scripts():
     assert "#1\nKimi K3\n1420" in text
 
 
-async def test_fetch_all_http_ssr_evita_playwright(monkeypatch):
+async def test_fetch_all_con_apis_ok_no_pide_paginas_por_http_ni_al_navegador(monkeypatch):
+    """Arena y OpenRouter por API → ninguna página por HTTP y ninguna URL al navegador.
+
+    ``_load_pages`` se llama con ``{}`` y en ese caso retorna antes de lanzar Chromium
+    (ver ``test_load_pages_vacio_no_lanza_chromium``)."""
     fetcher = DataFetcher()
 
     async def fake_arena_api():
@@ -33,8 +37,11 @@ async def test_fetch_all_http_ssr_evita_playwright(monkeypatch):
     async def fake_catalog():
         return None
 
+    http_called = []
+
     async def fake_http(url):
-        return "\n".join(f"#{i}\nDesignModel-{i}\n{1450 - i}\n100\n{60 - i}.0%" for i in range(1, 7))
+        http_called.append(url)
+        return None
 
     browser_called = []
 
@@ -49,14 +56,24 @@ async def test_fetch_all_http_ssr_evita_playwright(monkeypatch):
     monkeypatch.setattr(fetcher, "_load_pages", fake_load_pages)
 
     res = await fetcher.fetch_all()
-    assert res["design"]["status"] == "ok"
-    assert res["design"]["method"] == "http"
+    assert res["arena"]["method"] == "api"
+    assert "design" not in res, "Design Arena se retiró como fuente"
+    assert http_called == []
     assert browser_called == [{}]
 
 
 async def test_disable_playwright_omite_navegador(monkeypatch):
     monkeypatch.setattr("src.fetcher.DISABLE_PLAYWRIGHT", True)
     fetcher = DataFetcher()
-    texts, errors = await fetcher._load_pages({"design": "https://example.com"})
+    texts, errors = await fetcher._load_pages({"arena": "https://example.com"})
     assert texts == {}
-    assert "DISABLE_PLAYWRIGHT" in errors["design"]
+    assert "DISABLE_PLAYWRIGHT" in errors["arena"]
+
+
+async def test_load_pages_vacio_no_lanza_chromium(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("no debe arrancar Playwright sin páginas que cargar")
+
+    monkeypatch.setattr("src.fetcher.async_playwright", boom, raising=False)
+    texts, errors = await DataFetcher()._load_pages({})
+    assert texts == {} and errors == {}

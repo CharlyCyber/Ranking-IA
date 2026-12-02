@@ -339,7 +339,7 @@ def rss_feed():
         '<rss version="2.0"><channel>'
         "<title>Ranking AI Monitor — Alertas de Modelos IA</title>"
         f"<link>{escape_html(base_url)}/dashboard</link>"
-        "<description>Cambios verificados en LMSYS Arena, OpenRouter, Design Arena y GitHub</description>"
+        "<description>Cambios verificados en LMSYS Arena, OpenRouter, GitHub y Hugging Face</description>"
         "<language>es</language>"
         + "".join(items_xml)
         + "</channel></rss>"

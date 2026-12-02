@@ -113,7 +113,7 @@ class TestFuentesCaidas:
         "generated_at": "x",
         "sources": {
             "arena": {"status": "ok"},
-            "design": {"status": "stale", "stale_since": (NOW - timedelta(days=8)).isoformat()},
+            "huggingface": {"status": "stale", "stale_since": (NOW - timedelta(days=8)).isoformat()},
             "openrouter": {"status": "stale", "stale_since": (NOW - timedelta(days=20)).isoformat(),
                            "last_successful_fetch_at": "None"},
             "github": {"status": "stale", "stale_since": (NOW - timedelta(hours=10)).isoformat()},
@@ -122,14 +122,18 @@ class TestFuentesCaidas:
 
     def test_solo_fuentes_caidas_hace_dias(self):
         items = send_guard.stale_source_warnings(self.SNAP, min_days=3, now=NOW)
-        assert items == [("openrouter", 20), ("design", 8)], "GitHub (10 h) no se señala"
+        assert items == [("openrouter", 20), ("huggingface", 8)], "GitHub (10 h) no se señala"
 
     def test_render_bloque(self, monkeypatch):
         monkeypatch.setattr(send_guard, "_now", lambda: NOW)
         text = send_guard.render_stale_warning(self.SNAP, min_days=3)
-        assert "Design Arena (8 días)" in text
+        assert "Hugging Face (8 días)" in text
         assert "OpenRouter" in text
         assert "GitHub" not in text
+
+    def test_fuente_retirada_no_cuenta_como_caida(self):
+        snap = {"sources": {"design": {"status": "stale", "stale_since": (NOW - timedelta(days=7)).isoformat()}}}
+        assert send_guard.stale_source_warnings(snap, min_days=3, now=NOW) == []
 
     def test_todo_sano_no_muestra_nada(self):
         assert send_guard.render_stale_warning({"sources": {"arena": {"status": "ok"}}}) == ""
@@ -141,7 +145,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "error", "error": "OpenRouter: solo 0 filas parseadas"},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": []},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
         }
@@ -158,7 +161,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "ok", "models": [{"rank": i + 1, "model": f"o{i}"} for i in range(6)]},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": [{"full_name": "a/b"}]},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
             "huggingface": {"status": "ok", "items": [{"id": "x"}]},
@@ -170,7 +172,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "ok", "models": [{"rank": i + 1, "model": f"o{i}"} for i in range(6)]},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": []},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
             "huggingface": {"status": "ok", "items": []},
@@ -188,18 +189,19 @@ class TestCanary:
 
 class TestFusibleEnBriefing:
     async def test_briefing_bloqueado_avisa_admin_una_vez(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
         db.add_subscriber("777")
         sent: list[tuple] = []
 
-        async def fake_send_html(bot, chat_id, text):
+        async def fake_send_html(bot, chat_id, text, **kwargs):
             sent.append((str(chat_id), text))
             return True
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", fake_send_html)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", fake_send_html)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "999")
         monkeypatch.setattr("src.config.MAX_BROADCASTS_PER_DAY", 1)
@@ -213,18 +215,19 @@ class TestFusibleEnBriefing:
         assert len(warnings) == 1
 
     async def test_aviso_fallido_al_admin_se_reintenta(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
         db.add_subscriber("777")
         attempts: list[str] = []
 
-        async def failing_admin_send(bot, chat_id, text):
+        async def failing_admin_send(bot, chat_id, text, **kwargs):
             attempts.append(str(chat_id))
             return str(chat_id) != "999"  # Telegram falla para el admin
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", failing_admin_send)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", failing_admin_send)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "999")
         monkeypatch.setattr("src.config.MAX_BROADCASTS_PER_DAY", 1)
@@ -235,16 +238,86 @@ class TestFusibleEnBriefing:
         assert attempts.count("999") == 2, "el aviso no entregado no se da por enviado"
 
     async def test_briefing_sin_destinatarios_no_consume_cupo(self, tmp_path, monkeypatch):
-        import src.main as m
+        from src.bot import briefings as m
+        from src.bot import common
 
         db = _db(tmp_path)
 
-        async def fake_send_html(bot, chat_id, text):
+        async def fake_send_html(bot, chat_id, text, **kwargs):
             return True
 
-        monkeypatch.setattr(m, "db", db)
-        monkeypatch.setattr(m, "send_html", fake_send_html)
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(common, "send_html", fake_send_html)
         monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
         monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
         assert await m._deliver_scheduled_brief(None, "nadie lo recibe") == 0
         assert send_guard.sends_in_window(db) == 0
+
+
+class TestSuscriptorInalcanzable:
+    async def test_briefing_da_de_baja_a_quien_bloqueo_el_bot(self, tmp_path, monkeypatch):
+        """send_html se tragaba el Forbidden: los chats bloqueados nunca se daban de baja."""
+        from src.bot import briefings as m
+        from src.bot import common
+
+        db = _db(tmp_path)
+        db.add_subscriber("777")
+        db.add_subscriber("888")
+
+        class Bot:
+            def __init__(self):
+                self.sent = []
+
+            async def send_message(self, chat_id, text, **kwargs):
+                if str(chat_id) == "888":
+                    raise Exception("Forbidden: bot was blocked by the user")
+                self.sent.append(str(chat_id))
+
+        bot = Bot()
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
+        monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
+
+        assert await m._deliver_scheduled_brief(bot, "briefing") == 1
+        assert bot.sent == ["777"], "al bloqueado no se le reintenta en texto plano"
+        remaining = {str(s["chat_id"]) for s in db.list_subscribers_with_prefs()}
+        assert remaining == {"777"}
+
+    async def test_send_html_por_defecto_no_relanza(self):
+        from src.bot import common
+
+        class Bot:
+            async def send_message(self, chat_id, text, **kwargs):
+                raise Exception("Forbidden: bot was blocked by the user")
+
+        assert await common.send_html(Bot(), 1, "hola") is False
+
+
+    async def test_fallo_al_dar_de_baja_no_corta_el_reparto(self, tmp_path, monkeypatch):
+        from src.bot import briefings as m
+        from src.bot import common
+
+        db = _db(tmp_path)
+        for cid in ("111", "888", "999"):
+            db.add_subscriber(cid)
+
+        def broken_remove(cid):
+            raise RuntimeError("database is locked")
+
+        monkeypatch.setattr(db, "remove_subscriber", broken_remove)
+
+        class Bot:
+            def __init__(self):
+                self.sent = []
+
+            async def send_message(self, chat_id, text, **kwargs):
+                if str(chat_id) == "888":
+                    raise Exception("Forbidden: user is deactivated")
+                self.sent.append(str(chat_id))
+
+        bot = Bot()
+        monkeypatch.setattr(common, "db", db)
+        monkeypatch.setattr(m, "PUBLIC_CHANNEL_ID", "")
+        monkeypatch.setattr(m, "ADMIN_CHAT_ID", "")
+        assert await m._deliver_scheduled_brief(bot, "b") == 2
+        assert sorted(bot.sent) == ["111", "999"]

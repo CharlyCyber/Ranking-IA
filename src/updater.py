@@ -43,6 +43,7 @@ from src.send_guard import (
     release_send_slot,
     try_acquire_send_slot,
 )
+from src.telegram_errors import is_unreachable_chat_error
 from src.trending import fetch_trending
 from src.validator import is_legacy_snapshot, validate_source
 
@@ -493,8 +494,7 @@ class DataUpdater:
                 await self._send_to(chat_id, msg_to_send)
                 delivered += 1
             except Exception as exc:  # noqa: BLE001
-                err_lower = str(exc).lower()
-                if any(tok in err_lower for tok in ("forbidden", "bot was blocked", "chat not found", "deactivated")):
+                if is_unreachable_chat_error(exc):
                     logger.info("Suscriptor %s bloqueó o cerró el chat; desactivando suscripción.", chat_id)
                     await asyncio.to_thread(self.db.remove_subscriber, chat_id)
                 else:
@@ -513,8 +513,7 @@ class DataUpdater:
                 try:
                     await self.bot.send_message(chat_id=target, text=chunk, parse_mode="HTML")
                 except Exception as exc:  # noqa: BLE001
-                    err_lower = str(exc).lower()
-                    if any(tok in err_lower for tok in ("forbidden", "bot was blocked", "chat not found", "deactivated")):
+                    if is_unreachable_chat_error(exc):
                         raise
                     logger.warning("Fallo envío HTML a %s (%s); reintentando plano.", chat_id, exc)
                     await self.bot.send_message(chat_id=target, text=strip_html(chunk))

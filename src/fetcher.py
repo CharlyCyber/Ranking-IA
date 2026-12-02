@@ -20,7 +20,6 @@ from src.parsers import (
     parse_arena,
     parse_arena_hf_dataset,
     parse_arena_mirror_json,
-    parse_design_arena,
     parse_openrouter_api,
     parse_openrouter_catalog,
     parse_openrouter_page,
@@ -91,7 +90,7 @@ class DataFetcher:
         )
 
         # 2. Intento HTTP ligero (SSR/HTML) antes de levantar Chromium (ahorra RAM en 512MB)
-        candidate_pages: dict[str, tuple[str, object]] = {"design": (URLS["design_arena"], parse_design_arena)}
+        candidate_pages: dict[str, tuple[str, object]] = {}
         if arena_api_models is None:
             candidate_pages["arena"] = (URLS["arena"], parse_arena)
         if openrouter_api is None:
@@ -119,11 +118,6 @@ class DataFetcher:
             results["arena"] = {"status": "ok", "models": arena_api_models, "method": "api"}
         elif "arena" not in results:
             results["arena"] = self._parse_source("arena", texts.get("arena"), page_errors.get("arena"), parse_arena)
-
-        if "design" not in results:
-            results["design"] = self._parse_source(
-                "design", texts.get("design"), page_errors.get("design"), parse_design_arena
-            )
 
         if openrouter_api is not None:
             try:

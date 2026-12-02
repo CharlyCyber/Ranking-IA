@@ -75,7 +75,6 @@ URLS = {
     "arena_mirror_json": "https://raw.githubusercontent.com/Tliens/ai-model-rank/main/data.json",
     "openrouter": "https://openrouter.ai/rankings",
     "openrouter_models_api": "https://openrouter.ai/api/v1/models",
-    "design_arena": "https://www.designarena.ai/leaderboard",
 }
 
 # --- Frecuencia, tendencias, briefing y límites ---
@@ -134,3 +133,9 @@ USER_RATE_LIMIT = _env_int("USER_RATE_LIMIT", 10, minimum=1)
 # Protección básica por proceso para API pública; en réplicas, complementar con CDN/API gateway.
 API_RATE_LIMIT_PER_MINUTE = _env_int("API_RATE_LIMIT_PER_MINUTE", 120, minimum=10)
 LIVE_SEARCH_DAILY_LIMIT = _env_int("LIVE_SEARCH_DAILY_LIMIT", 100, minimum=1)
+
+
+# Fuentes retiradas a propósito (Design Arena, 2026-12). Un snapshot antiguo (Turso,
+# rankings.json o el respaldo remoto) puede traerlas hasta la siguiente actualización:
+# se eliminan al leerlo para que no aparezcan como "caídas" ni lleguen al LLM.
+RETIRED_SOURCES = frozenset({"design"})

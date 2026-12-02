@@ -2,7 +2,9 @@
 
 from types import SimpleNamespace
 
-import src.main as main_mod
+from src.bot import commands as bot_commands
+from src.bot import common as bot_common
+from src.bot import inline as bot_inline
 from src.db import Database
 from src.detector import filter_events_for_preference
 from src.insights import (
@@ -53,10 +55,6 @@ def _sample_snapshot():
                 "free_models": [
                     {"id": "qwen/qwen3:free", "name": "Qwen 3 (free)", "context_length": 131072, "is_free": True}
                 ],
-            },
-            "design": {
-                "status": "ok",
-                "models": [{"rank": 1, "model": "Kimi K3", "score": 1387}],
             },
         },
     }
@@ -111,25 +109,25 @@ async def test_inline_query_modo_viral(monkeypatch):
     async def fake_load():
         return _sample_snapshot()
 
-    monkeypatch.setattr(main_mod, "load_snapshot", fake_load)
+    monkeypatch.setattr(bot_common, "load_snapshot", fake_load)
     answered = []
 
     async def fake_answer(results, cache_time=0, is_personal=False):
         answered.append(results)
 
     update_empty = SimpleNamespace(inline_query=SimpleNamespace(query="", answer=fake_answer))
-    await main_mod.handle_inline_query(update_empty, SimpleNamespace())
+    await bot_inline.handle_inline_query(update_empty, SimpleNamespace())
     assert len(answered[0]) == 4  # 4 tarjetas preset cuando la búsqueda está vacía
 
     update_q = SimpleNamespace(inline_query=SimpleNamespace(query="claude", answer=fake_answer))
-    await main_mod.handle_inline_query(update_q, SimpleNamespace())
+    await bot_inline.handle_inline_query(update_q, SimpleNamespace())
     assert len(answered[1]) == 1
     assert "claude-opus-4-6" in answered[1][0].title
 
 
 def test_chart_caption_incluye_top_elo_completo():
     snap = _sample_snapshot()
-    caption = main_mod._build_chart_caption(snap["sources"]["arena"]["models"], snap)
+    caption = bot_commands._build_chart_caption(snap["sources"]["arena"]["models"], snap)
     assert "Top IA General (LMSYS Arena · ELO)" in caption
     assert "claude-opus-4-6" in caption
     assert "deepseek-v4" in caption
@@ -163,3 +161,32 @@ def test_seed_auto_actualiza_sqlite_cuando_json_es_mas_reciente(tmp_path, monkey
     assert snap["data"]["generated_at"] == "2026-11-07T12:30:00"
     assert snap["data"]["sources"]["arena"]["models"][0]["model"] == "Claude Opus 5.5 (High)"
 
+
+
+async def test_inline_describe_la_fuente_del_mejor_puesto(monkeypatch):
+    """La descripción usaba la primera aparición, no la del mejor puesto."""
+    from types import SimpleNamespace
+
+    from src.bot import inline as bot_inline
+
+    async def snap():
+        return {"sources": {}}
+
+    monkeypatch.setattr(bot_common, "load_snapshot", snap)
+    monkeypatch.setattr(
+        bot_inline,
+        "search_models",
+        lambda s, q, limit=10: [{
+            "model": "M", "best_rank": 1,
+            "appearances": [{"source": "arena/Text", "rank": 3}, {"source": "openrouter", "rank": 1}],
+        }],
+    )
+    monkeypatch.setattr(bot_inline, "render_model_card_html", lambda item: "card")
+    answered = []
+
+    async def answer(results, **kw):
+        answered.extend(results)
+
+    upd = SimpleNamespace(inline_query=SimpleNamespace(query="m", answer=answer))
+    await bot_inline.handle_inline_query(upd, None)
+    assert answered[0].description == "Mejor puesto: #1 (openrouter)"

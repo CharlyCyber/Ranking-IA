@@ -8,7 +8,6 @@ from src.parsers import (
     ParseError,
     enrich_models_with_catalog,
     parse_arena,
-    parse_design_arena,
     parse_github_search,
     parse_hf_trending,
     parse_hn_stories,
@@ -144,36 +143,6 @@ class TestOpenRouter:
         assert models[0]["prompt_per_m"] == 5.0
         assert models[0]["completion_per_m"] == 25.0
         assert models[0]["context_length"] == 200000
-
-
-class TestDesignArena:
-    def test_tabla_completa_con_winrate(self, raw_sources):
-        models = parse_design_arena(raw_sources["design"])
-        assert len(models) >= 10
-        assert models[0]["model"] == "Claude Opus 4.6"
-        assert models[0]["score"] == 1397
-        assert models[0]["win_rate_pct"] == 69.2
-
-    def test_scores_repetidos_no_dedupean(self, raw_sources):
-        models = parse_design_arena(raw_sources["design"])
-        scores = [m["score"] for m in models]
-        assert len(scores) > len(set(scores))
-
-    def test_fallback_tarjeta_top20_corta_cola_faq(self):
-        card = (
-            "Top 20\n1397\n\nClaude\nOpus 4.6\n\n1375\n\nClaude\nOpus 4.6 (Thinking)\n\n"
-            "1305\n\nGemini\n3.6 Flash\n\n#166\n805\n\nLlama\n4 Scout\n\nFAQ\nHow do I evaluate?"
-        )
-        models = parse_design_arena(card)
-        assert [m["model"] for m in models] == [
-            "Claude Opus 4.6",
-            "Claude Opus 4.6 (Thinking)",
-            "Gemini 3.6 Flash",
-        ]
-
-    def test_basura_lanza_error(self):
-        with pytest.raises(ParseError):
-            parse_design_arena("Leaderboards\nBlog\nMethodology")
 
 
 class TestTrendingParsers:
