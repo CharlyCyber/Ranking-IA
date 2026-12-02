@@ -44,7 +44,7 @@ def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[di
     aggregated: dict[str, dict] = {}
 
     sources = snapshot["sources"]
-    for src_name in ("arena", "openrouter", "design"):
+    for src_name in ("arena", "openrouter"):
         src = sources.get(src_name)
         if not isinstance(src, dict) or src.get("status") not in ("ok", "stale"):
             continue
@@ -94,7 +94,7 @@ def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[di
 
 
 def compute_value_leaders(snapshot: dict | None, limit: int = 8) -> dict:
-    """Cruza ELO de Arena/Design con precios de OpenRouter + lista de modelos gratuitos."""
+    """Cruza ELO de Arena con precios de OpenRouter + lista de modelos gratuitos."""
     out: dict[str, list] = {"value_models": [], "free_models": []}
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("sources"), dict):
         return out
@@ -110,7 +110,7 @@ def compute_value_leaders(snapshot: dict | None, limit: int = 8) -> dict:
             seen_free.add(str(fm["name"]).lower())
             out["free_models"].append(fm)
 
-    for src_name in ("openrouter", "arena", "design"):
+    for src_name in ("openrouter", "arena"):
         src = sources.get(src_name)
         if not isinstance(src, dict):
             continue
@@ -200,7 +200,6 @@ def render_category_card(snapshot: dict | None, view: str) -> str:
     if view == "coding":
         only_code = sorted([m for m in arena_models if m.get("category") == "Code"], key=lambda m: m.get("rank", 999))[:5]
         only_web = sorted([m for m in arena_models if m.get("category") == "WebDev"], key=lambda m: m.get("rank", 999))[:5]
-        design = (sources.get("design") or {}).get("models") or []
         lines = []
         if only_code:
             lines.append("💻 <b>Top Programación Pura (Arena · Code)</b>")
@@ -211,10 +210,6 @@ def render_category_card(snapshot: dict | None, view: str) -> str:
                 lines.append("")
             lines.append("🌐 <b>Top Desarrollo Web & Apps (Arena · WebDev)</b>")
             for m in only_web:
-                lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code> elo")
-        if design:
-            lines.append("\n🎨 <b>Top Diseño de Interfaces (Design Arena)</b>")
-            for m in design[:4]:
                 lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code> elo")
         return ("\n".join(lines) + footer_date) if lines else "⚠️ <i>Datos de programación no disponibles ahora mismo.</i>"
 

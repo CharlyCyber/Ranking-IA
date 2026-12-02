@@ -56,10 +56,6 @@ def _sample_snapshot():
                     {"id": "qwen/qwen3:free", "name": "Qwen 3 (free)", "context_length": 131072, "is_free": True}
                 ],
             },
-            "design": {
-                "status": "ok",
-                "models": [{"rank": 1, "model": "Kimi K3", "score": 1387}],
-            },
         },
     }
 

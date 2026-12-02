@@ -41,7 +41,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
     await update.message.reply_text(
         "¡Hola! Soy <b>Ranking AI Agent</b> 🏆, herramienta open-source para explorar rankings de IA.\n\n"
-        "📊 <b>Fuentes:</b> LMSYS Arena, OpenRouter, Design Arena, GitHub AI, Hugging Face y HN; revisa la hora del snapshot.\n"
+        "📊 <b>Fuentes:</b> LMSYS Arena, OpenRouter, GitHub AI, Hugging Face y HN; revisa la hora del snapshot.\n"
         "⚡ <b>Consultas instantáneas:</b> usa los botones o <code>/buscar claude</code>.\n"
         f"{search_line}"
         "🧠 Las preguntas abiertas usan proveedores de IA configurados; no envíes información sensible.\n"

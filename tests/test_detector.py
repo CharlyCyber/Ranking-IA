@@ -17,7 +17,6 @@ BASE = {
     "generated_at": "2026-10-21T10:00:00",
     "sources": {
         "arena": _source([_model(i + 1, f"model-{i}") for i in range(10)]),
-        "design": _source([_model(i + 1, f"design-{i}") for i in range(8)]),
         "github": {"status": "ok", "items": [{"full_name": "a/b", "stars": 1000}]},
     },
 }
@@ -52,7 +51,7 @@ class TestCambios:
 
     def test_model_nuevo_en_top10(self):
         def add(sources):
-            sources["design"]["models"].insert(2, _model(3, "brand-new"))
+            sources["arena"]["models"].insert(2, _model(3, "brand-new"))
 
         events = detect_changes(BASE, _mutate(add))
         news = [e for e in events if e["kind"] == "new"]
@@ -76,7 +75,7 @@ class TestCambios:
 
     def test_salto_de_score(self):
         def jump(sources):
-            sources["design"]["models"][1]["score"] += 50
+            sources["arena"]["models"][1]["score"] += 50
 
         events = detect_changes(BASE, _mutate(jump))
         assert any(e["kind"] == "score" for e in events)

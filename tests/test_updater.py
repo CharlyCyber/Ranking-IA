@@ -428,3 +428,25 @@ async def test_broadcast_respeta_modelos_seguidos_y_modo_watched(tmp_path, monke
 
 
 
+
+
+async def test_fuente_retirada_desaparece_del_snapshot_sin_avisos(tmp_path, monkeypatch):
+    """Design Arena se retiró: un snapshot antiguo que aún la tenga (p. ej. en Turso) queda
+    limpio en la primera actualización, sin arrastrarla como 'stale' ni avisar de nada."""
+    old = {
+        "generated_at": "2026-11-30T08:00:00",
+        "sources": {
+            "arena": {"status": "ok", "models": _models()},
+            "design": {"status": "stale", "stale_since": "2026-11-24T08:00:00", "models": _models(6)},
+        },
+    }
+    fetch_results = {"arena": {"status": "ok", "models": _models()}}
+    updater, bot = _make_updater(tmp_path, monkeypatch, fetch_results, old_snapshot=old)
+
+    result = await updater.check_and_update()
+
+    assert result["success"] is True
+    with open(updater.output_path, encoding="utf-8") as f:
+        saved = json.load(f)
+    assert "design" not in saved["sources"]
+    assert bot.sent == []

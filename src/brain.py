@@ -71,7 +71,6 @@ def _context_freshness_footer(context_data: str) -> str:
     known_sources = {
         "ARENA": ("Arena", "https://arena.ai/leaderboard"),
         "OPENROUTER": ("OpenRouter", "https://openrouter.ai/rankings"),
-        "DESIGN": ("Design Arena", "https://www.designarena.ai/leaderboard"),
         "GITHUB": ("GitHub", "https://github.com/trending"),
         "HUGGING FACE OPEN-WEIGHTS": ("Hugging Face", "https://huggingface.co/models?sort=trending"),
         "HACKER NEWS": ("Hacker News", "https://news.ycombinator.com/"),
@@ -633,7 +632,7 @@ def build_context(snapshot: dict | None) -> str:
     generated = str(snapshot.get("generated_at", ""))[:16].replace("T", " ")
     lines = [f"DATOS ACTUALIZADOS (UTC): {generated}"]
 
-    order = ("arena", "openrouter", "design", "github", "huggingface", "hackernews")
+    order = ("arena", "openrouter", "github", "huggingface", "hackernews")
     for source in order + tuple(k for k in snapshot["sources"] if k not in order):
         payload = snapshot["sources"].get(source)
         if not isinstance(payload, dict):

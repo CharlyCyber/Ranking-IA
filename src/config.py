@@ -75,7 +75,6 @@ URLS = {
     "arena_mirror_json": "https://raw.githubusercontent.com/Tliens/ai-model-rank/main/data.json",
     "openrouter": "https://openrouter.ai/rankings",
     "openrouter_models_api": "https://openrouter.ai/api/v1/models",
-    "design_arena": "https://www.designarena.ai/leaderboard",
 }
 
 # --- Frecuencia, tendencias, briefing y límites ---

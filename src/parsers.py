@@ -300,56 +300,6 @@ def enrich_models_with_catalog(models: list[dict], catalog: dict | None) -> list
     return models
 
 
-def parse_design_arena(text: str) -> list[dict]:
-    """Parsea el leaderboard de designarena.ai."""
-    if not text:
-        raise ParseError("texto vacío de Design Arena")
-
-    # Formato 1: tabla completa con win rate y battles.
-    models: list[dict] = []
-    full = re.compile(r"#(\d{1,3})\n([^\n]+?)\n(1[0-5]\d{2})\n[^\n]+\n(\d{1,3}(?:\.\d+)?)%")
-    for m in full.finditer(text):
-        models.append(
-            {
-                "rank": int(m.group(1)),
-                "model": m.group(2).strip(),
-                "score": int(m.group(3)),
-                "win_rate_pct": float(m.group(4)),
-            },
-        )
-    if len(models) >= 3:
-        return _dedupe_ranks(models)
-
-    # Formato 2 (fallback): tarjeta Top-20 — bloques entre líneas de score.
-    models = []
-    scores = list(re.finditer(r"\n(1[0-5]\d{2})\n", text))
-    for i, m in enumerate(scores):
-        start = m.end()
-        end = scores[i + 1].start() if i + 1 < len(scores) else len(text)
-        block = text[start:end]
-        block = re.split(r"\n#\d+\b|\nFAQ\b|Last updated|\nRank\nModel\n", block, maxsplit=1)[0]
-        block = re.sub(r"\s+", " ", block).strip()
-        if not block or len(block) > 70 or block.isdigit():
-            continue
-        models.append({"rank": len(models) + 1, "model": block, "score": int(m.group(1))})
-
-    if len(models) < 3:
-        raise ParseError(f"Design Arena: solo {len(models)} filas parseadas")
-    return models
-
-
-def _dedupe_ranks(models: list[dict]) -> list[dict]:
-    """Conserva el primer modelo por rank y renumera posiciones correlativamente."""
-    seen: set[int] = set()
-    out = []
-    for m in sorted(models, key=lambda x: x["rank"]):
-        if m["rank"] in seen:
-            continue
-        seen.add(m["rank"])
-        m["rank"] = len(out) + 1
-        out.append(m)
-    return out
-
 
 def parse_github_search(payload: dict) -> list[dict]:
     """Parsea la respuesta de la GitHub Search API (repos ordenados por estrellas)."""

@@ -169,12 +169,6 @@ async def build_weekly_digest_text() -> str:
         for m in top_code:
             lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code> elo")
 
-    design_models = sorted((sources.get("design") or {}).get("models") or [], key=lambda m: m.get("rank", 999))[:3]
-    if design_models:
-        lines.append("\n🎨 <b>Top 3 Design Arena:</b>")
-        for m in design_models:
-            lines.append(f"  {m['rank']}. <b>{escape_html(m['model'])}</b> — <code>{m.get('score')}</code>")
-
     or_models = sorted((sources.get("openrouter") or {}).get("models") or [], key=lambda m: m.get("rank", 999))[:3]
     if or_models:
         lines.append("\n⚡ <b>Top 3 Uso OpenRouter:</b>")

@@ -113,7 +113,7 @@ class TestFuentesCaidas:
         "generated_at": "x",
         "sources": {
             "arena": {"status": "ok"},
-            "design": {"status": "stale", "stale_since": (NOW - timedelta(days=8)).isoformat()},
+            "huggingface": {"status": "stale", "stale_since": (NOW - timedelta(days=8)).isoformat()},
             "openrouter": {"status": "stale", "stale_since": (NOW - timedelta(days=20)).isoformat(),
                            "last_successful_fetch_at": "None"},
             "github": {"status": "stale", "stale_since": (NOW - timedelta(hours=10)).isoformat()},
@@ -122,14 +122,18 @@ class TestFuentesCaidas:
 
     def test_solo_fuentes_caidas_hace_dias(self):
         items = send_guard.stale_source_warnings(self.SNAP, min_days=3, now=NOW)
-        assert items == [("openrouter", 20), ("design", 8)], "GitHub (10 h) no se señala"
+        assert items == [("openrouter", 20), ("huggingface", 8)], "GitHub (10 h) no se señala"
 
     def test_render_bloque(self, monkeypatch):
         monkeypatch.setattr(send_guard, "_now", lambda: NOW)
         text = send_guard.render_stale_warning(self.SNAP, min_days=3)
-        assert "Design Arena (8 días)" in text
+        assert "Hugging Face (8 días)" in text
         assert "OpenRouter" in text
         assert "GitHub" not in text
+
+    def test_fuente_retirada_no_cuenta_como_caida(self):
+        snap = {"sources": {"design": {"status": "stale", "stale_since": (NOW - timedelta(days=7)).isoformat()}}}
+        assert send_guard.stale_source_warnings(snap, min_days=3, now=NOW) == []
 
     def test_todo_sano_no_muestra_nada(self):
         assert send_guard.render_stale_warning({"sources": {"arena": {"status": "ok"}}}) == ""
@@ -141,7 +145,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "error", "error": "OpenRouter: solo 0 filas parseadas"},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": []},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
         }
@@ -158,7 +161,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "ok", "models": [{"rank": i + 1, "model": f"o{i}"} for i in range(6)]},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": [{"full_name": "a/b"}]},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
             "huggingface": {"status": "ok", "items": [{"id": "x"}]},
@@ -170,7 +172,6 @@ class TestCanary:
         results = {
             "arena": {"status": "ok", "models": [{"rank": i + 1, "model": f"m{i}"} for i in range(12)]},
             "openrouter": {"status": "ok", "models": [{"rank": i + 1, "model": f"o{i}"} for i in range(6)]},
-            "design": {"status": "ok", "models": [{"rank": i + 1, "model": f"d{i}"} for i in range(6)]},
             "github": {"status": "ok", "items": []},
             "hackernews": {"status": "ok", "items": [{"title": "t"}]},
             "huggingface": {"status": "ok", "items": []},

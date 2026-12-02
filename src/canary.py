@@ -22,7 +22,7 @@ from src.validator import validate_source
 
 # Fuentes cuya ausencia no es un fallo (complementarias).
 OPTIONAL_SOURCES = {"huggingface"}
-EXPECTED_SOURCES = ("arena", "openrouter", "design", "github", "hackernews", "huggingface")
+EXPECTED_SOURCES = ("arena", "openrouter", "github", "hackernews", "huggingface")
 
 
 def _count(payload: dict) -> int:

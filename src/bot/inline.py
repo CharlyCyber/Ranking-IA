@@ -34,7 +34,7 @@ async def handle_inline_query(update: Update, context: ContextTypes.DEFAULT_TYPE
     if not q:
         presets = [
             ("general", "🏆 Top 10 IA General (LMSYS Arena)", "Clasificación ELO actual de modelos de texto"),
-            ("coding", "💻 Top IA para Programación & UI", "Líderes en Arena Coding/WebDev y Design Arena"),
+            ("coding", "💻 Top IA para Programación & UI", "Líderes en Arena Coding y WebDev"),
             ("openrouter", "⚡ Top Uso Real en OpenRouter", "Modelos con más tokens procesados esta semana"),
             ("free", "🆓 Mejores Modelos con API Gratis", "Modelos $0 y mejor relación Calidad/Precio"),
         ]

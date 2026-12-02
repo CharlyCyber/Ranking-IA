@@ -22,7 +22,7 @@ REPO_ACCEL_STARS = 500
 HF_MIN_LIKES = 100
 MAX_EVENTS = 10
 
-SCORE_SOURCES = {"arena", "design"}
+SCORE_SOURCES = {"arena"}
 CODING_CATEGORIES = {"code", "coding", "webdev", "image-to-webdev"}
 
 
@@ -482,11 +482,7 @@ def filter_events_for_preference(
     if pref == "top1":
         base = [e for e in events if e.get("kind") == "top1"]
     elif pref == "coding":
-        base = [
-            e
-            for e in events
-            if str(e.get("category") or "").lower() in CODING_CATEGORIES or e.get("source") == "design"
-        ]
+        base = [e for e in events if str(e.get("category") or "").lower() in CODING_CATEGORIES]
     else:
         return events
 

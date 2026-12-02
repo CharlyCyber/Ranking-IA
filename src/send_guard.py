@@ -39,11 +39,15 @@ _STATE_LOCK = threading.Lock()
 SOURCE_LABELS = {
     "arena": "LMArena",
     "openrouter": "OpenRouter (ranking de uso)",
-    "design": "Design Arena",
     "github": "GitHub",
     "hackernews": "Hacker News",
     "huggingface": "Hugging Face",
 }
+
+
+# Fuentes retiradas a propósito: un snapshot antiguo (p. ej. en Turso) puede traerlas
+# como "stale" hasta la siguiente actualización; no son fuentes caídas.
+RETIRED_SOURCES = frozenset({"design"})
 
 
 def _now() -> datetime:
@@ -174,6 +178,8 @@ def stale_source_warnings(
     threshold = int(min_days if min_days is not None else getattr(cfg, "STALE_ALERT_DAYS", 3))
     out: list[tuple[str, int]] = []
     for name, payload in sources.items():
+        if name in RETIRED_SOURCES:
+            continue
         if not isinstance(payload, dict) or payload.get("status") not in ("stale", "error"):
             continue
         since = _parse_ts(payload.get("stale_since")) or _parse_ts(payload.get("last_successful_fetch_at"))

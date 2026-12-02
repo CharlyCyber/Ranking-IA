@@ -19,7 +19,7 @@ Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API 
 - **Scraping y APIs resilientes (2026+)**:
   - **LMSYS / Arena**: soporte dual de tablas clásicas y tarjetas modernas (12 categorías: `Text`, `Agent`, `WebDev`, `Vision`, `Document`, `Search`, imagen y vídeo).
   - **OpenRouter**: uso semanal de tokens (con soporte de crecimientos `>999%` y negativos) + cruce automático con la **API pública gratuita `/api/v1/models`** para precios `$/1M tokens`, contexto y modelos `:free`.
-  - **Design Arena**, **GitHub Search API**, **Hugging Face Trending (Open-Weights)** y **Hacker News** (Algolia + fallback Firebase).
+  - **GitHub Search API**, **Hugging Face Trending (Open-Weights)** y **Hacker News** (Algolia + fallback Firebase).
 - **Ingeniería de IA segura y sin coste descontrolado**:
   - **Menús interactivos y buscador a 0 tokens** (`/menu`, `/buscar`, `/chart`): las consultas habituales responden en `<50 ms` sin gastar llamadas al LLM.
   - **Caché global de `/hoy`**: el briefing diario se redacta **1 sola vez por snapshot** y se sirve desde caché a miles de usuarios.
@@ -59,7 +59,7 @@ src/
 ├── insights.py    # Analítica determinista: Calidad/Precio, modelos gratis, buscador y gráficas SVG/QuickChart
 ├── html_utils.py  # Sanitizador HTML estricto para Telegram y partición segura de mensajes largos
 ├── fetcher.py     # Captura: OpenRouter Catalog API + Playwright con navegador único y espera de hidratación
-├── parsers.py     # Parsers deterministas (Arena clásico/2026, OpenRouter, Design, GitHub, HF, HN)
+├── parsers.py     # Parsers deterministas (Arena clásico/2026, OpenRouter, GitHub, HF, HN)
 ├── validator.py   # Safety net por fuente antes de persistir
 ├── detector.py    # Diff local determinista + delta histórico de estrellas + filtro por preferencias
 ├── trending.py    # APIs oficiales de GitHub, Hugging Face y Hacker News (sin scraping)
