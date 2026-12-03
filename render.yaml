@@ -4,13 +4,10 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /health
+    # Solo secretos (sync: false). Los defaults de la app viven en src/config.py y
+    # SKIP_CHROMIUM_INSTALL/PORT en el Dockerfile: no los repitas aquí. Para cambiar un
+    # valor (p. ej. UPDATE_INTERVAL_MINUTES) en un despliegue concreto, añádelo en el panel de Render.
     envVars:
-      - key: UPDATE_INTERVAL_MINUTES
-        value: "60"
-      - key: ALERT_COOLDOWN_HOURS
-        value: "24"
-      - key: SKIP_CHROMIUM_INSTALL
-        value: "1"
       - key: TELEGRAM_TOKEN
         sync: false
       - key: GEMINI_API_KEY
@@ -25,8 +22,6 @@ services:
         sync: false
       - key: ARTIFICIAL_ANALYSIS_API_KEY
         sync: false
-      - key: LIVE_SEARCH_DAILY_LIMIT
-        value: "100"
       - key: TURSO_DATABASE_URL
         sync: false
       - key: TURSO_AUTH_TOKEN

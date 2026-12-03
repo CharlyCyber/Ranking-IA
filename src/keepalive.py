@@ -7,7 +7,6 @@
 """
 
 import logging
-import os
 import time
 from datetime import datetime, timezone
 
@@ -15,7 +14,7 @@ import httpx
 from flask import Flask, redirect, request
 from werkzeug.serving import make_server
 
-from src.config import APP_MODE, PUBLIC_URL, UPDATE_INTERVAL_MINUTES
+from src.config import APP_MODE, APP_VERSION, HTTP_PORT, PUBLIC_URL, SKIP_CHROMIUM_INSTALL, UPDATE_INTERVAL_MINUTES
 from src.db import utc_now_iso
 from src.web import db as web_db
 from src.web import web
@@ -28,7 +27,7 @@ _WORKER_STATUS_CACHE: dict[str, object] = {"checked_at": 0.0, "active": False, "
 RUNTIME_STATE: dict[str, object] = {
     "started_at": utc_now_iso(),
     "bot_polling_active": False,
-    "chromium_ready": os.getenv("SKIP_CHROMIUM_INSTALL", "").lower() in ("1", "true", "yes"),
+    "chromium_ready": SKIP_CHROMIUM_INSTALL,
     "last_heartbeat": None,
     "last_update_check": None,
     "last_update_message": None,
@@ -60,11 +59,7 @@ def _shared_worker_status() -> tuple[bool, str | None]:
 
 
 def resolve_http_port() -> int:
-    default_port = "7860" if os.getenv("SPACE_ID") else "5000"
-    try:
-        return int(os.environ.get("PORT", default_port))
-    except ValueError:
-        return int(default_port)
+    return HTTP_PORT
 
 
 def create_flask_app() -> Flask:
@@ -81,7 +76,7 @@ def create_flask_app() -> Flask:
         return {
             "status": "ok",
             "message": "Ranking AI Agent is Alive!",
-            "version": "4.4.0",
+            "version": APP_VERSION,
             "timestamp": utc_now_iso(),
             "uptime_check": True,
             "update_interval_minutes": UPDATE_INTERVAL_MINUTES,

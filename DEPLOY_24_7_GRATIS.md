@@ -9,7 +9,7 @@ Esta guía explica cómo desplegar **Ranking AI Agent** usando opciones que pued
 1. **Los cron jobs no son un servicio de uptime**: GitHub Actions y servicios externos pueden retrasarse, suspenderse o cambiar sus límites. Usa el ping solo como best-effort; no es una garantía de que el hosting permanezca despierto.
 2. **El arranque bloqueaba el puerto web**: antes el código descargaba Chromium (~180 MB) **antes** de abrir el puerto HTTP, provocando timeouts de 2 minutos al despertar.
    - **Solucionado**: ahora el servidor HTTP arranca en **<100 ms** en primer lugar y el `Dockerfile` trae Chromium **ya preinstalado** (`SKIP_CHROMIUM_INSTALL=1`).
-3. **Failover best-effort**: el workflow `.github/workflows/daily_scrape.yml` revisa el estado y puede actuar como respaldo horario. El comportamiento depende de que GitHub Actions, la base de datos y las credenciales estén disponibles; verifica logs y alertas después del despliegue.
+3. **Failover best-effort (no horario)**: el workflow `.github/workflows/daily_scrape.yml` revisa el estado y actúa como respaldo si el bot cae. Su cron pide una ejecución cada hora, pero GitHub no garantiza los horarios programados (pueden retrasarse o descartarse con mucha carga) y en este repo se ha **observado 1 ejecución al día** (diciembre de 2026); la causa exacta no está documentada. Tampoco `keep_alive.yml` (cada 14 min en teoría, 1–2 ejecuciones al día observadas) basta para mantener despierto Render Free; para eso usa el ping externo de abajo. El comportamiento depende de que GitHub Actions, la base de datos y las credenciales estén disponibles; verifica logs y alertas después del despliegue.
 
 ---
 
@@ -75,7 +75,7 @@ Este ping solo comprueba que el endpoint responde en ese momento. No elimina los
 Este repositorio ya incluye `render.yaml` configurado para usar **Docker** en vez del entorno nativo de Python:
 1. En Render → **New + → Blueprint** (o en tu Web Service actual cambia Runtime a **Docker**).
 2. Al usar nuestro `Dockerfile`, Chromium ya viene instalado en la imagen y el puerto abre en **<100 ms** (se acabaron los cuelgues de 2 minutos al despertar).
-3. Rellena tus variables (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`, `UPDATE_INTERVAL_MINUTES=60`, `ALERT_COOLDOWN_HOURS=24`) y conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health`.
+3. Rellena tus secretos (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`…). `UPDATE_INTERVAL_MINUTES=60` y `ALERT_COOLDOWN_HOURS=24` ya son los valores por defecto de `src/config.py`, así que solo hace falta añadirlos si quieres cambiarlos. Después conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health`.
 
 > 💡 **Persistencia en despliegues efímeros**: configura una base de datos remota compatible con Turso/libSQL y añade `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`. Verifica el estado del servicio y conserva copias de seguridad; la persistencia depende de su disponibilidad y del plan.
 

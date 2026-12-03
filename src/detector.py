@@ -24,7 +24,7 @@ MAX_EVENTS = 10
 
 SCORE_SOURCES = {"arena"}
 # Nombre legible en los textos de alerta (el resto usa su clave tal cual).
-SOURCE_DISPLAY = {"artificialanalysis": "Artificial Analysis"}
+SOURCE_DISPLAY = {"artificialanalysis": _cfg.SOURCE_LABELS["artificialanalysis"]}
 # Artificial Analysis ordena cientos de modelos: solo noticias de cabeza (nº1, entradas
 # al Top 10 y podio). Sin "movimientos" para no generar ruido con cada reajuste.
 SOURCE_EVENT_KINDS = {"artificialanalysis": {"top1", "new", "podium"}}

@@ -26,7 +26,7 @@ import logging
 import os
 import threading
 
-from src.config import APP_MODE, DISABLE_PLAYWRIGHT, TELEGRAM_TOKEN
+from src.config import APP_MODE, DISABLE_PLAYWRIGHT, SKIP_CHROMIUM_INSTALL, TELEGRAM_TOKEN
 from src.keepalive import RUNTIME_STATE, run_flask
 
 # Se configura antes de importar ``src.bot`` (que crea la BD y el cliente LLM al cargarse)
@@ -44,7 +44,7 @@ def ensure_chromium() -> None:
         RUNTIME_STATE["chromium_ready"] = False
         logger.info("⏭️ DISABLE_PLAYWRIGHT activo: se omite descarga/uso de Chromium.")
         return
-    if os.getenv("SKIP_CHROMIUM_INSTALL", "").lower() in ("1", "true", "yes"):
+    if SKIP_CHROMIUM_INSTALL:
         RUNTIME_STATE["chromium_ready"] = True
         logger.info("⏭️ SKIP_CHROMIUM_INSTALL activo: Chromium preinstalado en contenedor.")
         return

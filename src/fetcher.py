@@ -59,13 +59,10 @@ BROWSER_UA = (
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/datasets/model-rankings?range=last-day"
-OPENROUTER_MODELS_API_URL = URLS.get("openrouter_models_api", "https://openrouter.ai/api/v1/models")
+OPENROUTER_MODELS_API_URL = URLS["openrouter_models_api"]
 ARENA_HF_FILTER_URL = "https://datasets-server.huggingface.co/filter"
 ARENA_HF_DATASET = "lmarena-ai/leaderboard-dataset"
-ARENA_MIRROR_JSON_URL = URLS.get(
-    "arena_mirror_json",
-    "https://raw.githubusercontent.com/Tliens/ai-model-rank/main/data.json",
-)
+ARENA_MIRROR_JSON_URL = URLS["arena_mirror_json"]
 NAV_TIMEOUT_MS = 60_000
 HYDRATE_TIMEOUT_MS = 15_000
 PAGE_SETTLE_MS = 2_500

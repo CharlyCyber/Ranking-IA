@@ -36,14 +36,7 @@ WINDOW = timedelta(hours=24)
 # proceso (el job horario y los briefings corren en hilos distintos vía to_thread).
 _STATE_LOCK = threading.Lock()
 
-SOURCE_LABELS = {
-    "arena": "LMArena",
-    "openrouter": "OpenRouter (ranking de uso)",
-    "github": "GitHub",
-    "hackernews": "Hacker News",
-    "huggingface": "Hugging Face",
-    "artificialanalysis": "Artificial Analysis",
-}
+SOURCE_LABELS = cfg.SOURCE_LABELS
 
 
 def _now() -> datetime:

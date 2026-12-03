@@ -1,4 +1,11 @@
-"""Configuración centralizada desde variables de entorno con defaults seguros."""
+"""Configuración centralizada: ÚNICA fuente de verdad de variables de entorno y defaults.
+
+Reglas (las comprueba ``tests/test_config_consistency.py``):
+- Solo este módulo lee variables de entorno; el resto importa de aquí.
+- ``render.yaml`` y el ``Dockerfile`` no repiten los valores por defecto de aquí: un
+  cambio de default se hace en un solo sitio.
+- ``.env.example`` documenta los mismos defaults que este fichero.
+"""
 
 import os
 
@@ -27,6 +34,9 @@ def _env_bool(name: str, default: bool = False) -> bool:
     return raw in ("1", "true", "yes", "on")
 
 
+# Versión mostrada en /status y /health (debe coincidir con pyproject.toml).
+APP_VERSION = "4.7.0"
+
 TELEGRAM_TOKEN = (os.getenv("TELEGRAM_TOKEN") or "").strip() or None
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip() or None
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip() or None
@@ -36,6 +46,7 @@ TAVILY_API_KEY = (os.getenv("TAVILY_API_KEY") or "").strip() or None
 # API gratuita con clave: 100 peticiones / 24 h compartidas (bot + GitHub Actions), así que
 # solo se consulta cada AA_REFRESH_HOURS y entre medias se reutiliza la última captura.
 ARTIFICIAL_ANALYSIS_API_KEY = (os.getenv("ARTIFICIAL_ANALYSIS_API_KEY") or "").strip() or None
+AA_REFRESH_HOURS = _env_int("AA_REFRESH_HOURS", 6, minimum=1, maximum=48)
 
 # Modelos configurables sin editar código. OpenRouter puede enrutar a un modelo gratuito
 # actualmente disponible; mantener una alternativa fija como respaldo.
@@ -79,6 +90,20 @@ URLS = {
     "arena_mirror_json": "https://raw.githubusercontent.com/Tliens/ai-model-rank/main/data.json",
     "openrouter": "https://openrouter.ai/rankings",
     "openrouter_models_api": "https://openrouter.ai/api/v1/models",
+    "artificialanalysis": "https://artificialanalysis.ai/",
+    "github": "https://github.com/trending",
+    "huggingface": "https://huggingface.co/models?sort=trending",
+    "hackernews": "https://news.ycombinator.com/",
+}
+
+# Nombre legible de cada fuente (avisos de fuentes caídas, alertas, buscador y citas).
+SOURCE_LABELS = {
+    "arena": "LMArena",
+    "openrouter": "OpenRouter (ranking de uso)",
+    "artificialanalysis": "Artificial Analysis",
+    "github": "GitHub",
+    "hackernews": "Hacker News",
+    "huggingface": "Hugging Face",
 }
 
 # --- Frecuencia, tendencias, briefing y límites ---
@@ -97,7 +122,6 @@ UPDATE_INTERVAL_MINUTES = _env_int("UPDATE_INTERVAL_MINUTES", 60, minimum=1, max
 # Cooldown de alertas: máximo 1 broadcast cada N horas (digest diario por defecto).
 # Los cambios detectados durante el cooldown se guardan y aparecen en /hoy y en el
 # briefing diario, sin enviar mensajes intermedios. 0 = avisos instantáneos (ruidoso).
-AA_REFRESH_HOURS = _env_int("AA_REFRESH_HOURS", 6, minimum=1, maximum=48)
 ALERT_COOLDOWN_HOURS = _env_int("ALERT_COOLDOWN_HOURS", 24, minimum=0, maximum=168)
 
 # Fusible global (defensa en profundidad): nunca más de N envíos automáticos
@@ -122,6 +146,13 @@ SKIP_TELEGRAM_BROADCAST = _env_bool("SKIP_TELEGRAM_BROADCAST", default=False)
 
 # Desactivar Playwright en contenedores de 512 MB RAM (usa solo APIs + HTTP ligero)
 DISABLE_PLAYWRIGHT = _env_bool("DISABLE_PLAYWRIGHT", default=False)
+
+# Chromium ya viene en la imagen Docker (lo fija el Dockerfile): no descargarlo al arrancar.
+SKIP_CHROMIUM_INSTALL = _env_bool("SKIP_CHROMIUM_INSTALL", default=False)
+
+# Puerto HTTP: PORT lo inyecta el hosting (Render, Koyeb…); Hugging Face Spaces usa 7860.
+_default_port = 7860 if (os.getenv("SPACE_ID") or "").strip() else 5000
+HTTP_PORT = _env_int("PORT", _default_port, minimum=1, maximum=65535)
 
 # Hora UTC del briefing diario /hoy (0-23)
 DAILY_BRIEF_HOUR = _env_int("DAILY_BRIEF_HOUR", 9, minimum=0, maximum=23)

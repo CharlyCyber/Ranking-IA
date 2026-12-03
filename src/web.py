@@ -1,4 +1,4 @@
-"""Dashboard Web público v4.4 + API REST, RSS, rate limits y citas de búsqueda web."""
+"""Dashboard Web público + API REST, RSS, rate limits y citas de búsqueda web."""
 
 import threading
 import time

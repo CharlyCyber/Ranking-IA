@@ -25,8 +25,8 @@ from src.parsers import ParseError, parse_artificial_analysis
 logger = logging.getLogger(__name__)
 
 SOURCE = "artificialanalysis"
-LABEL = "Artificial Analysis"
-ATTRIBUTION_URL = "https://artificialanalysis.ai/"
+LABEL = cfg.SOURCE_LABELS[SOURCE]
+ATTRIBUTION_URL = cfg.URLS[SOURCE]
 API_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 MAX_PAGES = 2  # 200 modelos por página: la cabeza del ranking cabe de sobra
 

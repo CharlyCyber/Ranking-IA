@@ -10,11 +10,11 @@
 </div>
 
 
-Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) que revisa automáticamente **cada hora (objetivo configurable) rankings, precios y tendencias de modelos de IA**; la frescura real depende de cuándo publiquen las fuentes upstream, con **digest diario** (máximo 1 aviso cada 24 h; solo los repos virales avisan al instante), **briefing matutino cacheado** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo.
+Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) que, mientras el bot está desplegado y despierto, revisa **cada hora (objetivo configurable) rankings, precios y tendencias de modelos de IA**; la frescura real depende de cuándo publiquen las fuentes upstream y de que el hosting no se duerma, con **digest diario** (máximo 1 aviso cada 24 h; solo los repos virales avisan al instante), **briefing matutino cacheado** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo.
 
 > 🟢 **¿Quieres desplegarlo con planes gratuitos?** Consulta [**DEPLOY_24_7_GRATIS.md**](DEPLOY_24_7_GRATIS.md). Los límites, suspensión e inclusiones de cada hosting/proveedor pueden cambiar: ningún plan gratuito garantiza uptime ni coste cero permanente.
 
-## ✨ Novedades de la v4.4
+## ✨ Novedades (v4.7)
 
 - **Scraping y APIs resilientes (2026+)**:
   - **LMSYS / Arena**: soporte dual de tablas clásicas y tarjetas modernas (12 categorías: `Text`, `Agent`, `WebDev`, `Vision`, `Document`, `Search`, imagen y vídeo).
@@ -79,6 +79,7 @@ src/
 - **Fuentes caídas a la vista**: el briefing diario y el resumen semanal señalan las fuentes que llevan `STALE_ALERT_DAYS` (3) días o más sin datos nuevos.
 - **Canary semanal** (`.github/workflows/source_canary.yml`): cada lunes ejecuta las fuentes contra las webs reales (`python -m src.canary`) con las mismas reglas de validación que el bot (p. ej. mínimo de modelos por ranking). Abre un issue si alguna fuente obligatoria falla o si el propio canary no puede ejecutarse, y lo cierra cuando todo vuelve a funcionar. Excepciones: una semana sin repos de IA en GitHub es válida, y Hugging Face es complementaria (se informa, pero no abre issue). Los tests unitarios usan capturas guardadas y no detectan cambios de formato de las webs.
 - **Dependabot** (`.github/dependabot.yml`): un PR semanal agrupado con las actualizaciones minor/patch de Python (las major llegan por separado) y uno mensual agrupado de GitHub Actions. Playwright se excluye: su versión debe coincidir con la imagen base del `Dockerfile` y se actualiza a mano.
+- **Configuración en un solo sitio**: `src/config.py` es la única fuente de verdad de variables de entorno, valores por defecto, versión (`APP_VERSION`, igual que `pyproject.toml`), URLs y nombres de las fuentes. `render.yaml` solo declara secretos y el `Dockerfile` solo lo propio de la imagen (`SKIP_CHROMIUM_INSTALL`, `PORT`). `tests/test_config_consistency.py` falla si vuelve a aparecer una copia, o si `.env.example` documenta un default distinto del real.
 - Con `TAVILY_API_KEY`, las preguntas abiertas consultan la web bajo demanda, aportan hasta tres textos extraídos de página cuando el proveedor los devuelve (si no, fragmentos) como evidencia no confiable y enlazan solo citas `[S1]`…`[S5]` que devuelve el buscador; una consulta idéntica se cachea cinco minutos. Configura `LIVE_SEARCH_DAILY_LIMIT`; sin clave, con cuota agotada o si falla el proveedor, el bot lo indica y limita la respuesta a los datos disponibles. La pregunta se envía al proveedor de búsqueda y al proveedor LLM configurado: no envíes información sensible. Ver resultados no equivale a verificar la fuente primaria.
 - El chat conserva hasta 20 mensajes por conversación y los limpia tras 7 días. `/olvidar` borra el historial del chat. Las respuestas se fundamentan en el snapshot disponible; si un dato no está ahí, el bot debe indicarlo en vez de inventarlo.
 - Para desplegar varias réplicas web y un solo bot/worker: configura `APP_MODE=bot` en el worker y sirve el dashboard con `gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 src.keepalive:flask_app`. Configura Turso para compartir snapshots, historial y límites LLM/usuario entre procesos. La API tiene rate limit básico por proceso; para varias réplicas, añade límites globales en CDN/API gateway. Conserva una sola instancia bot que haga polling.
@@ -160,7 +161,8 @@ La integración crea el esquema al arrancar y replica las nuevas escrituras. No 
    - Envía `/setinline` a `@BotFather` para habilitar `@TuBot <modelo>` en cualquier grupo.
    - Define `PUBLIC_URL=https://tu-dominio-https` para que aparezca automáticamente el botón **📱 Abrir Dashboard Interactivo** dentro de Telegram.
 5. **Hosting**:
-   - El workflow `.github/workflows/daily_scrape.yml` es un respaldo horario best-effort, no un servicio de uptime.
+   - El workflow `.github/workflows/daily_scrape.yml` es un **respaldo best-effort, no horario**: aunque su cron pide una ejecución cada hora, GitHub no garantiza los horarios de `schedule` (documenta que pueden retrasarse o descartarse cuando hay mucha carga). En este repo se ha **observado 1 ejecución al día** en diciembre de 2026 (de 2 a 5 al día en noviembre); GitHub no documenta un límite concreto, así que la cifra puede variar. Sirve para no perder el día si el bot cae, no para tener datos al minuto.
+   - Por lo mismo, `.github/workflows/keep_alive.yml` (cron cada 14 min) **no impide que Render Free se duerma**: se han observado 1–2 ejecuciones al día. Si necesitas el servicio despierto, usa un ping externo como [cron-job.org](https://cron-job.org) (ver [DEPLOY_24_7_GRATIS.md](DEPLOY_24_7_GRATIS.md)).
    - Elige un proveedor Docker según sus condiciones, recursos y políticas actuales. Para crecer, separa un único worker Telegram y las réplicas web; configura Turso y un CDN/API gateway.
 
 ## 📄 Licencia
