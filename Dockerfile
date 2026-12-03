@@ -3,14 +3,13 @@
 # Compatible con Hugging Face Spaces (16 GB RAM Free, uid=1000, puerto 7860) y Render / Koyeb.
 FROM mcr.microsoft.com/playwright/python:v1.58.0-noble
 
+# Solo lo que depende de la imagen. Los defaults de la app (intervalo, cooldown, modo…)
+# viven en src/config.py; no los repitas aquí.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
     SKIP_CHROMIUM_INSTALL=1 \
-    UPDATE_INTERVAL_MINUTES=60 \
-    ALERT_COOLDOWN_HOURS=24 \
-    APP_MODE=all \
     PORT=7860
 
 # Crear usuario no-root uid=1000 (requerido por Hugging Face Spaces) si no existe

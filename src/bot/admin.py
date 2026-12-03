@@ -19,6 +19,7 @@ from src.brain import (
 )
 from src.config import (
     ALERT_COOLDOWN_HOURS,
+    APP_VERSION,
     LIVE_SEARCH_DAILY_LIMIT,
     PUBLIC_CHANNEL_ID,
     TAVILY_API_KEY,
@@ -118,7 +119,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"<b>IA Brain:</b> {brain_status}\n"
         f"<b>Búsqueda web:</b> {escape_html(live_search_status)}\n"
         f"<b>Suscriptores activos:</b> {len(total_subs)}\n"
-        f"<b>Versión:</b> 4.4.0\n"
+        f"<b>Versión:</b> {APP_VERSION}\n"
         f"<b>Uptime desde:</b> {escape_html(context.bot_data.get('start_time', 'N/A'))}",
         parse_mode="HTML",
     )

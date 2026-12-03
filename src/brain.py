@@ -22,6 +22,7 @@ from src.config import (
     GROQ_API_KEY,
     LLM_DAILY_LIMIT,
     OPENROUTER_API_KEY,
+    URLS,
 )
 from src.config import (
     GROQ_MODELS as CONFIG_GROQ_MODELS,
@@ -68,13 +69,14 @@ def _context_freshness_footer(context_data: str) -> str:
     if not match:
         return ""
     stamp = match.group(1).strip()[:25]
+    # Cabecera de cada bloque en build_context → (texto del enlace, URL desde config.URLS).
     known_sources = {
-        "ARENA": ("Arena", "https://arena.ai/leaderboard"),
-        "OPENROUTER": ("OpenRouter", "https://openrouter.ai/rankings"),
-        "ARTIFICIAL ANALYSIS": ("Artificial Analysis", "https://artificialanalysis.ai/"),
-        "GITHUB": ("GitHub", "https://github.com/trending"),
-        "HUGGING FACE OPEN-WEIGHTS": ("Hugging Face", "https://huggingface.co/models?sort=trending"),
-        "HACKER NEWS": ("Hacker News", "https://news.ycombinator.com/"),
+        "ARENA": ("Arena", URLS["arena"]),
+        "OPENROUTER": ("OpenRouter", URLS["openrouter"]),
+        "ARTIFICIAL ANALYSIS": ("Artificial Analysis", URLS["artificialanalysis"]),
+        "GITHUB": ("GitHub", URLS["github"]),
+        "HUGGING FACE OPEN-WEIGHTS": ("Hugging Face", URLS["huggingface"]),
+        "HACKER NEWS": ("Hacker News", URLS["hackernews"]),
     }
     found = []
     for line in (context_data or "").splitlines():

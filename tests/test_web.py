@@ -4,6 +4,7 @@ import copy
 
 import pytest
 
+from src.config import APP_VERSION
 from src.keepalive import flask_app
 
 
@@ -18,7 +19,7 @@ def test_health(client):
     assert resp.status_code == 200
     body = resp.get_json()
     assert body["status"] == "ok"
-    assert body["version"] == "4.4.0"
+    assert body["version"] == APP_VERSION
     from src.config import UPDATE_INTERVAL_MINUTES
 
     assert body["update_interval_minutes"] == UPDATE_INTERVAL_MINUTES

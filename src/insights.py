@@ -6,6 +6,8 @@ sin consumir cuota de LLM.
 
 from urllib.parse import quote
 
+from src.config import SOURCE_LABELS as _SOURCE_LABELS
+from src.config import URLS
 from src.html_utils import escape_html
 from src.parsers import _norm_model_key
 
@@ -38,8 +40,12 @@ def fmt_price(prompt_per_m: float | None, completion_per_m: float | None) -> str
 
 AA_SOURCE = "artificialanalysis"
 # Atribución obligatoria por los términos de la API de Artificial Analysis.
-AA_CREDIT = '📐 <i>Índice, velocidad y precio: <a href="https://artificialanalysis.ai/">Artificial Analysis</a></i>'
-SOURCE_LABELS = {AA_SOURCE: "Artificial Analysis"}
+AA_CREDIT = (
+    f'📐 <i>Índice, velocidad y precio: <a href="{escape_html(URLS[AA_SOURCE])}">'
+    f"{escape_html(_SOURCE_LABELS[AA_SOURCE])}</a></i>"
+)
+# En el buscador solo AA usa nombre legible; arena/openrouter conservan su clave (arena/Text…).
+SOURCE_LABELS = {AA_SOURCE: _SOURCE_LABELS[AA_SOURCE]}
 
 
 def aa_models(snapshot: dict | None, limit: int | None = None) -> list[dict]:
