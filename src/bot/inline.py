@@ -15,6 +15,7 @@ from telegram.ext import (
 
 from src.bot import common
 from src.insights import (
+    aa_models,
     render_category_card,
     render_model_card_html,
     search_models,
@@ -38,6 +39,10 @@ async def handle_inline_query(update: Update, context: ContextTypes.DEFAULT_TYPE
             ("openrouter", "⚡ Top Uso Real en OpenRouter", "Modelos con más tokens procesados esta semana"),
             ("free", "🆓 Mejores Modelos con API Gratis", "Modelos $0 y mejor relación Calidad/Precio"),
         ]
+        if aa_models(snapshot, limit=1):
+            presets.insert(
+                1, ("intelligence", "🧠 Top Inteligencia (Artificial Analysis)", "Índice 0-100, velocidad y precio")
+            )
         for key, title, desc in presets:
             html_card = render_category_card(snapshot, key)
             articles.append(

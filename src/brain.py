@@ -31,7 +31,7 @@ from src.config import (
 )
 from src.db import Database
 from src.html_utils import escape_html, safe_url, sanitize_telegram_html, strip_html
-from src.insights import render_offline_answer
+from src.insights import fmt_aa_metrics, render_offline_answer
 from src.live_search import format_search_evidence, is_public_http_url
 
 logger = logging.getLogger(__name__)
@@ -71,6 +71,7 @@ def _context_freshness_footer(context_data: str) -> str:
     known_sources = {
         "ARENA": ("Arena", "https://arena.ai/leaderboard"),
         "OPENROUTER": ("OpenRouter", "https://openrouter.ai/rankings"),
+        "ARTIFICIAL ANALYSIS": ("Artificial Analysis", "https://artificialanalysis.ai/"),
         "GITHUB": ("GitHub", "https://github.com/trending"),
         "HUGGING FACE OPEN-WEIGHTS": ("Hugging Face", "https://huggingface.co/models?sort=trending"),
         "HACKER NEWS": ("Hacker News", "https://news.ycombinator.com/"),
@@ -632,7 +633,7 @@ def build_context(snapshot: dict | None) -> str:
     generated = str(snapshot.get("generated_at", ""))[:16].replace("T", " ")
     lines = [f"DATOS ACTUALIZADOS (UTC): {generated}"]
 
-    order = ("arena", "openrouter", "github", "huggingface", "hackernews")
+    order = ("arena", "artificialanalysis", "openrouter", "github", "huggingface", "hackernews")
     for source in order + tuple(k for k in snapshot["sources"] if k not in order):
         payload = snapshot["sources"].get(source)
         if not isinstance(payload, dict):
@@ -655,6 +656,13 @@ def build_context(snapshot: dict | None) -> str:
                 desc = (r.get("description") or "").strip()[:100].replace("\n", " ")
                 lines.append(f"  - [IA] {r['full_name']} ({_fmt_number(r.get('stars'))}★) {desc}")
             lines.append("</untrusted_data>")
+            continue
+
+        if source == "artificialanalysis":
+            lines.append(f"\n[ARTIFICIAL ANALYSIS{stale_note}] (Intelligence Index 0-100; más = más capaz)")
+            for m in sorted(payload.get("models") or [], key=lambda x: x.get("rank", 999))[:12]:
+                metric = strip_html(fmt_aa_metrics(m))
+                lines.append(f"    {m.get('rank')}. {m.get('model')} ({m.get('creator') or '?'}) — {metric}")
             continue
 
         if source == "huggingface":

@@ -34,6 +34,38 @@ def fmt_price(prompt_per_m: float | None, completion_per_m: float | None) -> str
     return f"${p:.2f} / ${c:.2f} por 1M tok"
 
 
+# --------------------------------------------------------- Artificial Analysis
+
+AA_SOURCE = "artificialanalysis"
+# Atribución obligatoria por los términos de la API de Artificial Analysis.
+AA_CREDIT = '📐 <i>Índice, velocidad y precio: <a href="https://artificialanalysis.ai/">Artificial Analysis</a></i>'
+SOURCE_LABELS = {AA_SOURCE: "Artificial Analysis"}
+
+
+def aa_models(snapshot: dict | None, limit: int | None = None) -> list[dict]:
+    """Modelos de Artificial Analysis ordenados por índice (vacío si la fuente no está)."""
+    src = ((snapshot or {}).get("sources") or {}).get(AA_SOURCE) if isinstance(snapshot, dict) else None
+    if not isinstance(src, dict) or src.get("status") not in ("ok", "stale"):
+        return []
+    rows = sorted(
+        (m for m in src.get("models") or [] if isinstance(m, dict) and m.get("model")),
+        key=lambda m: m.get("rank", 999),
+    )
+    return rows[:limit] if limit else rows
+
+
+def fmt_aa_metrics(m: dict) -> str:
+    """``índice 73 · 120 tok/s · $1.25 / $10.00 por 1M tok`` (omite lo no medido)."""
+    idx = m.get("index", m.get("score"))
+    parts = [f"índice <code>{escape_html(str(idx))}</code>"]
+    if m.get("tokens_per_second") is not None:
+        parts.append(f"{m['tokens_per_second']} tok/s")
+    # Solo con ambos precios: uno ausente (null = sin medir) no puede mostrarse como $0.
+    if m.get("prompt_per_m") is not None and m.get("completion_per_m") is not None:
+        parts.append(fmt_price(m["prompt_per_m"], m["completion_per_m"]))
+    return " · ".join(parts)
+
+
 def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[dict]:
     """Busca modelos en todas las fuentes del snapshot agrupando sus posiciones."""
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("sources"), dict):
@@ -44,7 +76,8 @@ def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[di
     aggregated: dict[str, dict] = {}
 
     sources = snapshot["sources"]
-    for src_name in ("arena", "openrouter"):
+    # AA va al final: su precio solo rellena huecos y no pisa el de OpenRouter (contexto, gratis).
+    for src_name in ("arena", "openrouter", AA_SOURCE):
         src = sources.get(src_name)
         if not isinstance(src, dict) or src.get("status") not in ("ok", "stale"):
             continue
@@ -77,10 +110,13 @@ def search_models(snapshot: dict | None, query: str, limit: int = 12) -> list[di
                 item["is_free"] = bool(entry.get("is_free"))
 
             cat = entry.get("category")
-            label = f"{src_name}/{cat}" if cat else src_name
+            shown = SOURCE_LABELS.get(src_name, src_name)
+            label = f"{shown}/{cat}" if cat else shown
             item["appearances"].append(
                 {
                     "source": label,
+                    "index": entry.get("index") if src_name == AA_SOURCE else None,
+                    "tokens_per_second": entry.get("tokens_per_second") if src_name == AA_SOURCE else None,
                     "rank": rank,
                     "score": entry.get("score"),
                     "win_rate_pct": entry.get("win_rate_pct"),
@@ -223,6 +259,20 @@ def render_category_card(snapshot: dict | None, view: str) -> str:
                     lines.append(f"  {m['rank']}. {escape_html(m['model'])} — <code>{m.get('score')}</code> elo")
         return "\n".join(lines) if len(lines) > 1 else "⚠️ <i>Datos multimodales no disponibles.</i>"
 
+    if view == "intelligence":
+        rows = aa_models(snapshot, limit=10)
+        if not rows:
+            return "⚠️ <i>Ranking de Artificial Analysis no disponible en este momento.</i>"
+        lines = ["🧠 <b>Top 10 Inteligencia (Artificial Analysis Intelligence Index)</b>\n"]
+        for m in rows:
+            rk = m.get("rank", 99)
+            prefix = f"{medals[rk]} " if rk in medals else f"<b>{rk}.</b> "
+            creator = f" ({escape_html(m['creator'])})" if m.get("creator") else ""
+            lines.append(f"{prefix}<b>{escape_html(m['model'])}</b>{creator}\n   └─ {fmt_aa_metrics(m)}")
+        aa_date = str((sources.get(AA_SOURCE) or {}).get("fetched_at") or "")[:10]
+        when = f"\n🕒 <i>Medido: {escape_html(aa_date)} · Índice 0-100: más = más capaz.</i>" if aa_date else ""
+        return "\n".join(lines) + when + f"\n{AA_CREDIT}"
+
     if view == "openrouter":
         or_models = ((sources.get("openrouter") or {}).get("models") or [])[:10]
         if not or_models:
@@ -272,9 +322,15 @@ def render_model_card_html(item: dict) -> str:
         lines.append(f"💰 Precio API: <b>{fmt_price(item.get('prompt_per_m'), item.get('completion_per_m'))}</b>{ctx}")
 
     lines.append("\n📊 <b>Posiciones actuales:</b>")
+    credit = False
     for app in item.get("appearances", [])[:8]:
         src = escape_html(app["source"])
-        if app.get("score") is not None:
+        if app.get("index") is not None:
+            credit = True
+            metric = f"índice {app['index']}"
+            if app.get("tokens_per_second") is not None:
+                metric += f" · {app['tokens_per_second']} tok/s"
+        elif app.get("score") is not None:
             metric = f"{app['score']} elo"
         elif app.get("win_rate_pct") is not None:
             metric = f"{app['win_rate_pct']}%"
@@ -283,6 +339,8 @@ def render_model_card_html(item: dict) -> str:
         else:
             metric = ""
         lines.append(f"  • <b>#{app['rank']}</b> en {src}" + (f" — <code>{metric}</code>" if metric else ""))
+    if credit:
+        lines.append(f"\n{AA_CREDIT}")
     return "\n".join(lines)
 
 

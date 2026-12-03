@@ -23,6 +23,8 @@ services:
         sync: false
       - key: TAVILY_API_KEY
         sync: false
+      - key: ARTIFICIAL_ANALYSIS_API_KEY
+        sync: false
       - key: LIVE_SEARCH_DAILY_LIMIT
         value: "100"
       - key: TURSO_DATABASE_URL

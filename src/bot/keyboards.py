@@ -9,6 +9,7 @@ from telegram import (
     WebAppInfo,
 )
 
+import src.config as cfg
 from src.config import (
     PUBLIC_URL,
 )
@@ -38,6 +39,8 @@ def build_main_keyboard() -> InlineKeyboardMarkup:
             InlineKeyboardButton("🔔 Mis Alertas", callback_data="prefs:open"),
         ],
     ]
+    if cfg.ARTIFICIAL_ANALYSIS_API_KEY:  # solo si la fuente opcional está activa
+        rows.insert(1, [InlineKeyboardButton("🧠 Inteligencia · Velocidad · Precio", callback_data="view:intelligence")])
     if PUBLIC_URL.startswith("https://"):
         rows.append(
             [InlineKeyboardButton("📱 Abrir Dashboard Interactivo", web_app=WebAppInfo(url=f"{PUBLIC_URL}/dashboard"))]

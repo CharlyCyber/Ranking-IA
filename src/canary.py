@@ -16,13 +16,14 @@ import asyncio
 import sys
 from datetime import datetime, timezone
 
+from src.artificial_analysis import fetch_artificial_analysis
 from src.fetcher import DataFetcher
 from src.trending import fetch_trending
 from src.validator import validate_source
 
 # Fuentes cuya ausencia no es un fallo (complementarias).
-OPTIONAL_SOURCES = {"huggingface"}
-EXPECTED_SOURCES = ("arena", "openrouter", "github", "hackernews", "huggingface")
+OPTIONAL_SOURCES = {"huggingface", "artificialanalysis"}
+EXPECTED_SOURCES = ("arena", "openrouter", "github", "hackernews", "huggingface", "artificialanalysis")
 
 
 def _count(payload: dict) -> int:
@@ -90,6 +91,12 @@ def render_report(rows: list[dict], ok_global: bool) -> str:
 async def run() -> tuple[str, bool]:
     results = await DataFetcher().fetch_all()
     results.update(await fetch_trending())
+    try:
+        aa = await fetch_artificial_analysis()  # None si no hay clave: se informa como omitida
+    except Exception as exc:  # noqa: BLE001 — opcional: no aborta el informe
+        aa = {"status": "error", "error": f"Artificial Analysis: {exc}"[:300]}
+    if aa is not None:
+        results["artificialanalysis"] = aa
     rows, ok_global = evaluate(results)
     return render_report(rows, ok_global), ok_global
 
