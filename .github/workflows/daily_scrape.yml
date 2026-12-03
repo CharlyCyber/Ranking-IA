@@ -2,8 +2,9 @@ name: AI Rankings Backup & Failover (best-effort)
 
 on:
   schedule:
-    # Pide 1 ejecución por hora, pero GitHub limita los crons de repos gratuitos: en la práctica
-    # corre ~1 vez al día. Es un respaldo/failover best-effort, no una revisión horaria.
+    # Pide 1 ejecución por hora, pero GitHub no garantiza los horarios de schedule (pueden retrasarse
+    # o descartarse con mucha carga); en este repo se han observado ~1 al día (dic. 2026).
+    # Es un respaldo/failover best-effort, no una revisión horaria.
     - cron: '0 * * * *'
   workflow_dispatch:
 

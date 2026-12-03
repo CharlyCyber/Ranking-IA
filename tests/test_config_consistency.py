@@ -8,6 +8,7 @@ Estos tests fallan si vuelve a aparecer configuración duplicada:
 - .env.example documentando un default distinto del real.
 """
 
+import ast
 import json
 import os
 import re
@@ -45,9 +46,53 @@ def test_no_hardcoded_version_strings_in_src():
     assert offenders == [], f"Usa config.APP_VERSION en vez de una versión fija: {offenders}"
 
 
+_ENV_NAMES = {"getenv", "environ", "getenvb", "environb", "putenv"}
+
+
+def _env_access(tree: ast.AST) -> list[int]:
+    """Líneas que leen el entorno: os.getenv/os.environ (con alias) o ``from os import getenv``."""
+    os_aliases = {"os"}
+    hits = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            os_aliases |= {a.asname or a.name for a in node.names if a.name == "os"}
+            if any(a.name.startswith("dotenv") for a in node.names):
+                hits.append(node.lineno)
+        elif isinstance(node, ast.ImportFrom):
+            if node.module == "os" and any(a.name in _ENV_NAMES for a in node.names):
+                hits.append(node.lineno)
+            if (node.module or "").startswith("dotenv"):
+                hits.append(node.lineno)
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Attribute)
+            and node.attr in _ENV_NAMES
+            and isinstance(node.value, ast.Name)
+            and node.value.id in os_aliases
+        ):
+            hits.append(node.lineno)
+    return sorted(set(hits))
+
+
+def test_env_access_detector_catches_aliases():
+    for code in (
+        "import os\nos.getenv('X')",
+        "import os as o\no.environ['X']",
+        "from os import getenv\ngetenv('X')",
+        "from os import environ as e",
+        "from dotenv import dotenv_values",
+    ):
+        assert _env_access(ast.parse(code)), code
+    assert not _env_access(ast.parse("import os\nos.path.join('a')"))
+
+
 def test_env_vars_only_read_in_config():
-    pattern = re.compile(r"\bos\.(getenv|environ)\b")
-    offenders = [str(p.relative_to(ROOT)) for p in PY_FILES if p.name != "config.py" and pattern.search(_src_text(p))]
+    offenders = [
+        f"{p.relative_to(ROOT)}:{line}"
+        for p in PY_FILES
+        if p.name != "config.py"
+        for line in _env_access(ast.parse(_src_text(p)))
+    ]
     assert offenders == [], f"Lee la variable en src/config.py e impórtala: {offenders}"
 
 
@@ -84,13 +129,37 @@ def test_render_yaml_only_declares_secrets():
     assert keys, "render.yaml sin envVars"
     hardcoded = [key for i, key in keys if i + 1 >= len(lines) or lines[i + 1] != "sync: false"]
     assert hardcoded == [], f"render.yaml repite defaults de src/config.py: {hardcoded}"
+    # Solo secretos o datos propios de cada despliegue (sin default en config).
+    allowed = {
+        "TELEGRAM_TOKEN",
+        "GEMINI_API_KEY",
+        "GROQ_API_KEY",
+        "OPENROUTER_API_KEY",
+        "TAVILY_API_KEY",
+        "ARTIFICIAL_ANALYSIS_API_KEY",
+        "GITHUB_TOKEN",
+        "TURSO_DATABASE_URL",
+        "TURSO_AUTH_TOKEN",
+        "CHAT_ID",
+        "ADMIN_USER_ID",
+        "PUBLIC_URL",
+        "PUBLIC_CHANNEL_ID",
+    }
+    extra = sorted({key for _, key in keys} - allowed)
+    assert extra == [], f"render.yaml declara variables que no son secretos: {extra}"
 
 
 def test_dockerfile_env_only_has_image_settings():
     text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    block = re.search(r"^ENV ((?:.*\\\n)*.*)$", text, re.M)
-    assert block, "No se encontró el bloque ENV del Dockerfile"
-    keys = set(re.findall(r"([A-Z_][A-Z0-9_]*)=", block.group(1)))
+    # Todas las instrucciones ENV (con continuaciones de línea), no solo la primera.
+    blocks = re.findall(r"^\s*ENV\s+((?:.*\\\n)*.*)$", text, re.M | re.I)
+    assert blocks, "No se encontró ningún ENV en el Dockerfile"
+    keys = set()
+    for block in blocks:
+        keys |= set(re.findall(r"([A-Za-z_][A-Za-z0-9_]*)=", block))
+        legacy = re.match(r"\s*([A-Za-z_][A-Za-z0-9_]*)\s+[^=\s]", block)  # sintaxis "ENV KEY valor"
+        if legacy and "=" not in block.split()[0]:
+            keys.add(legacy.group(1))
     image_only = {
         "PYTHONDONTWRITEBYTECODE",
         "PYTHONUNBUFFERED",

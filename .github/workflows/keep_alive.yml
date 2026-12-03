@@ -2,9 +2,9 @@ name: Keep Bot Alive
 
 on:
   schedule:
-    # Pide 1 ejecución cada 14 min (Render Free duerme a los 15 min sin tráfico), pero GitHub limita
-    # los crons de repos gratuitos y en la práctica corre 1–2 veces al día: NO basta para mantener
-    # Render despierto. Usa un ping externo (cron-job.org, ver DEPLOY_24_7_GRATIS.md).
+    # Pide 1 ejecución cada 14 min (Render Free duerme a los 15 min sin tráfico), pero GitHub no
+    # garantiza los horarios de schedule y aquí se han observado 1–2 ejecuciones al día: NO basta
+    # para mantener Render despierto. Usa un ping externo (cron-job.org, ver DEPLOY_24_7_GRATIS.md).
     - cron: '*/14 * * * *'
   workflow_dispatch:
 

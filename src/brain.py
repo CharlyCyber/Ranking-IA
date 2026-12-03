@@ -22,6 +22,7 @@ from src.config import (
     GROQ_API_KEY,
     LLM_DAILY_LIMIT,
     OPENROUTER_API_KEY,
+    SOURCE_LABELS,
     URLS,
 )
 from src.config import (
@@ -69,15 +70,16 @@ def _context_freshness_footer(context_data: str) -> str:
     if not match:
         return ""
     stamp = match.group(1).strip()[:25]
-    # Cabecera de cada bloque en build_context → (texto del enlace, URL desde config.URLS).
-    known_sources = {
-        "ARENA": ("Arena", URLS["arena"]),
-        "OPENROUTER": ("OpenRouter", URLS["openrouter"]),
-        "ARTIFICIAL ANALYSIS": ("Artificial Analysis", URLS["artificialanalysis"]),
-        "GITHUB": ("GitHub", URLS["github"]),
-        "HUGGING FACE OPEN-WEIGHTS": ("Hugging Face", URLS["huggingface"]),
-        "HACKER NEWS": ("Hacker News", URLS["hackernews"]),
+    # Cabecera de cada bloque en build_context → clave de fuente (etiqueta y URL salen de config).
+    header_to_source = {
+        "ARENA": "arena",
+        "OPENROUTER": "openrouter",
+        "ARTIFICIAL ANALYSIS": "artificialanalysis",
+        "GITHUB": "github",
+        "HUGGING FACE OPEN-WEIGHTS": "huggingface",
+        "HACKER NEWS": "hackernews",
     }
+    known_sources = {header: (SOURCE_LABELS[key], URLS[key]) for header, key in header_to_source.items()}
     found = []
     for line in (context_data or "").splitlines():
         if not line.startswith("[") or "NO DISPONIBLE" in line.upper():
@@ -86,7 +88,7 @@ def _context_freshness_footer(context_data: str) -> str:
         name = raw.split(" (", 1)[0].strip().upper()
         if name in known_sources and known_sources[name] not in found:
             found.append(known_sources[name])
-    source_links = ", ".join(f'<a href="{url}">{label}</a>' for label, url in found)
+    source_links = ", ".join(f'<a href="{escape_html(url)}">{escape_html(label)}</a>' for label, url in found)
     source_line = f" · Fuentes: {source_links}" if source_links else ""
     stale = bool(re.search(r"^\[[^\]\n]+STALE", context_data or "", flags=re.MULTILINE))
     age_warning = " · ⚠️ snapshot con más de 5 min" if _older_than_minutes(stamp, 5) else ""

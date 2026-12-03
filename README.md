@@ -161,8 +161,8 @@ La integración crea el esquema al arrancar y replica las nuevas escrituras. No 
    - Envía `/setinline` a `@BotFather` para habilitar `@TuBot <modelo>` en cualquier grupo.
    - Define `PUBLIC_URL=https://tu-dominio-https` para que aparezca automáticamente el botón **📱 Abrir Dashboard Interactivo** dentro de Telegram.
 5. **Hosting**:
-   - El workflow `.github/workflows/daily_scrape.yml` es un **respaldo best-effort, no horario**: aunque su cron pide una ejecución cada hora, GitHub retrasa o descarta los crons de los repos gratuitos con poca actividad. En este repo se ha medido **1 ejecución al día** en diciembre de 2026 (de 2 a 5 al día en noviembre). Sirve para no perder el día si el bot cae, no para tener datos al minuto.
-   - Por la misma razón, `.github/workflows/keep_alive.yml` (cron cada 14 min) **no impide que Render Free se duerma**: en la práctica corre 1–2 veces al día. Si necesitas el servicio despierto, usa un ping externo como [cron-job.org](https://cron-job.org) (ver [DEPLOY_24_7_GRATIS.md](DEPLOY_24_7_GRATIS.md)).
+   - El workflow `.github/workflows/daily_scrape.yml` es un **respaldo best-effort, no horario**: aunque su cron pide una ejecución cada hora, GitHub no garantiza los horarios de `schedule` (documenta que pueden retrasarse o descartarse cuando hay mucha carga). En este repo se ha **observado 1 ejecución al día** en diciembre de 2026 (de 2 a 5 al día en noviembre); GitHub no documenta un límite concreto, así que la cifra puede variar. Sirve para no perder el día si el bot cae, no para tener datos al minuto.
+   - Por lo mismo, `.github/workflows/keep_alive.yml` (cron cada 14 min) **no impide que Render Free se duerma**: se han observado 1–2 ejecuciones al día. Si necesitas el servicio despierto, usa un ping externo como [cron-job.org](https://cron-job.org) (ver [DEPLOY_24_7_GRATIS.md](DEPLOY_24_7_GRATIS.md)).
    - Elige un proveedor Docker según sus condiciones, recursos y políticas actuales. Para crecer, separa un único worker Telegram y las réplicas web; configura Turso y un CDN/API gateway.
 
 ## 📄 Licencia
