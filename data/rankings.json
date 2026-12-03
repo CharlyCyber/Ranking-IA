@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T05:13:58.647098",
+  "generated_at": "2026-12-03T05:51:20.512805",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1373,192 +1373,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-02T05:13:58.647098",
-      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
-    },
-    "design": {
-      "status": "stale",
-      "models": [
-        {
-          "rank": 1,
-          "model": "Claude Opus 5.5 (high)",
-          "score": 1456,
-          "prompt_per_m": 4.0,
-          "completion_per_m": 20.0,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 2,
-          "model": "GPT-6 Astra (max)",
-          "score": 1408,
-          "prompt_per_m": 10.0,
-          "completion_per_m": 50.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 3,
-          "model": "Claude Fable 5.2",
-          "score": 1380,
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 4,
-          "model": "GPT-6.1 Sol (max)",
-          "score": 1374,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 5,
-          "model": "Qwen4-Max",
-          "score": 1369,
-          "prompt_per_m": 1.425,
-          "completion_per_m": 4.275,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 6,
-          "model": "Claude Fable 5.1",
-          "score": 1347,
-          "prompt_per_m": 10.0,
-          "completion_per_m": 50.0,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 7,
-          "model": "GPT-6.2 Astra (max)",
-          "score": 1324,
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 8,
-          "model": "Inkling 2 Small",
-          "score": 1321,
-          "prompt_per_m": 0.3,
-          "completion_per_m": 1.0,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 9,
-          "model": "Gemini 4 Carbon",
-          "score": 1321,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 10,
-          "model": "Qwen3.8 Max",
-          "score": 1319
-        },
-        {
-          "rank": 11,
-          "model": "Hy4",
-          "score": 1309,
-          "prompt_per_m": 0.417,
-          "completion_per_m": 1.2505,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 12,
-          "model": "Kimi K3.1 Pro",
-          "score": 1307,
-          "prompt_per_m": 0.2403,
-          "completion_per_m": 8.4023,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 13,
-          "model": "1960W / 886L 68.9% ±1.7% 2,846 Anthropic",
-          "score": 1456
-        },
-        {
-          "rank": 14,
-          "model": "1724W / 842L 67.2% ±1.8% 2,566 OpenAI",
-          "score": 1408
-        },
-        {
-          "rank": 15,
-          "model": "1314W / 585L 69.2% ±2.1% 1,899 Anthropic",
-          "score": 1380
-        },
-        {
-          "rank": 16,
-          "model": "1123W / 1122L 50.0% ±2.1% 2,245 OpenAI",
-          "score": 1374
-        },
-        {
-          "rank": 17,
-          "model": "2267W / 1364L 62.4% ±1.6% 3,631 Alibaba",
-          "score": 1369
-        },
-        {
-          "rank": 18,
-          "model": "3071W / 2085L 59.6% ±1.3% 5,156 Anthropic",
-          "score": 1347
-        },
-        {
-          "rank": 19,
-          "model": "1179W / 635L 65.0% ±2.2% 1,814 OpenAI",
-          "score": 1324
-        },
-        {
-          "rank": 20,
-          "model": "4171W / 3109L 57.3% ±1.1% 7,280 Thinking Machines",
-          "score": 1321
-        },
-        {
-          "rank": 21,
-          "model": "718W / 455L 61.2% ±2.8% 1,173 Google",
-          "score": 1321
-        },
-        {
-          "rank": 22,
-          "model": "151W / 94L 61.6% ±6.1% 245 Alibaba",
-          "score": 1319
-        },
-        {
-          "rank": 23,
-          "model": "140W / 94L 59.8% ±6.3% 234 Tencent",
-          "score": 1309
-        },
-        {
-          "rank": 24,
-          "model": "2898W / 1967L 59.6% ±1.4% 4,865 Moonshot AI",
-          "score": 1307
-        },
-        {
-          "rank": 25,
-          "model": "1826W / 1358L 57.4% ±1.7% 3,184 Anthropic",
-          "score": 1299
-        },
-        {
-          "rank": 26,
-          "model": "193W / 211L 47.8% ±4.9% 404 DeepSeek",
-          "score": 1298
-        }
-      ],
-      "method": "http",
-      "last_checked_at": "2026-12-02T05:13:58.647098",
-      "last_successful_fetch_at": "2026-11-23T13:51:58.816390",
-      "error": "design: status=error (Design Arena: solo 0 filas parseadas)",
-      "stale_since": "2026-11-24T01:21:10.085662"
+      "last_checked_at": "2026-12-03T05:51:20.512805",
+      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
     },
     "openrouter": {
       "status": "stale",
@@ -1655,6 +1471,15 @@
       "method": "page",
       "free_models": [
         {
+          "id": "particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1 (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1048576,
+          "is_free": true,
+          "created": 1793207893
+        },
+        {
           "id": "google/lyria-3-pro-preview",
           "name": "Google: Lyria 3 Pro Preview",
           "prompt_per_m": 0.0,
@@ -1718,6 +1543,24 @@
           "created": 1780551208
         },
         {
+          "id": "~recursive/flint-latest:free",
+          "name": "Recursive: Flint Latest (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 262144,
+          "is_free": true,
+          "created": 1796252847
+        },
+        {
+          "id": "recursive/flint-v1.1:free",
+          "name": "Recursive: Flint 1.1 (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 262144,
+          "is_free": true,
+          "created": 1796248465
+        },
+        {
           "id": "liquid/lfm-3-1.7b:free",
           "name": "LiquidAI: LFM3-1.7B (free)",
           "prompt_per_m": 0.0,
@@ -1725,15 +1568,6 @@
           "context_length": 262144,
           "is_free": true,
           "created": 1794009477
-        },
-        {
-          "id": "recursive/flint-v1.0:free",
-          "name": "Recursive: Flint (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 262144,
-          "is_free": true,
-          "created": 1792622765
         },
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1773,6 +1607,33 @@
         }
       ],
       "recent_models": [
+        {
+          "id": "~recursive/flint-latest:free",
+          "name": "Recursive: Flint Latest (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 262144,
+          "is_free": true,
+          "created": 1796252847
+        },
+        {
+          "id": "recursive/flint-v1.1:free",
+          "name": "Recursive: Flint 1.1 (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 262144,
+          "is_free": true,
+          "created": 1796248465
+        },
+        {
+          "id": "z-ai/glm-5.4",
+          "name": "Z.ai: GLM 5.4",
+          "prompt_per_m": 1.4,
+          "completion_per_m": 4.4,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1796186836
+        },
         {
           "id": "amazon/ergo-1.0",
           "name": "Amazon Ergo",
@@ -1835,50 +1696,61 @@
           "context_length": 1000000,
           "is_free": false,
           "created": 1796019325
-        },
-        {
-          "id": "inclusionai/lingsante-3.1-air-vl",
-          "name": "inclusionAI: LingSante 3.1 Air VL",
-          "prompt_per_m": 0.06,
-          "completion_per_m": 0.18,
-          "context_length": 131072,
-          "is_free": false,
-          "created": 1795705284
-        },
-        {
-          "id": "inclusionai/ling-3.2-air",
-          "name": "inclusionAI: Ling 3.2 Air",
-          "prompt_per_m": 0.5,
-          "completion_per_m": 1.0,
-          "context_length": 262144,
-          "is_free": false,
-          "created": 1795589560
-        },
-        {
-          "id": "upstage/solar-mini-4-5",
-          "name": "Upstage: Solar Mini 4.5",
-          "prompt_per_m": 0.01,
-          "completion_per_m": 0.04,
-          "context_length": 524288,
-          "is_free": false,
-          "created": 1795562304
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-02T05:13:58.647098",
+      "last_checked_at": "2026-12-03T05:51:20.512805",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-02T05:13:58.647098"
+      "catalog_refreshed_at": "2026-12-03T05:51:20.512805"
     },
     "github": {
       "status": "ok",
-      "since": "2026-11-25",
+      "since": "2026-11-26",
       "window_days": 7,
-      "ai": [],
+      "ai": [
+        {
+          "full_name": "wrong-nebula/forma",
+          "stars": 1689,
+          "language": "Rust",
+          "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+          "url": "https://github.com/wrong-nebula/forma",
+          "created_at": "2026-12-02T18:09:07Z",
+          "topics": [
+            "3d",
+            "3mf",
+            "ai-agents",
+            "cad",
+            "gltf",
+            "mcp",
+            "rust",
+            "step"
+          ]
+        }
+      ],
       "general": [],
-      "items": [],
-      "last_checked_at": "2026-12-02T05:13:58.647098",
-      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
+      "items": [
+        {
+          "full_name": "wrong-nebula/forma",
+          "stars": 1689,
+          "language": "Rust",
+          "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+          "url": "https://github.com/wrong-nebula/forma",
+          "created_at": "2026-12-02T18:09:07Z",
+          "topics": [
+            "3d",
+            "3mf",
+            "ai-agents",
+            "cad",
+            "gltf",
+            "mcp",
+            "rust",
+            "step"
+          ]
+        }
+      ],
+      "last_checked_at": "2026-12-03T05:51:20.512805",
+      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
     },
     "hackernews": {
       "status": "ok",
@@ -1932,85 +1804,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-02T05:13:58.647098",
-      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
+      "last_checked_at": "2026-12-03T05:51:20.512805",
+      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
-          "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 7175,
-          "downloads": 264829,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
-        },
-        {
-          "id": "baidu/Unlimited-SVG",
-          "likes": 954,
-          "downloads": 206,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/baidu/Unlimited-SVG"
-        },
-        {
           "id": "Amazon-FMR/Ergo",
-          "likes": 850,
-          "downloads": 41,
+          "likes": 1714,
+          "downloads": 3035,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
+          "id": "baidu/Unlimited-SVG",
+          "likes": 1395,
+          "downloads": 5610,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG"
+        },
+        {
+          "id": "thinkingmachines/Inkling-2-Mini",
+          "likes": 3918,
+          "downloads": 286752,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+        },
+        {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1161,
-          "downloads": 793413,
+          "likes": 1085,
+          "downloads": 881090,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
-          "id": "SulphurAI/Sulphur-3",
-          "likes": 1647,
-          "downloads": 1033077,
-          "pipeline_tag": "",
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3"
-        },
-        {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 617,
-          "downloads": 4002,
+          "likes": 571,
+          "downloads": 5452,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
-          "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 290,
-          "downloads": 602,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+          "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+          "likes": 458,
+          "downloads": 230289,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
         },
         {
-          "id": "mistralai/Mistral-Multimodal-Embed-1B",
-          "likes": 261,
-          "downloads": 932,
-          "pipeline_tag": "feature-extraction",
-          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+          "id": "SulphurAI/Sulphur-3",
+          "likes": 1344,
+          "downloads": 1105896,
+          "pipeline_tag": "",
+          "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+        },
+        {
+          "id": "Lightricks/LTX-2.5",
+          "likes": 13798,
+          "downloads": 3059203,
+          "pipeline_tag": "image-to-video",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5"
         },
         {
           "id": "unsloth/Inkling-2-Mini-GGUF",
-          "likes": 1897,
-          "downloads": 4564134,
+          "likes": 1708,
+          "downloads": 4862336,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
         },
         {
-          "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-          "likes": 548,
-          "downloads": 201798,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
+          "id": "ibm-granite/granite-docling-v2-2b",
+          "likes": 337,
+          "downloads": 3088,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
         }
       ],
-      "last_checked_at": "2026-12-02T05:13:58.647098",
-      "last_successful_fetch_at": "2026-12-02T05:13:58.647098"
+      "last_checked_at": "2026-12-03T05:51:20.512805",
+      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
     }
   }
 }
