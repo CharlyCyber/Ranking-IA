@@ -76,7 +76,7 @@ Este repositorio ya incluye `render.yaml` configurado para usar **Docker** en ve
 1. En Render → **New + → Blueprint** (o en tu Web Service actual cambia Runtime a **Docker**).
 2. Al usar nuestro `Dockerfile`, Chromium ya viene instalado en la imagen y el puerto abre en **<100 ms** (se acabaron los cuelgues de 2 minutos al despertar).
 3. Rellena tus secretos (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`…). `UPDATE_INTERVAL_MINUTES=60` y `ALERT_COOLDOWN_HOURS=24` ya son los valores por defecto de `src/config.py`, así que solo hace falta añadirlos si quieres cambiarlos. El bot se mantiene despierto solo con su self-ping (Render define `RENDER_EXTERNAL_URL` automáticamente). Opcional: conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health` para que lo despierte en minutos si alguna vez se duerme.
-4. **Horas gratuitas**: Render da 750 h al mes por workspace y este servicio 24/7 consume hasta 744 h. No crees un segundo servicio gratuito en el mismo workspace: agotaría las horas y Render suspendería ambos hasta el mes siguiente.
+4. **Horas gratuitas**: Render da 750 h al mes por workspace y este servicio 24/7 consume hasta 744 h. Las horas solo se consumen mientras un servicio está en marcha, así que un segundo servicio gratuito que se duerma cuando no se usa cabe; dos servicios despiertos 24/7 en el mismo workspace agotarían las horas y Render los suspendería hasta el mes siguiente.
 
 > 💡 **Persistencia en despliegues efímeros**: configura una base de datos remota compatible con Turso/libSQL y añade `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`. Verifica el estado del servicio y conserva copias de seguridad; la persistencia depende de su disponibilidad y del plan.
 
