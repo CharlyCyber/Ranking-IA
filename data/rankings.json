@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T06:32:29.613979",
+  "generated_at": "2026-12-04T15:30:32.278608",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-04T06:32:29.613979",
-      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
     },
     "openrouter": {
       "status": "stale",
@@ -1606,6 +1606,15 @@
       ],
       "recent_models": [
         {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen: Qwen4 35B A3B",
+          "prompt_per_m": 0.06,
+          "completion_per_m": 0.36,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1796350868
+        },
+        {
           "id": "minimax/minimax-m4",
           "name": "MiniMax: MiniMax M4",
           "prompt_per_m": 0.8,
@@ -1685,22 +1694,13 @@
           "context_length": 1048576,
           "is_free": false,
           "created": 1796075579
-        },
-        {
-          "id": "~moonshotai/kimi-pro-latest",
-          "name": "MoonshotAI: Kimi Pro Latest",
-          "prompt_per_m": 0.2403,
-          "completion_per_m": 8.1523,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796047803
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_checked_at": "2026-12-04T15:30:32.278608",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-04T06:32:29.613979"
+      "catalog_refreshed_at": "2026-12-04T15:30:32.278608"
     },
     "github": {
       "status": "ok",
@@ -1709,7 +1709,7 @@
       "ai": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 5875,
+          "stars": 7019,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1726,8 +1726,17 @@
           ]
         },
         {
+          "full_name": "luka0x12/Lyra",
+          "stars": 1200,
+          "language": "Python",
+          "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+          "url": "https://github.com/luka0x12/Lyra",
+          "created_at": "2026-12-02T20:52:39Z",
+          "topics": []
+        },
+        {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1136,
+          "stars": 1196,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1739,7 +1748,7 @@
       "items": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 5875,
+          "stars": 7019,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1756,8 +1765,17 @@
           ]
         },
         {
+          "full_name": "luka0x12/Lyra",
+          "stars": 1200,
+          "language": "Python",
+          "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+          "url": "https://github.com/luka0x12/Lyra",
+          "created_at": "2026-12-02T20:52:39Z",
+          "topics": []
+        },
+        {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1136,
+          "stars": 1196,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1765,8 +1783,8 @@
           "topics": []
         }
       ],
-      "last_checked_at": "2026-12-04T06:32:29.613979",
-      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
     },
     "hackernews": {
       "status": "ok",
@@ -1820,85 +1838,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-04T06:32:29.613979",
-      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
-          "id": "Amazon-FMR/Ergo",
-          "likes": 2075,
-          "downloads": 10312,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/Amazon-FMR/Ergo"
-        },
-        {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 1755,
+          "likes": 3429,
           "downloads": 12,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
+          "id": "Amazon-FMR/Ergo",
+          "likes": 2149,
+          "downloads": 10312,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
           "id": "baidu/Unlimited-SVG",
-          "likes": 1639,
+          "likes": 1722,
           "downloads": 20060,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
+          "id": "unsloth/Qwen4-35B-A3B-GGUF",
+          "likes": 1069,
+          "downloads": 0,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+        },
+        {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 4061,
+          "likes": 4096,
           "downloads": 300528,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1181,
+          "likes": 1197,
           "downloads": 962541,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
-          "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 502,
-          "downloads": 0,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
-        },
-        {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 670,
+          "likes": 685,
           "downloads": 7870,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
           "id": "Lightricks/LTX-2.5",
-          "likes": 13959,
+          "likes": 14014,
           "downloads": 3030400,
           "pipeline_tag": "image-to-video",
           "url": "https://huggingface.co/Lightricks/LTX-2.5"
         },
         {
           "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 431,
+          "likes": 456,
           "downloads": 6054,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
         },
         {
           "id": "google/cellgemma-e4b",
-          "likes": 439,
+          "likes": 461,
           "downloads": 6108,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/google/cellgemma-e4b"
         }
       ],
-      "last_checked_at": "2026-12-04T06:32:29.613979",
-      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -1922,7 +1940,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 107,
+          "tokens_per_second": 106,
           "release_date": "2026-11-09",
           "rank": 2,
           "score": 62
@@ -1934,7 +1952,7 @@
           "index": 62.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 89,
+          "tokens_per_second": 90,
           "release_date": "2026-11-18",
           "rank": 2,
           "score": 62
@@ -1970,7 +1988,7 @@
           "index": 59.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 114,
+          "tokens_per_second": 113,
           "release_date": "2026-09-22",
           "rank": 6,
           "score": 59
@@ -1982,7 +2000,7 @@
           "index": 58.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 52,
+          "tokens_per_second": 53,
           "release_date": "2026-10-28",
           "rank": 7,
           "score": 58
@@ -2006,7 +2024,7 @@
           "index": 56.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 107,
+          "tokens_per_second": 106,
           "release_date": "2026-11-09",
           "rank": 9,
           "score": 56
@@ -2030,7 +2048,7 @@
           "index": 55.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 96,
+          "tokens_per_second": 95,
           "release_date": "2026-11-18",
           "rank": 11,
           "score": 55
@@ -2090,7 +2108,7 @@
           "index": 48.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 70,
+          "tokens_per_second": 71,
           "release_date": "2026-09-30",
           "rank": 16,
           "score": 48
@@ -2102,7 +2120,7 @@
           "index": 47.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 32,
+          "tokens_per_second": 31,
           "release_date": "2026-10-23",
           "rank": 17,
           "score": 47
@@ -2150,7 +2168,7 @@
           "index": 41.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 89,
+          "tokens_per_second": 88,
           "release_date": "2026-10-12",
           "rank": 20,
           "score": 41
@@ -2186,7 +2204,7 @@
           "index": 37.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 248,
+          "tokens_per_second": 247,
           "release_date": "2026-10-07",
           "rank": 24,
           "score": 37
@@ -2246,7 +2264,7 @@
           "index": 34.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 327,
+          "tokens_per_second": 324,
           "release_date": "2026-11-09",
           "rank": 29,
           "score": 34
@@ -2258,7 +2276,7 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 133,
+          "tokens_per_second": 134,
           "release_date": "2026-09-28",
           "rank": 30,
           "score": 31
@@ -2294,7 +2312,7 @@
           "index": 30.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 217,
+          "tokens_per_second": 218,
           "release_date": "2026-10-07",
           "rank": 33,
           "score": 30
@@ -2342,7 +2360,7 @@
           "index": 30.0,
           "prompt_per_m": 0.43,
           "completion_per_m": 0.87,
-          "tokens_per_second": 47,
+          "tokens_per_second": 48,
           "release_date": "2026-09-21",
           "rank": 33,
           "score": 30
@@ -2378,7 +2396,7 @@
           "index": 28.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 139,
+          "tokens_per_second": 140,
           "release_date": "2026-09-22",
           "rank": 39,
           "score": 28
@@ -2426,7 +2444,7 @@
           "index": 25.0,
           "prompt_per_m": 1.25,
           "completion_per_m": 4.25,
-          "tokens_per_second": 193,
+          "tokens_per_second": 194,
           "release_date": "2026-10-15",
           "rank": 43,
           "score": 25
@@ -2450,7 +2468,7 @@
           "index": 23.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 130,
+          "tokens_per_second": 131,
           "release_date": "2026-09-22",
           "rank": 46,
           "score": 23
@@ -2462,7 +2480,7 @@
           "index": 23.0,
           "prompt_per_m": 0.7,
           "completion_per_m": 2.1,
-          "tokens_per_second": 85,
+          "tokens_per_second": 86,
           "release_date": "2026-10-29",
           "rank": 46,
           "score": 23
@@ -2474,7 +2492,7 @@
           "index": 23.0,
           "prompt_per_m": 0.11,
           "completion_per_m": 0.33,
-          "tokens_per_second": 132,
+          "tokens_per_second": 131,
           "release_date": "2026-10-07",
           "rank": 46,
           "score": 23
@@ -2486,7 +2504,7 @@
           "index": 21.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 125,
+          "tokens_per_second": 126,
           "release_date": "2026-09-22",
           "rank": 49,
           "score": 21
@@ -2504,11 +2522,11 @@
           "score": 20
         }
       ],
-      "fetched_at": "2026-12-04T06:32:29.001558",
+      "fetched_at": "2026-12-04T15:30:31.457202",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-04T06:32:29.613979",
-      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
     }
   }
 }
