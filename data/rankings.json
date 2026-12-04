@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:30:32.278608",
+  "generated_at": "2026-12-04T22:52:37.752336",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-04T15:30:32.278608",
-      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
+      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
     },
     "openrouter": {
       "status": "stale",
@@ -1698,9 +1698,9 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-04T15:30:32.278608",
+      "last_checked_at": "2026-12-04T22:52:37.752336",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-04T15:30:32.278608"
+      "catalog_refreshed_at": "2026-12-04T22:52:37.752336"
     },
     "github": {
       "status": "ok",
@@ -1709,7 +1709,7 @@
       "ai": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 7019,
+          "stars": 7629,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1727,7 +1727,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1200,
+          "stars": 1366,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1736,7 +1736,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1196,
+          "stars": 1214,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1748,7 +1748,7 @@
       "items": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 7019,
+          "stars": 7629,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1766,7 +1766,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1200,
+          "stars": 1366,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1775,7 +1775,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1196,
+          "stars": 1214,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1783,8 +1783,8 @@
           "topics": []
         }
       ],
-      "last_checked_at": "2026-12-04T15:30:32.278608",
-      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
+      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
     },
     "hackernews": {
       "status": "ok",
@@ -1838,85 +1838,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-04T15:30:32.278608",
-      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
+      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 3429,
+          "likes": 4159,
           "downloads": 12,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "Amazon-FMR/Ergo",
-          "likes": 2149,
+          "likes": 2233,
           "downloads": 10312,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
           "id": "baidu/Unlimited-SVG",
-          "likes": 1722,
+          "likes": 1797,
           "downloads": 20060,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 1069,
+          "likes": 1383,
           "downloads": 0,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 4096,
+          "likes": 3963,
           "downloads": 300528,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1197,
+          "likes": 1238,
           "downloads": 962541,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 685,
+          "likes": 717,
           "downloads": 7870,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
-          "id": "Lightricks/LTX-2.5",
-          "likes": 14014,
-          "downloads": 3030400,
-          "pipeline_tag": "image-to-video",
-          "url": "https://huggingface.co/Lightricks/LTX-2.5"
-        },
-        {
           "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 456,
+          "likes": 500,
           "downloads": 6054,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
         },
         {
           "id": "google/cellgemma-e4b",
-          "likes": 461,
+          "likes": 512,
           "downloads": 6108,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/google/cellgemma-e4b"
+        },
+        {
+          "id": "poseljacob/Inkling-2-Mini-tweet-v5",
+          "likes": 373,
+          "downloads": 0,
+          "pipeline_tag": "",
+          "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5"
         }
       ],
-      "last_checked_at": "2026-12-04T15:30:32.278608",
-      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
+      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -1928,7 +1928,7 @@
           "index": 65.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 109,
+          "tokens_per_second": 108,
           "release_date": "2026-11-09",
           "rank": 1,
           "score": 65
@@ -1952,7 +1952,7 @@
           "index": 62.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 90,
+          "tokens_per_second": 89,
           "release_date": "2026-11-18",
           "rank": 2,
           "score": 62
@@ -1964,7 +1964,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 37,
+          "tokens_per_second": 38,
           "release_date": "2026-11-17",
           "rank": 2,
           "score": 62
@@ -2012,7 +2012,7 @@
           "index": 57.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 41,
+          "tokens_per_second": 42,
           "release_date": "2026-09-03",
           "rank": 8,
           "score": 57
@@ -2036,7 +2036,7 @@
           "index": 56.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 54,
+          "tokens_per_second": 53,
           "release_date": "2026-11-17",
           "rank": 9,
           "score": 56
@@ -2060,7 +2060,7 @@
           "index": 55.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 41,
+          "tokens_per_second": 42,
           "release_date": "2026-09-03",
           "rank": 11,
           "score": 55
@@ -2084,7 +2084,7 @@
           "index": 50.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 38,
+          "tokens_per_second": 40,
           "release_date": "2026-09-29",
           "rank": 14,
           "score": 50
@@ -2126,15 +2126,27 @@
           "score": 47
         },
         {
+          "model": "MiniMax-M4",
+          "slug": "minimax-m4",
+          "creator": "MiniMax",
+          "index": 47.0,
+          "prompt_per_m": 0.8,
+          "completion_per_m": 3.1,
+          "tokens_per_second": 146,
+          "release_date": "2026-12-03",
+          "rank": 17,
+          "score": 47
+        },
+        {
           "model": "Gemini 4 Neon (Low)",
           "slug": "gemini-4-neon-low",
           "creator": "Google",
           "index": 44.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 93,
+          "tokens_per_second": 92,
           "release_date": "2026-11-18",
-          "rank": 18,
+          "rank": 19,
           "score": 44
         },
         {
@@ -2144,9 +2156,9 @@
           "index": 43.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 75,
+          "tokens_per_second": 76,
           "release_date": "2026-09-01",
-          "rank": 19,
+          "rank": 20,
           "score": 43
         },
         {
@@ -2158,7 +2170,7 @@
           "completion_per_m": 10.0,
           "tokens_per_second": 133,
           "release_date": "2026-09-28",
-          "rank": 20,
+          "rank": 21,
           "score": 41
         },
         {
@@ -2168,9 +2180,9 @@
           "index": 41.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 88,
+          "tokens_per_second": 87,
           "release_date": "2026-10-12",
-          "rank": 20,
+          "rank": 21,
           "score": 41
         },
         {
@@ -2182,7 +2194,7 @@
           "completion_per_m": 2.7,
           "tokens_per_second": 112,
           "release_date": "2026-11-30",
-          "rank": 22,
+          "rank": 23,
           "score": 40
         },
         {
@@ -2192,9 +2204,9 @@
           "index": 39.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 74,
+          "tokens_per_second": 75,
           "release_date": "2026-09-01",
-          "rank": 23,
+          "rank": 24,
           "score": 39
         },
         {
@@ -2204,9 +2216,9 @@
           "index": 37.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 247,
+          "tokens_per_second": 248,
           "release_date": "2026-10-07",
-          "rank": 24,
+          "rank": 25,
           "score": 37
         },
         {
@@ -2216,9 +2228,9 @@
           "index": 35.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 228,
+          "tokens_per_second": 229,
           "release_date": "2026-10-07",
-          "rank": 25,
+          "rank": 26,
           "score": 35
         },
         {
@@ -2228,9 +2240,9 @@
           "index": 35.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 107,
+          "tokens_per_second": 106,
           "release_date": "2026-09-22",
-          "rank": 25,
+          "rank": 26,
           "score": 35
         },
         {
@@ -2240,9 +2252,9 @@
           "index": 35.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 88,
+          "tokens_per_second": 87,
           "release_date": "2026-09-21",
-          "rank": 25,
+          "rank": 26,
           "score": 35
         },
         {
@@ -2252,9 +2264,9 @@
           "index": 35.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 86,
+          "tokens_per_second": 84,
           "release_date": "2026-09-21",
-          "rank": 25,
+          "rank": 26,
           "score": 35
         },
         {
@@ -2266,7 +2278,7 @@
           "completion_per_m": 0.5,
           "tokens_per_second": 324,
           "release_date": "2026-11-09",
-          "rank": 29,
+          "rank": 30,
           "score": 34
         },
         {
@@ -2276,9 +2288,9 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 134,
+          "tokens_per_second": 133,
           "release_date": "2026-09-28",
-          "rank": 30,
+          "rank": 31,
           "score": 31
         },
         {
@@ -2288,9 +2300,9 @@
           "index": 31.0,
           "prompt_per_m": 0.28,
           "completion_per_m": 1.13,
-          "tokens_per_second": 148,
+          "tokens_per_second": 151,
           "release_date": "2026-11-23",
-          "rank": 30,
+          "rank": 31,
           "score": 31
         },
         {
@@ -2300,9 +2312,9 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 86,
+          "tokens_per_second": 84,
           "release_date": "2026-09-21",
-          "rank": 30,
+          "rank": 31,
           "score": 31
         },
         {
@@ -2312,9 +2324,9 @@
           "index": 30.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 218,
+          "tokens_per_second": 219,
           "release_date": "2026-10-07",
-          "rank": 33,
+          "rank": 34,
           "score": 30
         },
         {
@@ -2324,9 +2336,9 @@
           "index": 30.0,
           "prompt_per_m": 0.75,
           "completion_per_m": 3.75,
-          "tokens_per_second": 96,
+          "tokens_per_second": 98,
           "release_date": "2026-09-02",
-          "rank": 33,
+          "rank": 34,
           "score": 30
         },
         {
@@ -2338,7 +2350,7 @@
           "completion_per_m": 5.0,
           "tokens_per_second": 52,
           "release_date": "2026-10-26",
-          "rank": 33,
+          "rank": 34,
           "score": 30
         },
         {
@@ -2350,7 +2362,7 @@
           "completion_per_m": 0.9,
           "tokens_per_second": null,
           "release_date": "2026-10-22",
-          "rank": 33,
+          "rank": 34,
           "score": 30
         },
         {
@@ -2362,7 +2374,7 @@
           "completion_per_m": 0.87,
           "tokens_per_second": 48,
           "release_date": "2026-09-21",
-          "rank": 33,
+          "rank": 34,
           "score": 30
         },
         {
@@ -2372,9 +2384,9 @@
           "index": 29.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 2.7,
-          "tokens_per_second": 72,
+          "tokens_per_second": 74,
           "release_date": "2026-09-18",
-          "rank": 38,
+          "rank": 39,
           "score": 29
         },
         {
@@ -2386,7 +2398,7 @@
           "completion_per_m": 0.5,
           "tokens_per_second": 53,
           "release_date": "2026-08-26",
-          "rank": 39,
+          "rank": 40,
           "score": 28
         },
         {
@@ -2398,7 +2410,7 @@
           "completion_per_m": 0.5,
           "tokens_per_second": 140,
           "release_date": "2026-09-22",
-          "rank": 39,
+          "rank": 40,
           "score": 28
         },
         {
@@ -2410,7 +2422,7 @@
           "completion_per_m": null,
           "tokens_per_second": null,
           "release_date": "2026-11-17",
-          "rank": 39,
+          "rank": 40,
           "score": 28
         },
         {
@@ -2422,7 +2434,7 @@
           "completion_per_m": 0.28,
           "tokens_per_second": 33,
           "release_date": "2026-09-21",
-          "rank": 42,
+          "rank": 43,
           "score": 27
         },
         {
@@ -2432,9 +2444,9 @@
           "index": 25.0,
           "prompt_per_m": 0.7,
           "completion_per_m": 2.1,
-          "tokens_per_second": 80,
+          "tokens_per_second": 85,
           "release_date": "2026-10-06",
-          "rank": 43,
+          "rank": 44,
           "score": 25
         },
         {
@@ -2444,9 +2456,9 @@
           "index": 25.0,
           "prompt_per_m": 1.25,
           "completion_per_m": 4.25,
-          "tokens_per_second": 194,
+          "tokens_per_second": 196,
           "release_date": "2026-10-15",
-          "rank": 43,
+          "rank": 44,
           "score": 25
         },
         {
@@ -2456,9 +2468,9 @@
           "index": 24.0,
           "prompt_per_m": 0.2,
           "completion_per_m": 1.2,
-          "tokens_per_second": 84,
+          "tokens_per_second": 86,
           "release_date": "2026-07-09",
-          "rank": 45,
+          "rank": 46,
           "score": 24
         },
         {
@@ -2468,9 +2480,9 @@
           "index": 23.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 131,
+          "tokens_per_second": 132,
           "release_date": "2026-09-22",
-          "rank": 46,
+          "rank": 47,
           "score": 23
         },
         {
@@ -2480,9 +2492,9 @@
           "index": 23.0,
           "prompt_per_m": 0.7,
           "completion_per_m": 2.1,
-          "tokens_per_second": 86,
+          "tokens_per_second": 85,
           "release_date": "2026-10-29",
-          "rank": 46,
+          "rank": 47,
           "score": 23
         },
         {
@@ -2492,9 +2504,9 @@
           "index": 23.0,
           "prompt_per_m": 0.11,
           "completion_per_m": 0.33,
-          "tokens_per_second": 131,
+          "tokens_per_second": 129,
           "release_date": "2026-10-07",
-          "rank": 46,
+          "rank": 47,
           "score": 23
         },
         {
@@ -2504,29 +2516,17 @@
           "index": 21.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 126,
+          "tokens_per_second": 127,
           "release_date": "2026-09-22",
-          "rank": 49,
-          "score": 21
-        },
-        {
-          "model": "Nanbeige4.3-33B",
-          "slug": "nanbeige4-3-33b",
-          "creator": "Nanbeige",
-          "index": 20.0,
-          "prompt_per_m": null,
-          "completion_per_m": null,
-          "tokens_per_second": null,
-          "release_date": "2026-10-25",
           "rank": 50,
-          "score": 20
+          "score": 21
         }
       ],
-      "fetched_at": "2026-12-04T15:30:31.457202",
+      "fetched_at": "2026-12-04T22:52:37.312647",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-04T15:30:32.278608",
-      "last_successful_fetch_at": "2026-12-04T15:30:32.278608"
+      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
     }
   }
 }
