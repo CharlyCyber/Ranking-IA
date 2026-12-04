@@ -132,7 +132,8 @@ MAX_BROADCASTS_PER_DAY = _env_int("MAX_BROADCASTS_PER_DAY", 5, minimum=1, maximu
 # Días sin datos nuevos a partir de los cuales una fuente se señala en el briefing diario.
 STALE_ALERT_DAYS = _env_int("STALE_ALERT_DAYS", 3, minimum=1, maximum=60)
 
-# Umbrales "viral": un repo de IA que los supere avisa al instante aunque haya cooldown.
+# Excepción viral: tamaño solo para repos nuevos; aceleración para repos conocidos.
+# Un repo ya notificado no vuelve a saltarse el cooldown durante 24 h.
 VIRAL_MIN_STARS = _env_int("VIRAL_MIN_STARS", 10000, minimum=1000)
 VIRAL_ACCEL_STARS = _env_int("VIRAL_ACCEL_STARS", 2000, minimum=500)
 

@@ -460,17 +460,18 @@ def _diff_items(
 def is_viral_event(event: dict) -> bool:
     """True si el evento es un repo de GitHub muy grande o viral.
 
-    Un repo es viral si supera ``VIRAL_MIN_STARS`` estrellas totales o crece
-    ``VIRAL_ACCEL_STARS`` estrellas en la ventana de 24 h. Los eventos virales
-    avisan al instante aunque el cooldown de alertas esté activo.
+    Un repo NUEVO es viral por tamaño (``VIRAL_MIN_STARS``). Para uno ya
+    conocido se exige crecimiento real (``VIRAL_ACCEL_STARS`` en 24 h): tener
+    muchas estrellas no convierte cada pequeño incremento en una urgencia.
+    El updater limita además el bypass a un aviso por repo cada 24 h.
     """
     if not isinstance(event, dict) or event.get("source") != "github":
         return False
     stars = int(event.get("stars") or 0)
     delta = int(event.get("delta") or 0)
-    return stars >= int(getattr(_cfg, "VIRAL_MIN_STARS", 10000)) or delta >= int(
-        getattr(_cfg, "VIRAL_ACCEL_STARS", 2000)
-    )
+    if event.get("kind") == "new":
+        return stars >= int(getattr(_cfg, "VIRAL_MIN_STARS", 10000))
+    return event.get("kind") == "accel" and delta >= int(getattr(_cfg, "VIRAL_ACCEL_STARS", 2000))
 
 
 def has_viral_event(events: list[dict]) -> bool:
