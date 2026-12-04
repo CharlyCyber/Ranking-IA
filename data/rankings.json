@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:51:20.512805",
+  "generated_at": "2026-12-04T06:32:29.613979",
   "sources": {
     "arena": {
       "status": "ok",
@@ -366,20 +366,9 @@
         },
         {
           "rank": 1,
-          "model": "Claude Fable 5.2 (xHigh)",
-          "category": "WebDev",
-          "score": 1822,
-          "author": "anthropic",
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 2,
           "model": "Claude Opus 5.5 (Max)",
           "category": "WebDev",
-          "score": 1820,
+          "score": 1817,
           "author": "anthropic",
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
@@ -387,10 +376,21 @@
           "is_free": false
         },
         {
+          "rank": 2,
+          "model": "Claude Fable 5.2 (xHigh)",
+          "category": "WebDev",
+          "score": 1816,
+          "author": "anthropic",
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "context_length": 1000000,
+          "is_free": false
+        },
+        {
           "rank": 3,
           "model": "Claude Sonnet 5.5 (xHigh)",
           "category": "WebDev",
-          "score": 1773,
+          "score": 1771,
           "author": "anthropic",
           "votes": 17616,
           "prompt_per_m": 2.0,
@@ -400,44 +400,9 @@
         },
         {
           "rank": 4,
-          "model": "Gemini 4 Carbon (High)",
-          "category": "WebDev",
-          "score": 1769,
-          "author": "google",
-          "votes": 4255,
-          "prompt_per_m": 4.0,
-          "completion_per_m": 20.0,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 5,
-          "model": "Gemini 4 Neon (xHigh)",
-          "category": "WebDev",
-          "score": 1765,
-          "author": "google",
-          "prompt_per_m": 3.0,
-          "completion_per_m": 15.0,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 6,
-          "model": "GPT-6 Astra (Max)",
-          "category": "WebDev",
-          "score": 1764,
-          "author": "openai",
-          "votes": 21568,
-          "prompt_per_m": 10.0,
-          "completion_per_m": 50.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 7,
           "model": "GPT-6.2 Astra (Max)",
           "category": "WebDev",
-          "score": 1761,
+          "score": 1770,
           "author": "openai",
           "votes": 5268,
           "prompt_per_m": 8.0,
@@ -446,10 +411,45 @@
           "is_free": false
         },
         {
+          "rank": 5,
+          "model": "GPT-6 Astra (Max)",
+          "category": "WebDev",
+          "score": 1763,
+          "author": "openai",
+          "votes": 21568,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "context_length": 1050000,
+          "is_free": false
+        },
+        {
+          "rank": 6,
+          "model": "Gemini 4 Carbon (High)",
+          "category": "WebDev",
+          "score": 1760,
+          "author": "google",
+          "votes": 4255,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "context_length": 1048576,
+          "is_free": false
+        },
+        {
+          "rank": 7,
+          "model": "Gemini 4 Neon (xHigh)",
+          "category": "WebDev",
+          "score": 1757,
+          "author": "google",
+          "prompt_per_m": 3.0,
+          "completion_per_m": 15.0,
+          "context_length": 1048576,
+          "is_free": false
+        },
+        {
           "rank": 8,
           "model": "GPT-6.2 Sol (Max)",
           "category": "WebDev",
-          "score": 1755,
+          "score": 1751,
           "author": "openai",
           "votes": 5526,
           "prompt_per_m": 2.0,
@@ -461,7 +461,7 @@
           "rank": 9,
           "model": "Qwen4-Max (xHigh)",
           "category": "WebDev",
-          "score": 1752,
+          "score": 1750,
           "author": "qwen",
           "prompt_per_m": 1.425,
           "completion_per_m": 4.275,
@@ -472,7 +472,7 @@
           "rank": 10,
           "model": "GPT-6.1 Sol (Max)",
           "category": "WebDev",
-          "score": 1745,
+          "score": 1747,
           "author": "openai",
           "votes": 16525,
           "prompt_per_m": 2.0,
@@ -496,14 +496,14 @@
           "rank": 12,
           "model": "Muse Wonder Full (Max)",
           "category": "WebDev",
-          "score": 1724,
+          "score": 1725,
           "author": "meta"
         },
         {
           "rank": 13,
           "model": "Claude Sonnet 5.5 (High)",
           "category": "WebDev",
-          "score": 1715,
+          "score": 1714,
           "author": "anthropic",
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
@@ -514,7 +514,7 @@
           "rank": 14,
           "model": "Gemini 4 Hydrogen (xHigh)",
           "category": "WebDev",
-          "score": 1701,
+          "score": 1700,
           "author": "google",
           "prompt_per_m": 1.5,
           "completion_per_m": 7.5,
@@ -712,7 +712,7 @@
           "rank": 1,
           "model": "Claude Fable 5.2 (Max)",
           "category": "Agent",
-          "win_rate_pct": 27.44,
+          "win_rate_pct": 33.46,
           "author": "anthropic",
           "votes": 5842,
           "prompt_per_m": 8.0,
@@ -724,7 +724,7 @@
           "rank": 2,
           "model": "Claude Opus 5.5 (Max)",
           "category": "Agent",
-          "win_rate_pct": 19.12,
+          "win_rate_pct": 25.0,
           "author": "anthropic",
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
@@ -733,11 +733,10 @@
         },
         {
           "rank": 3,
-          "model": "Gemini 4 Neon (High)",
+          "model": "Gemini 4 Neon (xHigh)",
           "category": "Agent",
-          "win_rate_pct": 18.29,
+          "win_rate_pct": 21.26,
           "author": "google",
-          "votes": 5611,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
           "context_length": 1048576,
@@ -747,7 +746,7 @@
           "rank": 4,
           "model": "Gemini 4 Carbon (High)",
           "category": "Agent",
-          "win_rate_pct": 16.13,
+          "win_rate_pct": 20.45,
           "author": "google",
           "votes": 4255,
           "prompt_per_m": 4.0,
@@ -757,20 +756,9 @@
         },
         {
           "rank": 5,
-          "model": "Claude Sonnet 5.5 (Max)",
-          "category": "Agent",
-          "win_rate_pct": 15.21,
-          "author": "anthropic",
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 6,
           "model": "GPT-6 Astra (Max)",
           "category": "Agent",
-          "win_rate_pct": 14.64,
+          "win_rate_pct": 18.26,
           "author": "openai",
           "votes": 21568,
           "prompt_per_m": 10.0,
@@ -779,22 +767,21 @@
           "is_free": false
         },
         {
-          "rank": 7,
-          "model": "GPT-6.2 Astra (Max)",
+          "rank": 6,
+          "model": "Claude Sonnet 5.5 (Max)",
           "category": "Agent",
-          "win_rate_pct": 13.91,
-          "author": "openai",
-          "votes": 5268,
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1050000,
+          "win_rate_pct": 17.99,
+          "author": "anthropic",
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "context_length": 1000000,
           "is_free": false
         },
         {
-          "rank": 8,
+          "rank": 7,
           "model": "Claude Opus 5.5 (High)",
           "category": "Agent",
-          "win_rate_pct": 13.86,
+          "win_rate_pct": 17.67,
           "author": "anthropic",
           "votes": 18959,
           "prompt_per_m": 4.0,
@@ -803,22 +790,10 @@
           "is_free": false
         },
         {
-          "rank": 9,
-          "model": "Gemini 4 Hydrogen (High)",
-          "category": "Agent",
-          "win_rate_pct": 13.59,
-          "author": "google",
-          "votes": 4737,
-          "prompt_per_m": 1.5,
-          "completion_per_m": 7.5,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 10,
+          "rank": 8,
           "model": "Claude Fable 5.1 (Max)",
           "category": "Agent",
-          "win_rate_pct": 13.15,
+          "win_rate_pct": 17.15,
           "author": "anthropic",
           "votes": 22920,
           "prompt_per_m": 10.0,
@@ -827,22 +802,33 @@
           "is_free": false
         },
         {
-          "rank": 11,
-          "model": "GPT-6.2 Sol (Max)",
+          "rank": 9,
+          "model": "Gemini 4 Hydrogen (xHigh)",
           "category": "Agent",
-          "win_rate_pct": 11.28,
+          "win_rate_pct": 16.18,
+          "author": "google",
+          "prompt_per_m": 1.5,
+          "completion_per_m": 7.5,
+          "context_length": 1048576,
+          "is_free": false
+        },
+        {
+          "rank": 10,
+          "model": "GPT-6.2 Astra (Max)",
+          "category": "Agent",
+          "win_rate_pct": 14.36,
           "author": "openai",
-          "votes": 5526,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "votes": 5268,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
           "context_length": 1050000,
           "is_free": false
         },
         {
-          "rank": 12,
+          "rank": 11,
           "model": "GPT-6.1 Sol (Max)",
           "category": "Agent",
-          "win_rate_pct": 11.02,
+          "win_rate_pct": 13.76,
           "author": "openai",
           "votes": 16525,
           "prompt_per_m": 2.0,
@@ -851,10 +837,10 @@
           "is_free": false
         },
         {
-          "rank": 13,
+          "rank": 12,
           "model": "GPT-6.1 Terra (Max)",
           "category": "Agent",
-          "win_rate_pct": 10.45,
+          "win_rate_pct": 13.16,
           "author": "openai",
           "votes": 9100,
           "prompt_per_m": 1.0,
@@ -863,10 +849,10 @@
           "is_free": false
         },
         {
-          "rank": 14,
+          "rank": 13,
           "model": "Gemini 4 Argon (High)",
           "category": "Agent",
-          "win_rate_pct": 10.25,
+          "win_rate_pct": 13.01,
           "author": "google",
           "votes": 28856,
           "prompt_per_m": 4.0,
@@ -875,10 +861,22 @@
           "is_free": false
         },
         {
+          "rank": 14,
+          "model": "GPT-6.2 Sol (Max)",
+          "category": "Agent",
+          "win_rate_pct": 11.54,
+          "author": "openai",
+          "votes": 5526,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "context_length": 1050000,
+          "is_free": false
+        },
+        {
           "rank": 15,
           "model": "GPT-6.1 Sol (Medium)",
           "category": "Agent",
-          "win_rate_pct": 8.21,
+          "win_rate_pct": 10.53,
           "author": "openai",
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
@@ -1373,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-03T05:51:20.512805",
-      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
+      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
     },
     "openrouter": {
       "status": "stale",
@@ -1608,6 +1606,15 @@
       ],
       "recent_models": [
         {
+          "id": "minimax/minimax-m4",
+          "name": "MiniMax: MiniMax M4",
+          "prompt_per_m": 0.8,
+          "completion_per_m": 3.1,
+          "context_length": 1000000,
+          "is_free": false,
+          "created": 1796311489
+        },
+        {
           "id": "~recursive/flint-latest:free",
           "name": "Recursive: Flint Latest (free)",
           "prompt_per_m": 0.0,
@@ -1687,31 +1694,22 @@
           "context_length": 1048576,
           "is_free": false,
           "created": 1796047803
-        },
-        {
-          "id": "stepfun/step-5",
-          "name": "StepFun: Step 5",
-          "prompt_per_m": 1.0,
-          "completion_per_m": 2.7,
-          "context_length": 1000000,
-          "is_free": false,
-          "created": 1796019325
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-03T05:51:20.512805",
+      "last_checked_at": "2026-12-04T06:32:29.613979",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-03T05:51:20.512805"
+      "catalog_refreshed_at": "2026-12-04T06:32:29.613979"
     },
     "github": {
       "status": "ok",
-      "since": "2026-11-26",
+      "since": "2026-11-27",
       "window_days": 7,
       "ai": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 1689,
+          "stars": 5875,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1726,13 +1724,22 @@
             "rust",
             "step"
           ]
+        },
+        {
+          "full_name": "paipiange/uncensored-nsfw-ai-zh",
+          "stars": 1136,
+          "language": "HTML",
+          "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+          "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+          "created_at": "2026-12-01T11:45:03Z",
+          "topics": []
         }
       ],
       "general": [],
       "items": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 1689,
+          "stars": 5875,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1747,10 +1754,19 @@
             "rust",
             "step"
           ]
+        },
+        {
+          "full_name": "paipiange/uncensored-nsfw-ai-zh",
+          "stars": 1136,
+          "language": "HTML",
+          "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+          "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+          "created_at": "2026-12-01T11:45:03Z",
+          "topics": []
         }
       ],
-      "last_checked_at": "2026-12-03T05:51:20.512805",
-      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
+      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
     },
     "hackernews": {
       "status": "ok",
@@ -1804,85 +1820,695 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-03T05:51:20.512805",
-      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
+      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "Amazon-FMR/Ergo",
-          "likes": 1714,
-          "downloads": 3035,
+          "likes": 2075,
+          "downloads": 10312,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
+          "id": "Qwen/Qwen4-35B-A3B",
+          "likes": 1755,
+          "downloads": 12,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
           "id": "baidu/Unlimited-SVG",
-          "likes": 1395,
-          "downloads": 5610,
+          "likes": 1639,
+          "downloads": 20060,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 3918,
-          "downloads": 286752,
+          "likes": 4061,
+          "downloads": 300528,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1085,
-          "downloads": 881090,
+          "likes": 1181,
+          "downloads": 962541,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
+          "id": "unsloth/Qwen4-35B-A3B-GGUF",
+          "likes": 502,
+          "downloads": 0,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+        },
+        {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 571,
-          "downloads": 5452,
+          "likes": 670,
+          "downloads": 7870,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
-          "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-          "likes": 458,
-          "downloads": 230289,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
-        },
-        {
-          "id": "SulphurAI/Sulphur-3",
-          "likes": 1344,
-          "downloads": 1105896,
-          "pipeline_tag": "",
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3"
-        },
-        {
           "id": "Lightricks/LTX-2.5",
-          "likes": 13798,
-          "downloads": 3059203,
+          "likes": 13959,
+          "downloads": 3030400,
           "pipeline_tag": "image-to-video",
           "url": "https://huggingface.co/Lightricks/LTX-2.5"
         },
         {
-          "id": "unsloth/Inkling-2-Mini-GGUF",
-          "likes": 1708,
-          "downloads": 4862336,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
-        },
-        {
           "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 337,
-          "downloads": 3088,
+          "likes": 431,
+          "downloads": 6054,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        },
+        {
+          "id": "google/cellgemma-e4b",
+          "likes": 439,
+          "downloads": 6108,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/google/cellgemma-e4b"
         }
       ],
-      "last_checked_at": "2026-12-03T05:51:20.512805",
-      "last_successful_fetch_at": "2026-12-03T05:51:20.512805"
+      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
+    },
+    "artificialanalysis": {
+      "status": "ok",
+      "models": [
+        {
+          "model": "Claude Fable 5.2 (Max, Default Fallback)",
+          "slug": "claude-fable-5-2",
+          "creator": "Anthropic",
+          "index": 65.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "tokens_per_second": 109,
+          "release_date": "2026-11-09",
+          "rank": 1,
+          "score": 65
+        },
+        {
+          "model": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+          "slug": "claude-fable-5-2-xhigh",
+          "creator": "Anthropic",
+          "index": 62.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "tokens_per_second": 107,
+          "release_date": "2026-11-09",
+          "rank": 2,
+          "score": 62
+        },
+        {
+          "model": "Gemini 4 Neon (Xhigh)",
+          "slug": "gemini-4-neon",
+          "creator": "Google",
+          "index": 62.0,
+          "prompt_per_m": 3.0,
+          "completion_per_m": 15.0,
+          "tokens_per_second": 89,
+          "release_date": "2026-11-18",
+          "rank": 2,
+          "score": 62
+        },
+        {
+          "model": "GPT-6.2 Astra (Max)",
+          "slug": "gpt-6-2-astra",
+          "creator": "OpenAI",
+          "index": 62.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "tokens_per_second": 37,
+          "release_date": "2026-11-17",
+          "rank": 2,
+          "score": 62
+        },
+        {
+          "model": "GPT-6.2 Astra (Xhigh)",
+          "slug": "gpt-6-2-astra-xhigh",
+          "creator": "OpenAI",
+          "index": 62.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "tokens_per_second": 36,
+          "release_date": "2026-11-17",
+          "rank": 2,
+          "score": 62
+        },
+        {
+          "model": "Claude Opus 5.5 (Max, Default Fallback)",
+          "slug": "claude-opus-5-5",
+          "creator": "Anthropic",
+          "index": 59.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "tokens_per_second": 114,
+          "release_date": "2026-09-22",
+          "rank": 6,
+          "score": 59
+        },
+        {
+          "model": "Gemini 4 Carbon (Medium)",
+          "slug": "gemini-4-carbon-medium",
+          "creator": "Google",
+          "index": 58.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "tokens_per_second": 52,
+          "release_date": "2026-10-28",
+          "rank": 7,
+          "score": 58
+        },
+        {
+          "model": "GPT-6 Astra (Max)",
+          "slug": "gpt-6-astra",
+          "creator": "OpenAI",
+          "index": 57.0,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "tokens_per_second": 41,
+          "release_date": "2026-09-03",
+          "rank": 8,
+          "score": 57
+        },
+        {
+          "model": "Claude Fable 5.2 (Medium, Default Fallback)",
+          "slug": "claude-fable-5-2-medium",
+          "creator": "Anthropic",
+          "index": 56.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
+          "tokens_per_second": 107,
+          "release_date": "2026-11-09",
+          "rank": 9,
+          "score": 56
+        },
+        {
+          "model": "GPT-6.2 Sol (Xhigh)",
+          "slug": "gpt-6-2-sol-xhigh",
+          "creator": "OpenAI",
+          "index": 56.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 54,
+          "release_date": "2026-11-17",
+          "rank": 9,
+          "score": 56
+        },
+        {
+          "model": "Gemini 4 Neon (Medium)",
+          "slug": "gemini-4-neon-medium",
+          "creator": "Google",
+          "index": 55.0,
+          "prompt_per_m": 3.0,
+          "completion_per_m": 15.0,
+          "tokens_per_second": 96,
+          "release_date": "2026-11-18",
+          "rank": 11,
+          "score": 55
+        },
+        {
+          "model": "GPT-6 Astra (Xhigh)",
+          "slug": "gpt-6-astra-xhigh",
+          "creator": "OpenAI",
+          "index": 55.0,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "tokens_per_second": 41,
+          "release_date": "2026-09-03",
+          "rank": 11,
+          "score": 55
+        },
+        {
+          "model": "GPT-6.1 Sol (Xhigh)",
+          "slug": "gpt-6-1-sol-xhigh",
+          "creator": "OpenAI",
+          "index": 52.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 40,
+          "release_date": "2026-09-29",
+          "rank": 13,
+          "score": 52
+        },
+        {
+          "model": "GPT-6.1 Sol (High)",
+          "slug": "gpt-6-1-sol-high",
+          "creator": "OpenAI",
+          "index": 50.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 38,
+          "release_date": "2026-09-29",
+          "rank": 14,
+          "score": 50
+        },
+        {
+          "model": "Claude Fable 5.1 (Max, Default Fallback)",
+          "slug": "claude-fable-5-1",
+          "creator": "Anthropic",
+          "index": 49.0,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "tokens_per_second": 83,
+          "release_date": "2026-09-01",
+          "rank": 15,
+          "score": 49
+        },
+        {
+          "model": "Gemini 4 Argon (Medium)",
+          "slug": "gemini-4-argon-medium",
+          "creator": "Google",
+          "index": 48.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "tokens_per_second": 70,
+          "release_date": "2026-09-30",
+          "rank": 16,
+          "score": 48
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "slug": "kimi-k3-1-pro",
+          "creator": "Kimi",
+          "index": 47.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 32,
+          "release_date": "2026-10-23",
+          "rank": 17,
+          "score": 47
+        },
+        {
+          "model": "Gemini 4 Neon (Low)",
+          "slug": "gemini-4-neon-low",
+          "creator": "Google",
+          "index": 44.0,
+          "prompt_per_m": 3.0,
+          "completion_per_m": 15.0,
+          "tokens_per_second": 93,
+          "release_date": "2026-11-18",
+          "rank": 18,
+          "score": 44
+        },
+        {
+          "model": "Claude Fable 5.1 (Medium, Default Fallback)",
+          "slug": "claude-fable-5-1-medium",
+          "creator": "Anthropic",
+          "index": 43.0,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "tokens_per_second": 75,
+          "release_date": "2026-09-01",
+          "rank": 19,
+          "score": 43
+        },
+        {
+          "model": "Claude Sonnet 5.5 (High, Default Fallback)",
+          "slug": "claude-sonnet-5-5-high",
+          "creator": "Anthropic",
+          "index": 41.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 133,
+          "release_date": "2026-09-28",
+          "rank": 20,
+          "score": 41
+        },
+        {
+          "model": "Muse Wonder (High)",
+          "slug": "muse-wonder-high",
+          "creator": "Meta",
+          "index": 41.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "tokens_per_second": 89,
+          "release_date": "2026-10-12",
+          "rank": 20,
+          "score": 41
+        },
+        {
+          "model": "Step 5",
+          "slug": "step-5",
+          "creator": "StepFun",
+          "index": 40.0,
+          "prompt_per_m": 1.0,
+          "completion_per_m": 2.7,
+          "tokens_per_second": 112,
+          "release_date": "2026-11-30",
+          "rank": 22,
+          "score": 40
+        },
+        {
+          "model": "Claude Fable 5.1 (Low, Default Fallback)",
+          "slug": "claude-fable-5-1-low",
+          "creator": "Anthropic",
+          "index": 39.0,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "tokens_per_second": 74,
+          "release_date": "2026-09-01",
+          "rank": 23,
+          "score": 39
+        },
+        {
+          "model": "Claude Haiku 5.5 (Max)",
+          "slug": "claude-haiku-5-5",
+          "creator": "Anthropic",
+          "index": 37.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 248,
+          "release_date": "2026-10-07",
+          "rank": 24,
+          "score": 37
+        },
+        {
+          "model": "Claude Haiku 5.5 (Xhigh)",
+          "slug": "claude-haiku-5-5-xhigh",
+          "creator": "Anthropic",
+          "index": 35.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 228,
+          "release_date": "2026-10-07",
+          "rank": 25,
+          "score": 35
+        },
+        {
+          "model": "Claude Opus 5.5 (Low, Default Fallback)",
+          "slug": "claude-opus-5-5-low",
+          "creator": "Anthropic",
+          "index": 35.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "tokens_per_second": 107,
+          "release_date": "2026-09-22",
+          "rank": 25,
+          "score": 35
+        },
+        {
+          "model": "Grok 4.7 (High)",
+          "slug": "grok-4-7-high",
+          "creator": "SpaceXAI",
+          "index": 35.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 6.0,
+          "tokens_per_second": 88,
+          "release_date": "2026-09-21",
+          "rank": 25,
+          "score": 35
+        },
+        {
+          "model": "Grok 4.7 (Xhigh)",
+          "slug": "grok-4-7",
+          "creator": "SpaceXAI",
+          "index": 35.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 6.0,
+          "tokens_per_second": 86,
+          "release_date": "2026-09-21",
+          "rank": 25,
+          "score": 35
+        },
+        {
+          "model": "Muse Ember (Xhigh)",
+          "slug": "muse-ember-xhigh",
+          "creator": "Meta",
+          "index": 34.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 327,
+          "release_date": "2026-11-09",
+          "rank": 29,
+          "score": 34
+        },
+        {
+          "model": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+          "slug": "claude-sonnet-5-5-medium",
+          "creator": "Anthropic",
+          "index": 31.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "tokens_per_second": 133,
+          "release_date": "2026-09-28",
+          "rank": 30,
+          "score": 31
+        },
+        {
+          "model": "ERNIE 5.5 Flash Preview",
+          "slug": "ernie-5-5-flash",
+          "creator": "Baidu",
+          "index": 31.0,
+          "prompt_per_m": 0.28,
+          "completion_per_m": 1.13,
+          "tokens_per_second": 148,
+          "release_date": "2026-11-23",
+          "rank": 30,
+          "score": 31
+        },
+        {
+          "model": "Grok 4.7 (Low)",
+          "slug": "grok-4-7-low",
+          "creator": "SpaceXAI",
+          "index": 31.0,
+          "prompt_per_m": 2.0,
+          "completion_per_m": 6.0,
+          "tokens_per_second": 86,
+          "release_date": "2026-09-21",
+          "rank": 30,
+          "score": 31
+        },
+        {
+          "model": "Claude Haiku 5.5 (High)",
+          "slug": "claude-haiku-5-5-high",
+          "creator": "Anthropic",
+          "index": 30.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 217,
+          "release_date": "2026-10-07",
+          "rank": 33,
+          "score": 30
+        },
+        {
+          "model": "Gemini 3.8 Flash (Medium)",
+          "slug": "gemini-3-8-flash-medium",
+          "creator": "Google",
+          "index": 30.0,
+          "prompt_per_m": 0.75,
+          "completion_per_m": 3.75,
+          "tokens_per_second": 96,
+          "release_date": "2026-09-02",
+          "rank": 33,
+          "score": 30
+        },
+        {
+          "model": "GPT-6.1 Terra (Non-reasoning)",
+          "slug": "gpt-6-1-terra-non-reasoning",
+          "creator": "OpenAI",
+          "index": 30.0,
+          "prompt_per_m": 1.0,
+          "completion_per_m": 5.0,
+          "tokens_per_second": 52,
+          "release_date": "2026-10-26",
+          "rank": 33,
+          "score": 30
+        },
+        {
+          "model": "Ling 3.1 Flash 1019",
+          "slug": "ling-3-1-flash",
+          "creator": "InclusionAI",
+          "index": 30.0,
+          "prompt_per_m": 0.3,
+          "completion_per_m": 0.9,
+          "tokens_per_second": null,
+          "release_date": "2026-10-22",
+          "rank": 33,
+          "score": 30
+        },
+        {
+          "model": "MiMo-V2.6-Pro",
+          "slug": "mimo-v2-6-pro",
+          "creator": "Xiaomi",
+          "index": 30.0,
+          "prompt_per_m": 0.43,
+          "completion_per_m": 0.87,
+          "tokens_per_second": 47,
+          "release_date": "2026-09-21",
+          "rank": 33,
+          "score": 30
+        },
+        {
+          "model": "Step 5 Preview",
+          "slug": "step-5-preview",
+          "creator": "StepFun",
+          "index": 29.0,
+          "prompt_per_m": 1.0,
+          "completion_per_m": 2.7,
+          "tokens_per_second": 72,
+          "release_date": "2026-09-18",
+          "rank": 38,
+          "score": 29
+        },
+        {
+          "model": "GLM-5.3-Flash (Max)",
+          "slug": "glm-5-3-flash",
+          "creator": "Z AI",
+          "index": 28.0,
+          "prompt_per_m": 0.15,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 53,
+          "release_date": "2026-08-26",
+          "rank": 39,
+          "score": 28
+        },
+        {
+          "model": "GPT-6 Luna (Max)",
+          "slug": "gpt-6-luna",
+          "creator": "OpenAI",
+          "index": 28.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 139,
+          "release_date": "2026-09-22",
+          "rank": 39,
+          "score": 28
+        },
+        {
+          "model": "JoyAI-VL-Preview",
+          "slug": "joyai-vl",
+          "creator": "Joy Future Academy",
+          "index": 28.0,
+          "prompt_per_m": null,
+          "completion_per_m": null,
+          "tokens_per_second": null,
+          "release_date": "2026-11-17",
+          "rank": 39,
+          "score": 28
+        },
+        {
+          "model": "MiMo-V2.6-Flash",
+          "slug": "mimo-v2-6-flash",
+          "creator": "Xiaomi",
+          "index": 27.0,
+          "prompt_per_m": 0.14,
+          "completion_per_m": 0.28,
+          "tokens_per_second": 33,
+          "release_date": "2026-09-21",
+          "rank": 42,
+          "score": 27
+        },
+        {
+          "model": "Mistral Large 4 Preview",
+          "slug": "mistral-large-4-preview",
+          "creator": "Mistral",
+          "index": 25.0,
+          "prompt_per_m": 0.7,
+          "completion_per_m": 2.1,
+          "tokens_per_second": 80,
+          "release_date": "2026-10-06",
+          "rank": 43,
+          "score": 25
+        },
+        {
+          "model": "Muse Spark Open (Xhigh)",
+          "slug": "muse-spark-open",
+          "creator": "Meta",
+          "index": 25.0,
+          "prompt_per_m": 1.25,
+          "completion_per_m": 4.25,
+          "tokens_per_second": 193,
+          "release_date": "2026-10-15",
+          "rank": 43,
+          "score": 25
+        },
+        {
+          "model": "GPT-5.6 Luna (Max)",
+          "slug": "gpt-5-6-luna",
+          "creator": "OpenAI",
+          "index": 24.0,
+          "prompt_per_m": 0.2,
+          "completion_per_m": 1.2,
+          "tokens_per_second": 84,
+          "release_date": "2026-07-09",
+          "rank": 45,
+          "score": 24
+        },
+        {
+          "model": "GPT-6 Luna (Xhigh)",
+          "slug": "gpt-6-luna-xhigh",
+          "creator": "OpenAI",
+          "index": 23.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 130,
+          "release_date": "2026-09-22",
+          "rank": 46,
+          "score": 23
+        },
+        {
+          "model": "Mistral Large 4 (Medium)",
+          "slug": "mistral-large-4-medium",
+          "creator": "Mistral",
+          "index": 23.0,
+          "prompt_per_m": 0.7,
+          "completion_per_m": 2.1,
+          "tokens_per_second": 85,
+          "release_date": "2026-10-29",
+          "rank": 46,
+          "score": 23
+        },
+        {
+          "model": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+          "slug": "quasar-1-2-358b",
+          "creator": "Multiverse Computing",
+          "index": 23.0,
+          "prompt_per_m": 0.11,
+          "completion_per_m": 0.33,
+          "tokens_per_second": 132,
+          "release_date": "2026-10-07",
+          "rank": 46,
+          "score": 23
+        },
+        {
+          "model": "GPT-6 Luna (High)",
+          "slug": "gpt-6-luna-high",
+          "creator": "OpenAI",
+          "index": 21.0,
+          "prompt_per_m": 0.1,
+          "completion_per_m": 0.5,
+          "tokens_per_second": 125,
+          "release_date": "2026-09-22",
+          "rank": 49,
+          "score": 21
+        },
+        {
+          "model": "Nanbeige4.3-33B",
+          "slug": "nanbeige4-3-33b",
+          "creator": "Nanbeige",
+          "index": 20.0,
+          "prompt_per_m": null,
+          "completion_per_m": null,
+          "tokens_per_second": null,
+          "release_date": "2026-10-25",
+          "rank": 50,
+          "score": 20
+        }
+      ],
+      "fetched_at": "2026-12-04T06:32:29.001558",
+      "method": "api",
+      "attribution": "https://artificialanalysis.ai/",
+      "last_checked_at": "2026-12-04T06:32:29.613979",
+      "last_successful_fetch_at": "2026-12-04T06:32:29.613979"
     }
   }
 }
