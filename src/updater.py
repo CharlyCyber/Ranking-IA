@@ -8,7 +8,8 @@ Reglas del safety net y mejoras v4.1 (24/7):
   24/7 ya está activo, con failover automático si el bot cae.
 - Digest diario (anti-spam): máximo 1 broadcast cada ``ALERT_COOLDOWN_HOURS`` (24 h por defecto).
   Los cambios del cooldown se guardan y aparecen en ``/hoy`` y en el briefing diario.
-  Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante.
+  Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante,
+  sin repetir el bypass del mismo repo en 24 h (estado persistido tras entrega).
 - Fusible global (``src/send_guard.py``): máximo ``MAX_BROADCASTS_PER_DAY`` envíos automáticos en 24 h.
 - Los avisos de error al admin también se limitan (cada error, máximo 1 cada 6 h tras entrega confirmada).
 """
@@ -149,10 +150,48 @@ class DataUpdater:
         except Exception:  # noqa: BLE001
             return False
 
-    def _mark_broadcast(self) -> None:
-        """Registra el instante del último broadcast (inicio del cooldown)."""
+    def _recent_repo_alerts(self) -> dict[str, str]:
+        """Repos ya notificados en 24 h; persistido para sobrevivir a reinicios.
+
+        El delta de estrellas usa una ventana móvil y cambia en cada check:
+        deduplicar solo por el texto del resumen no evita repetir el mismo repo.
+        """
+        recent = {}
         try:
-            self.db.set_state("last_broadcast_at", utc_now_iso())
+            raw = self.db.get_state("repo_alerts_sent_at")
+            now = datetime.now(timezone.utc)
+            for name, value in (raw.items() if isinstance(raw, dict) else []):
+                try:
+                    ts = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                    if ts.tzinfo is None:
+                        ts = ts.replace(tzinfo=timezone.utc)
+                    if now - ts < timedelta(hours=24):
+                        recent[str(name).casefold()] = value
+                except (TypeError, ValueError):
+                    continue
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo leer el cooldown por repositorio: %s", exc)
+        return recent
+
+    def _pending_viral_events(self, events: list[dict]) -> list[dict]:
+        recent = self._recent_repo_alerts()
+        return [
+            event for event in events
+            if is_viral_event(event)
+            and not any(str(name).casefold() in recent for name in event.get("models", []))
+        ]
+
+    def _mark_broadcast(self, events: list[dict] | None = None) -> None:
+        """Registra solo entregas confirmadas: cooldown global y de cada repo."""
+        try:
+            now = utc_now_iso()
+            self.db.set_state("last_broadcast_at", now)
+            recent = self._recent_repo_alerts()
+            for event in events or []:
+                if event.get("source") == "github":
+                    for name in event.get("models", []):
+                        recent[str(name).casefold()] = now
+            self.db.set_state("repo_alerts_sent_at", recent)
         except Exception as exc:  # noqa: BLE001
             logger.warning("No se pudo registrar el último broadcast: %s", exc)
 
@@ -350,7 +389,7 @@ class DataUpdater:
                         logger.info("ℹ️ %s", result["message"])
                     else:
                         in_cooldown = await asyncio.to_thread(self._in_alert_cooldown)
-                        viral_events = [e for e in events if is_viral_event(e)]
+                        viral_events = await asyncio.to_thread(self._pending_viral_events, events)
                         if in_cooldown and not viral_events:
                             # Digest diario: el cambio queda guardado para /hoy y el
                             # briefing, pero no se envía un mensaje intermedio.
@@ -391,7 +430,7 @@ class DataUpdater:
                             delivered = await self._broadcast(alert, events=send_events)
                             RUNTIME_STATE["last_broadcast_count"] = delivered
                             if delivered > 0:
-                                await asyncio.to_thread(self._mark_broadcast)
+                                await asyncio.to_thread(self._mark_broadcast, send_events)
                             else:
                                 # Sin destinatarios o todo falló: no consumir cupo del fusible.
                                 await asyncio.to_thread(release_send_slot, self.db, "alert")

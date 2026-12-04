@@ -185,3 +185,102 @@ class TestViralNewRepo:
         events = [e for e in detect_changes(old, new) if e.get("source") == "github"]
         assert events, "debe detectarse el repo nuevo >1k"
         assert not any(is_viral_event(e) for e in events)
+
+
+class TestViralAntiSpam:
+    def test_repo_grande_con_crecimiento_pequeno_no_es_viral(self):
+        assert not is_viral_event({"source": "github", "kind": "accel", "stars": 50000, "delta": 600})
+
+    async def test_mismo_repo_viral_no_repite_con_delta_distinto(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("src.config.ALERT_COOLDOWN_HOURS", 24)
+        monkeypatch.setattr("src.updater.ADMIN_CHAT_ID", "")
+        items = [{"full_name": "viral/repo", "stars": 3000}]
+        updater, bot, _ = _make_updater(
+            tmp_path, monkeypatch, {"arena": OLD["sources"]["arena"]},
+            trending_items=items, old_snapshot=OLD,
+        )
+        # La ventana de estrellas se mantiene; cada check cambia el resumen (+2500, +2600...).
+        monkeypatch.setattr(updater.db, "get_repo_stars_baseline", lambda hours: {"viral/repo": 500})
+        await updater.check_and_update()
+        assert len(bot.sent) == 1
+        for stars in (3100, 3200, 3300, 3400, 3500, 3600):
+            items[0]["stars"] = stars
+            res = await updater.check_and_update()
+            assert res.get("broadcast_skipped") == "cooldown"
+        assert len(bot.sent) == 1, "un mismo repo no puede agotar el fusible con su delta móvil"
+        assert len(updater.db.get_changes(days=1)) == 7, "los cambios siguen disponibles para /hoy"
+
+    async def test_cooldown_repo_sobrevive_reinicio_y_no_silencia_otro_repo(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("src.config.ALERT_COOLDOWN_HOURS", 24)
+        monkeypatch.setattr("src.updater.ADMIN_CHAT_ID", "")
+        items = [{"full_name": "first/repo", "stars": 3000}]
+        updater, bot, _ = _make_updater(
+            tmp_path, monkeypatch, {"arena": OLD["sources"]["arena"]},
+            trending_items=items, old_snapshot=OLD,
+        )
+        monkeypatch.setattr(updater.db, "get_repo_stars_baseline", lambda hours: {"first/repo": 500})
+        await updater.check_and_update()
+        assert len(bot.sent) == 1
+
+        # Nueva instancia con la misma BD: no basta un set en memoria.
+        items[0]["stars"] = 3100
+        items.append({"full_name": "second/repo", "stars": 15000})
+        restarted, bot2, _ = _make_updater(
+            tmp_path, monkeypatch, {"arena": OLD["sources"]["arena"]}, trending_items=items,
+        )
+        monkeypatch.setattr(restarted.db, "get_repo_stars_baseline", lambda hours: {"first/repo": 500})
+        res = await restarted.check_and_update()
+        assert res["changes_detected"] is True
+        assert len(bot2.sent) == 1
+        assert "second/repo" in bot2.sent[0]["text"]
+        assert "first/repo" not in bot2.sent[0]["text"]
+
+    async def test_envio_no_entregado_no_marca_cooldown_repo(self, tmp_path, monkeypatch):
+        from src.send_guard import sends_in_window
+
+        monkeypatch.setattr("src.config.ALERT_COOLDOWN_HOURS", 24)
+        monkeypatch.setattr("src.updater.ADMIN_CHAT_ID", "")
+        items = [{"full_name": "viral/repo", "stars": 3000}]
+        updater, _, _ = _make_updater(
+            tmp_path, monkeypatch, {"arena": OLD["sources"]["arena"]},
+            trending_items=items, old_snapshot=OLD,
+        )
+        monkeypatch.setattr(updater.db, "get_repo_stars_baseline", lambda hours: {"viral/repo": 500})
+        updater.db.set_state("last_broadcast_at", utc_now_iso())
+        delivered = 0
+        attempts = []
+
+        async def fake_broadcast(text, events=None):
+            attempts.append(text)
+            return delivered
+
+        monkeypatch.setattr(updater, "_broadcast", fake_broadcast)
+        await updater.check_and_update()
+        assert not updater._recent_repo_alerts()
+        assert sends_in_window(updater.db) == 0
+        # Con un delta distinto la deduplicación de resúmenes no interviene.
+        items[0]["stars"] = 3100
+        delivered = 1
+        await updater.check_and_update()
+        assert len(attempts) == 2
+        assert "viral/repo" in updater._recent_repo_alerts()
+        assert sends_in_window(updater.db) == 1
+
+    def test_ventana_repo_expira_y_tolera_timestamps_invalidos(self, tmp_path, monkeypatch):
+        from datetime import datetime, timedelta, timezone
+
+        updater, _, _ = _make_updater(tmp_path, monkeypatch, {})
+        expired = (datetime.now(timezone.utc) - timedelta(hours=25)).isoformat()
+        updater.db.set_state("repo_alerts_sent_at", {
+            "expired/repo": expired,
+            "invalid/repo": "no-es-una-fecha",
+            "invalid/none": None,
+            "Recent/Repo": utc_now_iso(),  # timestamp UTC sin zona, como los de la BD
+        })
+        events = [
+            {"source": "github", "kind": "accel", "stars": 3000, "delta": 2500, "models": [name]}
+            for name in ("expired/repo", "invalid/repo", "recent/repo")
+        ]
+        assert updater._pending_viral_events(events) == events[:2]
+        updater._mark_broadcast(events[:1])
+        assert set(updater.db.get_state("repo_alerts_sent_at")) == {"expired/repo", "recent/repo"}
