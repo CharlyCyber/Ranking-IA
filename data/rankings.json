@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:52:37.752336",
+  "generated_at": "2026-12-05T03:57:26.576805",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-04T22:52:37.752336",
-      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
+      "last_checked_at": "2026-12-05T03:57:26.576805",
+      "last_successful_fetch_at": "2026-12-05T03:57:26.576805"
     },
     "openrouter": {
       "status": "stale",
@@ -1468,6 +1468,15 @@
       ],
       "method": "page",
       "free_models": [
+        {
+          "id": "stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1048576,
+          "is_free": true,
+          "created": 1796352012
+        },
         {
           "id": "particle-ai/particle-1:free",
           "name": "Particle AI: Particle-1 (free)",
@@ -1593,18 +1602,18 @@
           "context_length": 256000,
           "is_free": true,
           "created": 1777393095
-        },
-        {
-          "id": "openrouter/free",
-          "name": "Free Models Router",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 200000,
-          "is_free": true,
-          "created": 1769917427
         }
       ],
       "recent_models": [
+        {
+          "id": "stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1048576,
+          "is_free": true,
+          "created": 1796352012
+        },
         {
           "id": "qwen/qwen4-35b-a3b",
           "name": "Qwen: Qwen4 35B A3B",
@@ -1685,31 +1694,22 @@
           "context_length": 1048576,
           "is_free": false,
           "created": 1796076156
-        },
-        {
-          "id": "~google/gemini-neon-latest",
-          "name": "Google: Gemini Neon Latest",
-          "prompt_per_m": 3.0,
-          "completion_per_m": 15.0,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796075579
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-04T22:52:37.752336",
+      "last_checked_at": "2026-12-05T03:57:26.576805",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-04T22:52:37.752336"
+      "catalog_refreshed_at": "2026-12-05T03:57:26.576805"
     },
     "github": {
       "status": "ok",
-      "since": "2026-11-27",
+      "since": "2026-11-28",
       "window_days": 7,
       "ai": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 7629,
+          "stars": 7952,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1727,7 +1727,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1366,
+          "stars": 1445,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1736,7 +1736,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1214,
+          "stars": 1221,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1748,7 +1748,7 @@
       "items": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 7629,
+          "stars": 7952,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1766,7 +1766,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1366,
+          "stars": 1445,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1775,7 +1775,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1214,
+          "stars": 1221,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1783,8 +1783,8 @@
           "topics": []
         }
       ],
-      "last_checked_at": "2026-12-04T22:52:37.752336",
-      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
+      "last_checked_at": "2026-12-05T03:57:26.576805",
+      "last_successful_fetch_at": "2026-12-05T03:57:26.576805"
     },
     "hackernews": {
       "status": "ok",
@@ -1838,85 +1838,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-04T22:52:37.752336",
-      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
+      "last_checked_at": "2026-12-05T03:57:26.576805",
+      "last_successful_fetch_at": "2026-12-05T03:57:26.576805"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 4159,
-          "downloads": 12,
+          "likes": 4402,
+          "downloads": 33535,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "Amazon-FMR/Ergo",
-          "likes": 2233,
-          "downloads": 10312,
+          "likes": 2256,
+          "downloads": 17772,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
           "id": "baidu/Unlimited-SVG",
-          "likes": 1797,
-          "downloads": 20060,
+          "likes": 1825,
+          "downloads": 23118,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 1383,
-          "downloads": 0,
+          "likes": 1472,
+          "downloads": 3578373,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 3963,
-          "downloads": 300528,
+          "likes": 3974,
+          "downloads": 326255,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1238,
-          "downloads": 962541,
+          "likes": 1244,
+          "downloads": 1053547,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
           "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 717,
-          "downloads": 7870,
+          "likes": 724,
+          "downloads": 8980,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
         },
         {
           "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 500,
-          "downloads": 6054,
+          "likes": 508,
+          "downloads": 9540,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
         },
         {
           "id": "google/cellgemma-e4b",
-          "likes": 512,
-          "downloads": 6108,
+          "likes": 521,
+          "downloads": 11348,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/google/cellgemma-e4b"
         },
         {
-          "id": "poseljacob/Inkling-2-Mini-tweet-v5",
-          "likes": 373,
-          "downloads": 0,
-          "pipeline_tag": "",
-          "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5"
+          "id": "Qwen/Qwen4-35B-A3B-FP8",
+          "likes": 450,
+          "downloads": 18379,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
         }
       ],
-      "last_checked_at": "2026-12-04T22:52:37.752336",
-      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
+      "last_checked_at": "2026-12-05T03:57:26.576805",
+      "last_successful_fetch_at": "2026-12-05T03:57:26.576805"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2525,8 +2525,9 @@
       "fetched_at": "2026-12-04T22:52:37.312647",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-04T22:52:37.752336",
-      "last_successful_fetch_at": "2026-12-04T22:52:37.752336"
+      "last_checked_at": "2026-12-05T03:57:26.576805",
+      "last_successful_fetch_at": "2026-12-04T22:52:37.312647",
+      "cached": true
     }
   }
 }
