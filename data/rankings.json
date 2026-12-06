@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:01:04.752927",
+  "generated_at": "2026-12-06T02:08:48.167652",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-05T21:01:04.752927",
-      "last_successful_fetch_at": "2026-12-05T21:01:04.752927"
+      "last_checked_at": "2026-12-06T02:08:48.167652",
+      "last_successful_fetch_at": "2026-12-06T02:08:48.167652"
     },
     "openrouter": {
       "status": "stale",
@@ -1698,18 +1698,18 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-05T21:01:04.752927",
+      "last_checked_at": "2026-12-06T02:08:48.167652",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-05T21:01:04.752927"
+      "catalog_refreshed_at": "2026-12-06T02:08:48.167652"
     },
     "github": {
       "status": "ok",
-      "since": "2026-11-28",
+      "since": "2026-11-29",
       "window_days": 7,
       "ai": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 9519,
+          "stars": 9888,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1727,7 +1727,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1628,
+          "stars": 1645,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1736,7 +1736,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1253,
+          "stars": 1262,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1745,7 +1745,7 @@
         },
         {
           "full_name": "seeARMS/keystone",
-          "stars": 1056,
+          "stars": 1096,
           "language": "Python",
           "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
           "url": "https://github.com/seeARMS/keystone",
@@ -1767,6 +1767,66 @@
             "unifi",
             "unifi-protect",
             "unraid"
+          ]
+        },
+        {
+          "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+          "stars": 1053,
+          "language": "",
+          "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+          "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+          "created_at": "2026-12-04T15:01:52Z",
+          "topics": [
+            "ai-api",
+            "ai-models",
+            "api-gateway",
+            "artificial-intelligence",
+            "chatbot",
+            "claude",
+            "developer-tools",
+            "free-ai",
+            "free-api",
+            "free-llm",
+            "glm",
+            "gpt",
+            "institute",
+            "institute-of-technology",
+            "llm",
+            "llm-api",
+            "massachusetts-institute-of-technology",
+            "mit",
+            "openai-compatible",
+            "opencode"
+          ]
+        },
+        {
+          "full_name": "okimesem1983/blender-ai-mcp-addon",
+          "stars": 1036,
+          "language": "",
+          "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+          "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+          "created_at": "2026-12-04T15:18:15Z",
+          "topics": [
+            "ai-agents",
+            "ai-assistant",
+            "blender",
+            "blender-addon",
+            "blender-ai",
+            "blender-automation",
+            "blender-mcp",
+            "blender-plugin",
+            "blender-scripting",
+            "bpy",
+            "chatgpt",
+            "claude",
+            "gemini",
+            "llm",
+            "mcp",
+            "mcp-for-blender",
+            "mcp-server",
+            "model-context-protocol",
+            "ollama",
+            "opencode"
           ]
         }
       ],
@@ -1774,7 +1834,7 @@
       "items": [
         {
           "full_name": "wrong-nebula/forma",
-          "stars": 9519,
+          "stars": 9888,
           "language": "Rust",
           "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "url": "https://github.com/wrong-nebula/forma",
@@ -1792,7 +1852,7 @@
         },
         {
           "full_name": "luka0x12/Lyra",
-          "stars": 1628,
+          "stars": 1645,
           "language": "Python",
           "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
           "url": "https://github.com/luka0x12/Lyra",
@@ -1801,7 +1861,7 @@
         },
         {
           "full_name": "paipiange/uncensored-nsfw-ai-zh",
-          "stars": 1253,
+          "stars": 1262,
           "language": "HTML",
           "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
           "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
@@ -1810,7 +1870,7 @@
         },
         {
           "full_name": "seeARMS/keystone",
-          "stars": 1056,
+          "stars": 1096,
           "language": "Python",
           "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
           "url": "https://github.com/seeARMS/keystone",
@@ -1833,10 +1893,70 @@
             "unifi-protect",
             "unraid"
           ]
+        },
+        {
+          "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+          "stars": 1053,
+          "language": "",
+          "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+          "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+          "created_at": "2026-12-04T15:01:52Z",
+          "topics": [
+            "ai-api",
+            "ai-models",
+            "api-gateway",
+            "artificial-intelligence",
+            "chatbot",
+            "claude",
+            "developer-tools",
+            "free-ai",
+            "free-api",
+            "free-llm",
+            "glm",
+            "gpt",
+            "institute",
+            "institute-of-technology",
+            "llm",
+            "llm-api",
+            "massachusetts-institute-of-technology",
+            "mit",
+            "openai-compatible",
+            "opencode"
+          ]
+        },
+        {
+          "full_name": "okimesem1983/blender-ai-mcp-addon",
+          "stars": 1036,
+          "language": "",
+          "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+          "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+          "created_at": "2026-12-04T15:18:15Z",
+          "topics": [
+            "ai-agents",
+            "ai-assistant",
+            "blender",
+            "blender-addon",
+            "blender-ai",
+            "blender-automation",
+            "blender-mcp",
+            "blender-plugin",
+            "blender-scripting",
+            "bpy",
+            "chatgpt",
+            "claude",
+            "gemini",
+            "llm",
+            "mcp",
+            "mcp-for-blender",
+            "mcp-server",
+            "model-context-protocol",
+            "ollama",
+            "opencode"
+          ]
         }
       ],
-      "last_checked_at": "2026-12-05T21:01:04.752927",
-      "last_successful_fetch_at": "2026-12-05T21:01:04.752927"
+      "last_checked_at": "2026-12-06T02:08:48.167652",
+      "last_successful_fetch_at": "2026-12-06T02:08:48.167652"
     },
     "hackernews": {
       "status": "ok",
@@ -1890,85 +2010,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-05T21:01:04.752927",
-      "last_successful_fetch_at": "2026-12-05T21:01:04.752927"
+      "last_checked_at": "2026-12-06T02:08:48.167652",
+      "last_successful_fetch_at": "2026-12-06T02:08:48.167652"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 5100,
+          "likes": 5236,
           "downloads": 63617,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "Amazon-FMR/Ergo",
-          "likes": 2343,
+          "likes": 2381,
           "downloads": 20274,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 1769,
+          "likes": 1836,
           "downloads": 7423061,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
           "id": "baidu/Unlimited-SVG",
-          "likes": 1907,
+          "likes": 1948,
           "downloads": 24016,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
           "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 3990,
+          "likes": 4012,
           "downloads": 335645,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
           "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-          "likes": 1277,
+          "likes": 1305,
           "downloads": 1100607,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
         },
         {
-          "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-          "likes": 760,
-          "downloads": 9381,
-          "pipeline_tag": "image-to-image",
-          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
-        },
-        {
           "id": "ibm-granite/granite-docling-v2-2b",
-          "likes": 543,
+          "likes": 568,
           "downloads": 10472,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
         },
         {
+          "id": "kandinskylab/Kandinsky-ImageSR-2.0",
+          "likes": 795,
+          "downloads": 9381,
+          "pipeline_tag": "image-to-image",
+          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+        },
+        {
           "id": "google/cellgemma-e4b",
-          "likes": 565,
+          "likes": 594,
           "downloads": 12619,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/google/cellgemma-e4b"
         },
         {
-          "id": "Qwen/Qwen4-35B-A3B-FP8",
-          "likes": 492,
-          "downloads": 36015,
+          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+          "likes": 734,
+          "downloads": 472538,
           "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         }
       ],
-      "last_checked_at": "2026-12-05T21:01:04.752927",
-      "last_successful_fetch_at": "2026-12-05T21:01:04.752927"
+      "last_checked_at": "2026-12-06T02:08:48.167652",
+      "last_successful_fetch_at": "2026-12-06T02:08:48.167652"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2577,8 +2697,9 @@
       "fetched_at": "2026-12-05T21:01:04.333403",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-05T21:01:04.752927",
-      "last_successful_fetch_at": "2026-12-05T21:01:04.752927"
+      "last_checked_at": "2026-12-06T02:08:48.167652",
+      "last_successful_fetch_at": "2026-12-05T21:01:04.333403",
+      "cached": true
     }
   }
 }
