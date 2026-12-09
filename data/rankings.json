@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T07:19:50.634436",
+  "generated_at": "2026-12-09T22:54:14.128356",
   "sources": {
     "arena": {
       "status": "ok",
@@ -366,23 +366,23 @@
         },
         {
           "rank": 1,
-          "model": "Claude Opus 5.5 (Max)",
+          "model": "Claude Fable 5.2 (xHigh)",
           "category": "WebDev",
-          "score": 1818,
+          "score": 1817,
           "author": "anthropic",
-          "prompt_per_m": 4.0,
-          "completion_per_m": 20.0,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
           "context_length": 1000000,
           "is_free": false
         },
         {
           "rank": 2,
-          "model": "Claude Fable 5.2 (xHigh)",
+          "model": "Claude Opus 5.5 (Max)",
           "category": "WebDev",
-          "score": 1818,
+          "score": 1817,
           "author": "anthropic",
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
           "context_length": 1000000,
           "is_free": false
         },
@@ -402,7 +402,7 @@
           "rank": 4,
           "model": "GPT-6.2 Astra (Max)",
           "category": "WebDev",
-          "score": 1771,
+          "score": 1769,
           "author": "openai",
           "votes": 5268,
           "prompt_per_m": 8.0,
@@ -414,7 +414,7 @@
           "rank": 5,
           "model": "GPT-6 Astra (Max)",
           "category": "WebDev",
-          "score": 1763,
+          "score": 1764,
           "author": "openai",
           "votes": 21568,
           "prompt_per_m": 10.0,
@@ -424,18 +424,6 @@
         },
         {
           "rank": 6,
-          "model": "Gemini 4 Carbon (High)",
-          "category": "WebDev",
-          "score": 1759,
-          "author": "google",
-          "votes": 4255,
-          "prompt_per_m": 4.0,
-          "completion_per_m": 20.0,
-          "context_length": 1048576,
-          "is_free": false
-        },
-        {
-          "rank": 7,
           "model": "Gemini 4 Neon (xHigh)",
           "category": "WebDev",
           "score": 1759,
@@ -446,10 +434,22 @@
           "is_free": false
         },
         {
+          "rank": 7,
+          "model": "Gemini 4 Carbon (High)",
+          "category": "WebDev",
+          "score": 1758,
+          "author": "google",
+          "votes": 4255,
+          "prompt_per_m": 4.0,
+          "completion_per_m": 20.0,
+          "context_length": 1048576,
+          "is_free": false
+        },
+        {
           "rank": 8,
           "model": "GPT-6.2 Sol (Max)",
           "category": "WebDev",
-          "score": 1752,
+          "score": 1753,
           "author": "openai",
           "votes": 5526,
           "prompt_per_m": 2.0,
@@ -459,17 +459,6 @@
         },
         {
           "rank": 9,
-          "model": "Qwen4-Max (xHigh)",
-          "category": "WebDev",
-          "score": 1749,
-          "author": "qwen",
-          "prompt_per_m": 1.425,
-          "completion_per_m": 4.275,
-          "context_length": 1000000,
-          "is_free": false
-        },
-        {
-          "rank": 10,
           "model": "GPT-6.1 Sol (Max)",
           "category": "WebDev",
           "score": 1747,
@@ -481,10 +470,21 @@
           "is_free": false
         },
         {
+          "rank": 10,
+          "model": "Qwen4-Max (xHigh)",
+          "category": "WebDev",
+          "score": 1744,
+          "author": "qwen",
+          "prompt_per_m": 1.425,
+          "completion_per_m": 4.275,
+          "context_length": 1000000,
+          "is_free": false
+        },
+        {
           "rank": 11,
           "model": "Claude Fable 5.1 (Max)",
           "category": "WebDev",
-          "score": 1742,
+          "score": 1741,
           "author": "anthropic",
           "votes": 22920,
           "prompt_per_m": 10.0,
@@ -496,14 +496,14 @@
           "rank": 12,
           "model": "Muse Wonder Full (Max)",
           "category": "WebDev",
-          "score": 1724,
+          "score": 1723,
           "author": "meta"
         },
         {
           "rank": 13,
           "model": "Claude Sonnet 5.5 (High)",
           "category": "WebDev",
-          "score": 1713,
+          "score": 1714,
           "author": "anthropic",
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
@@ -514,7 +514,7 @@
           "rank": 14,
           "model": "Gemini 4 Hydrogen (xHigh)",
           "category": "WebDev",
-          "score": 1701,
+          "score": 1700,
           "author": "google",
           "prompt_per_m": 1.5,
           "completion_per_m": 7.5,
@@ -712,7 +712,7 @@
           "rank": 1,
           "model": "Claude Fable 5.2 (Max)",
           "category": "Agent",
-          "win_rate_pct": 33.41,
+          "win_rate_pct": 33.17,
           "author": "anthropic",
           "votes": 5842,
           "prompt_per_m": 8.0,
@@ -724,7 +724,7 @@
           "rank": 2,
           "model": "Claude Opus 5.5 (Max)",
           "category": "Agent",
-          "win_rate_pct": 24.71,
+          "win_rate_pct": 25.85,
           "author": "anthropic",
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
@@ -735,7 +735,7 @@
           "rank": 3,
           "model": "Gemini 4 Neon (xHigh)",
           "category": "Agent",
-          "win_rate_pct": 21.31,
+          "win_rate_pct": 21.43,
           "author": "google",
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
@@ -746,7 +746,7 @@
           "rank": 4,
           "model": "Gemini 4 Carbon (High)",
           "category": "Agent",
-          "win_rate_pct": 20.42,
+          "win_rate_pct": 20.58,
           "author": "google",
           "votes": 4255,
           "prompt_per_m": 4.0,
@@ -756,21 +756,9 @@
         },
         {
           "rank": 5,
-          "model": "GPT-6 Astra (Max)",
-          "category": "Agent",
-          "win_rate_pct": 18.12,
-          "author": "openai",
-          "votes": 21568,
-          "prompt_per_m": 10.0,
-          "completion_per_m": 50.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 6,
           "model": "Claude Sonnet 5.5 (Max)",
           "category": "Agent",
-          "win_rate_pct": 18.05,
+          "win_rate_pct": 18.88,
           "author": "anthropic",
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
@@ -778,10 +766,10 @@
           "is_free": false
         },
         {
-          "rank": 7,
+          "rank": 6,
           "model": "Claude Opus 5.5 (High)",
           "category": "Agent",
-          "win_rate_pct": 17.54,
+          "win_rate_pct": 17.91,
           "author": "anthropic",
           "votes": 18959,
           "prompt_per_m": 4.0,
@@ -790,10 +778,22 @@
           "is_free": false
         },
         {
+          "rank": 7,
+          "model": "GPT-6 Astra (Max)",
+          "category": "Agent",
+          "win_rate_pct": 17.67,
+          "author": "openai",
+          "votes": 21568,
+          "prompt_per_m": 10.0,
+          "completion_per_m": 50.0,
+          "context_length": 1050000,
+          "is_free": false
+        },
+        {
           "rank": 8,
           "model": "Claude Fable 5.1 (Max)",
           "category": "Agent",
-          "win_rate_pct": 17.17,
+          "win_rate_pct": 17.27,
           "author": "anthropic",
           "votes": 22920,
           "prompt_per_m": 10.0,
@@ -805,7 +805,7 @@
           "rank": 9,
           "model": "Gemini 4 Hydrogen (xHigh)",
           "category": "Agent",
-          "win_rate_pct": 16.16,
+          "win_rate_pct": 16.36,
           "author": "google",
           "prompt_per_m": 1.5,
           "completion_per_m": 7.5,
@@ -816,7 +816,7 @@
           "rank": 10,
           "model": "GPT-6.1 Sol (Max)",
           "category": "Agent",
-          "win_rate_pct": 13.72,
+          "win_rate_pct": 13.71,
           "author": "openai",
           "votes": 16525,
           "prompt_per_m": 2.0,
@@ -826,21 +826,9 @@
         },
         {
           "rank": 11,
-          "model": "GPT-6.2 Astra (Max)",
-          "category": "Agent",
-          "win_rate_pct": 13.55,
-          "author": "openai",
-          "votes": 5268,
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1050000,
-          "is_free": false
-        },
-        {
-          "rank": 12,
           "model": "GPT-6.1 Terra (Max)",
           "category": "Agent",
-          "win_rate_pct": 13.11,
+          "win_rate_pct": 13.08,
           "author": "openai",
           "votes": 9100,
           "prompt_per_m": 1.0,
@@ -849,10 +837,10 @@
           "is_free": false
         },
         {
-          "rank": 13,
+          "rank": 12,
           "model": "Gemini 4 Argon (High)",
           "category": "Agent",
-          "win_rate_pct": 13.08,
+          "win_rate_pct": 13.02,
           "author": "google",
           "votes": 28856,
           "prompt_per_m": 4.0,
@@ -861,23 +849,35 @@
           "is_free": false
         },
         {
-          "rank": 14,
-          "model": "GPT-6.2 Sol (Max)",
+          "rank": 13,
+          "model": "GPT-6.2 Astra (Max)",
           "category": "Agent",
-          "win_rate_pct": 11.35,
+          "win_rate_pct": 12.74,
           "author": "openai",
-          "votes": 5526,
-          "prompt_per_m": 2.0,
-          "completion_per_m": 10.0,
+          "votes": 5268,
+          "prompt_per_m": 8.0,
+          "completion_per_m": 40.0,
           "context_length": 1050000,
           "is_free": false
         },
         {
-          "rank": 15,
-          "model": "GPT-6.1 Sol (Medium)",
+          "rank": 14,
+          "model": "MiniMax-M4",
           "category": "Agent",
-          "win_rate_pct": 10.65,
+          "win_rate_pct": 12.61,
+          "author": "minimax",
+          "prompt_per_m": 0.8,
+          "completion_per_m": 3.1,
+          "context_length": 1000000,
+          "is_free": false
+        },
+        {
+          "rank": 15,
+          "model": "GPT-6.2 Sol (Max)",
+          "category": "Agent",
+          "win_rate_pct": 10.86,
           "author": "openai",
+          "votes": 5526,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
           "context_length": 1050000,
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-09T07:19:50.634436",
-      "last_successful_fetch_at": "2026-12-09T07:19:50.634436"
+      "last_checked_at": "2026-12-09T22:54:14.128356",
+      "last_successful_fetch_at": "2026-12-09T22:54:14.128356"
     },
     "openrouter": {
       "status": "stale",
@@ -1626,8 +1626,8 @@
         {
           "id": "qwen/qwen4-35b-a3b",
           "name": "Qwen: Qwen4 35B A3B",
-          "prompt_per_m": 0.06,
-          "completion_per_m": 0.36,
+          "prompt_per_m": 0.024,
+          "completion_per_m": 0.144,
           "context_length": 1048576,
           "is_free": false,
           "created": 1796350868
@@ -1698,9 +1698,9 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-09T07:19:50.634436",
+      "last_checked_at": "2026-12-09T22:54:14.128356",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-09T07:19:50.634436"
+      "catalog_refreshed_at": "2026-12-09T22:54:14.128356"
     },
     "github": {
       "status": "ok",
@@ -1709,7 +1709,7 @@
       "ai": [
         {
           "full_name": "HKUDS/Game-Anything",
-          "stars": 3750,
+          "stars": 4625,
           "language": "JavaScript",
           "description": "Game-Anything: Play Games. Learn Anything",
           "url": "https://github.com/HKUDS/Game-Anything",
@@ -1729,7 +1729,7 @@
         },
         {
           "full_name": "RitOnchain/awesome-claude-trading",
-          "stars": 1711,
+          "stars": 3492,
           "language": "Python",
           "description": "Curated list of awesome Claude trading resources.",
           "url": "https://github.com/RitOnchain/awesome-claude-trading",
@@ -1741,7 +1741,7 @@
         },
         {
           "full_name": "sai2fast/zword",
-          "stars": 1520,
+          "stars": 1799,
           "language": "Rust",
           "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
           "url": "https://github.com/sai2fast/zword",
@@ -1749,8 +1749,37 @@
           "topics": []
         },
         {
+          "full_name": "liebridunin1973/meshmuse",
+          "stars": 1416,
+          "language": "",
+          "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+          "url": "https://github.com/liebridunin1973/meshmuse",
+          "created_at": "2026-12-07T01:16:07Z",
+          "topics": [
+            "3d-modeling",
+            "ai-3d",
+            "ai-assistant",
+            "automation",
+            "blender",
+            "blender-addon",
+            "blender-extension",
+            "creative-tools",
+            "lighting",
+            "llm",
+            "local-llm",
+            "materials",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "procedural-modeling",
+            "scene-generation",
+            "text-to-3d",
+            "windows"
+          ]
+        },
+        {
           "full_name": "datawhalechina/how-agentic",
-          "stars": 1251,
+          "stars": 1341,
           "language": "Python",
           "description": "📚 《从零开始设计智能体》",
           "url": "https://github.com/datawhalechina/how-agentic",
@@ -1759,7 +1788,7 @@
         },
         {
           "full_name": "EL4CTEO/rust-blender-mcp",
-          "stars": 1055,
+          "stars": 1151,
           "language": "Rust",
           "description": "Blender MCP, in Rust. 20x faster tool calls.",
           "url": "https://github.com/EL4CTEO/rust-blender-mcp",
@@ -1787,7 +1816,7 @@
       "items": [
         {
           "full_name": "HKUDS/Game-Anything",
-          "stars": 3750,
+          "stars": 4625,
           "language": "JavaScript",
           "description": "Game-Anything: Play Games. Learn Anything",
           "url": "https://github.com/HKUDS/Game-Anything",
@@ -1807,7 +1836,7 @@
         },
         {
           "full_name": "RitOnchain/awesome-claude-trading",
-          "stars": 1711,
+          "stars": 3492,
           "language": "Python",
           "description": "Curated list of awesome Claude trading resources.",
           "url": "https://github.com/RitOnchain/awesome-claude-trading",
@@ -1819,7 +1848,7 @@
         },
         {
           "full_name": "sai2fast/zword",
-          "stars": 1520,
+          "stars": 1799,
           "language": "Rust",
           "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
           "url": "https://github.com/sai2fast/zword",
@@ -1827,8 +1856,37 @@
           "topics": []
         },
         {
+          "full_name": "liebridunin1973/meshmuse",
+          "stars": 1416,
+          "language": "",
+          "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+          "url": "https://github.com/liebridunin1973/meshmuse",
+          "created_at": "2026-12-07T01:16:07Z",
+          "topics": [
+            "3d-modeling",
+            "ai-3d",
+            "ai-assistant",
+            "automation",
+            "blender",
+            "blender-addon",
+            "blender-extension",
+            "creative-tools",
+            "lighting",
+            "llm",
+            "local-llm",
+            "materials",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "procedural-modeling",
+            "scene-generation",
+            "text-to-3d",
+            "windows"
+          ]
+        },
+        {
           "full_name": "datawhalechina/how-agentic",
-          "stars": 1251,
+          "stars": 1341,
           "language": "Python",
           "description": "📚 《从零开始设计智能体》",
           "url": "https://github.com/datawhalechina/how-agentic",
@@ -1837,7 +1895,7 @@
         },
         {
           "full_name": "EL4CTEO/rust-blender-mcp",
-          "stars": 1055,
+          "stars": 1151,
           "language": "Rust",
           "description": "Blender MCP, in Rust. 20x faster tool calls.",
           "url": "https://github.com/EL4CTEO/rust-blender-mcp",
@@ -1861,8 +1919,8 @@
           ]
         }
       ],
-      "last_checked_at": "2026-12-09T07:19:50.634436",
-      "last_successful_fetch_at": "2026-12-09T07:19:50.634436"
+      "last_checked_at": "2026-12-09T22:54:14.128356",
+      "last_successful_fetch_at": "2026-12-09T22:54:14.128356"
     },
     "hackernews": {
       "status": "ok",
@@ -1916,85 +1974,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-09T07:19:50.634436",
-      "last_successful_fetch_at": "2026-12-09T07:19:50.634436"
+      "last_checked_at": "2026-12-09T22:54:14.128356",
+      "last_successful_fetch_at": "2026-12-09T22:54:14.128356"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 7154,
-          "downloads": 155467,
+          "likes": 7495,
+          "downloads": 185717,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 2788,
-          "downloads": 17046819,
+          "likes": 3002,
+          "downloads": 19657794,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
-          "id": "Amazon-FMR/Ergo",
-          "likes": 2787,
-          "downloads": 31798,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/Amazon-FMR/Ergo"
-        },
-        {
           "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 1780,
-          "downloads": 4287411,
+          "likes": 2052,
+          "downloads": 5282855,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         },
         {
           "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 1119,
-          "downloads": 951905,
+          "likes": 1281,
+          "downloads": 1597387,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
         },
         {
           "id": "baidu/Unlimited-SVG",
-          "likes": 2879,
-          "downloads": 30993,
+          "likes": 2978,
+          "downloads": 33180,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/baidu/Unlimited-SVG"
         },
         {
-          "id": "CohereLabs/cohere-transcribe-2.0",
-          "likes": 543,
-          "downloads": 3334,
-          "pipeline_tag": "automatic-speech-recognition",
-          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
-        },
-        {
-          "id": "thinkingmachines/Inkling-2-Mini",
-          "likes": 4168,
-          "downloads": 382728,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          "id": "Amazon-FMR/Ergo",
+          "likes": 2874,
+          "downloads": 35188,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         {
           "id": "openbmb/MiniCPM5-15B-A2.5B",
-          "likes": 1090,
-          "downloads": 22164,
+          "likes": 1165,
+          "downloads": 28078,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
         },
         {
-          "id": "google/medgemma-2-E4B-it",
-          "likes": 533,
-          "downloads": 6873,
-          "pipeline_tag": "any-to-any",
-          "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+          "id": "CohereLabs/cohere-transcribe-2.0",
+          "likes": 660,
+          "downloads": 10709,
+          "pipeline_tag": "automatic-speech-recognition",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+        },
+        {
+          "id": "Qwen/Qwen4-35B-A3B-FP8",
+          "likes": 830,
+          "downloads": 141511,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+        },
+        {
+          "id": "google/medgemma-2-26B-A4B-it",
+          "likes": 741,
+          "downloads": 9070,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
         }
       ],
-      "last_checked_at": "2026-12-09T07:19:50.634436",
-      "last_successful_fetch_at": "2026-12-09T07:19:50.634436"
+      "last_checked_at": "2026-12-09T22:54:14.128356",
+      "last_successful_fetch_at": "2026-12-09T22:54:14.128356"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2006,7 +2064,7 @@
           "index": 65.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 110,
+          "tokens_per_second": 111,
           "release_date": "2026-11-09",
           "rank": 1,
           "score": 65
@@ -2018,7 +2076,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 110,
+          "tokens_per_second": 111,
           "release_date": "2026-11-09",
           "rank": 2,
           "score": 62
@@ -2030,7 +2088,7 @@
           "index": 62.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 93,
+          "tokens_per_second": 99,
           "release_date": "2026-11-18",
           "rank": 2,
           "score": 62
@@ -2042,7 +2100,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 38,
+          "tokens_per_second": 39,
           "release_date": "2026-11-17",
           "rank": 2,
           "score": 62
@@ -2078,7 +2136,7 @@
           "index": 58.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 66,
+          "tokens_per_second": 64,
           "release_date": "2026-10-28",
           "rank": 7,
           "score": 58
@@ -2114,7 +2172,7 @@
           "index": 56.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 65,
+          "tokens_per_second": 62,
           "release_date": "2026-11-17",
           "rank": 9,
           "score": 56
@@ -2126,7 +2184,7 @@
           "index": 55.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 104,
+          "tokens_per_second": 108,
           "release_date": "2026-11-18",
           "rank": 11,
           "score": 55
@@ -2150,7 +2208,7 @@
           "index": 52.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 48,
+          "tokens_per_second": 47,
           "release_date": "2026-09-29",
           "rank": 13,
           "score": 52
@@ -2162,7 +2220,7 @@
           "index": 50.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 46,
+          "tokens_per_second": 45,
           "release_date": "2026-09-29",
           "rank": 14,
           "score": 50
@@ -2174,7 +2232,7 @@
           "index": 49.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 86,
+          "tokens_per_second": 83,
           "release_date": "2026-09-01",
           "rank": 15,
           "score": 49
@@ -2186,7 +2244,7 @@
           "index": 48.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 54,
+          "tokens_per_second": 55,
           "release_date": "2026-09-30",
           "rank": 16,
           "score": 48
@@ -2210,7 +2268,7 @@
           "index": 47.0,
           "prompt_per_m": 0.8,
           "completion_per_m": 3.1,
-          "tokens_per_second": 117,
+          "tokens_per_second": 112,
           "release_date": "2026-12-03",
           "rank": 17,
           "score": 47
@@ -2222,7 +2280,7 @@
           "index": 44.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 101,
+          "tokens_per_second": 105,
           "release_date": "2026-11-18",
           "rank": 19,
           "score": 44
@@ -2258,7 +2316,7 @@
           "index": 41.0,
           "prompt_per_m": 0.07,
           "completion_per_m": 0.35,
-          "tokens_per_second": 349,
+          "tokens_per_second": 325,
           "release_date": "2026-12-08",
           "rank": 21,
           "score": 41
@@ -2270,7 +2328,7 @@
           "index": 41.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 89,
+          "tokens_per_second": 91,
           "release_date": "2026-10-12",
           "rank": 21,
           "score": 41
@@ -2282,7 +2340,7 @@
           "index": 40.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 2.7,
-          "tokens_per_second": 118,
+          "tokens_per_second": 120,
           "release_date": "2026-11-30",
           "rank": 24,
           "score": 40
@@ -2318,7 +2376,7 @@
           "index": 35.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 236,
+          "tokens_per_second": 237,
           "release_date": "2026-10-07",
           "rank": 27,
           "score": 35
@@ -2354,7 +2412,7 @@
           "index": 35.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 92,
+          "tokens_per_second": 93,
           "release_date": "2026-09-21",
           "rank": 27,
           "score": 35
@@ -2366,7 +2424,7 @@
           "index": 34.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 313,
+          "tokens_per_second": 308,
           "release_date": "2026-11-09",
           "rank": 31,
           "score": 34
@@ -2378,7 +2436,7 @@
           "index": 33.0,
           "prompt_per_m": 0.075,
           "completion_per_m": 0.22,
-          "tokens_per_second": 113,
+          "tokens_per_second": 109,
           "release_date": "2026-12-05",
           "rank": 32,
           "score": 33
@@ -2390,7 +2448,7 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 139,
+          "tokens_per_second": 140,
           "release_date": "2026-09-28",
           "rank": 33,
           "score": 31
@@ -2402,7 +2460,7 @@
           "index": 31.0,
           "prompt_per_m": 0.28,
           "completion_per_m": 1.13,
-          "tokens_per_second": 178,
+          "tokens_per_second": 181,
           "release_date": "2026-11-23",
           "rank": 33,
           "score": 31
@@ -2414,7 +2472,7 @@
           "index": 31.0,
           "prompt_per_m": 1.4,
           "completion_per_m": 4.4,
-          "tokens_per_second": 77,
+          "tokens_per_second": 78,
           "release_date": "2026-12-02",
           "rank": 33,
           "score": 31
@@ -2426,7 +2484,7 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 87,
+          "tokens_per_second": 89,
           "release_date": "2026-09-21",
           "rank": 33,
           "score": 31
@@ -2438,7 +2496,7 @@
           "index": 30.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 225,
+          "tokens_per_second": 226,
           "release_date": "2026-10-07",
           "rank": 37,
           "score": 30
@@ -2450,7 +2508,7 @@
           "index": 30.0,
           "prompt_per_m": 0.75,
           "completion_per_m": 3.75,
-          "tokens_per_second": 101,
+          "tokens_per_second": 104,
           "release_date": "2026-09-02",
           "rank": 37,
           "score": 30
@@ -2462,7 +2520,7 @@
           "index": 30.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 5.0,
-          "tokens_per_second": 62,
+          "tokens_per_second": 61,
           "release_date": "2026-10-26",
           "rank": 37,
           "score": 30
@@ -2486,7 +2544,7 @@
           "index": 30.0,
           "prompt_per_m": 0.43,
           "completion_per_m": 0.87,
-          "tokens_per_second": 54,
+          "tokens_per_second": 53,
           "release_date": "2026-09-21",
           "rank": 37,
           "score": 30
@@ -2498,7 +2556,7 @@
           "index": 29.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 2.7,
-          "tokens_per_second": 93,
+          "tokens_per_second": 89,
           "release_date": "2026-09-18",
           "rank": 42,
           "score": 29
@@ -2510,7 +2568,7 @@
           "index": 28.0,
           "prompt_per_m": 0.15,
           "completion_per_m": 0.5,
-          "tokens_per_second": 60,
+          "tokens_per_second": 59,
           "release_date": "2026-08-26",
           "rank": 43,
           "score": 28
@@ -2522,7 +2580,7 @@
           "index": 28.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 158,
+          "tokens_per_second": 156,
           "release_date": "2026-09-22",
           "rank": 43,
           "score": 28
@@ -2558,7 +2616,7 @@
           "index": 25.0,
           "prompt_per_m": 0.7,
           "completion_per_m": 2.1,
-          "tokens_per_second": 113,
+          "tokens_per_second": 109,
           "release_date": "2026-10-06",
           "rank": 47,
           "score": 25
@@ -2570,7 +2628,7 @@
           "index": 25.0,
           "prompt_per_m": 1.25,
           "completion_per_m": 4.25,
-          "tokens_per_second": 201,
+          "tokens_per_second": 217,
           "release_date": "2026-10-15",
           "rank": 47,
           "score": 25
@@ -2582,7 +2640,7 @@
           "index": 24.0,
           "prompt_per_m": 0.2,
           "completion_per_m": 1.2,
-          "tokens_per_second": 111,
+          "tokens_per_second": 109,
           "release_date": "2026-07-09",
           "rank": 49,
           "score": 24
@@ -2594,17 +2652,17 @@
           "index": 23.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 145,
+          "tokens_per_second": 144,
           "release_date": "2026-09-22",
           "rank": 50,
           "score": 23
         }
       ],
-      "fetched_at": "2026-12-09T07:19:49.988831",
+      "fetched_at": "2026-12-09T22:54:13.254100",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-09T07:19:50.634436",
-      "last_successful_fetch_at": "2026-12-09T07:19:50.634436"
+      "last_checked_at": "2026-12-09T22:54:14.128356",
+      "last_successful_fetch_at": "2026-12-09T22:54:14.128356"
     }
   }
 }
