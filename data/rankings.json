@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:50:42.400013",
+  "generated_at": "2026-12-16T01:43:38.794882",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1365,8 +1365,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-15T05:50:42.400013",
-      "last_successful_fetch_at": "2026-12-15T05:50:42.400013"
+      "last_checked_at": "2026-12-16T01:43:38.794882",
+      "last_successful_fetch_at": "2026-12-16T01:43:38.794882"
     },
     "openrouter": {
       "status": "stale",
@@ -1462,6 +1462,15 @@
       ],
       "method": "page",
       "free_models": [
+        {
+          "id": "google/lyria-4",
+          "name": "Google: Lyria 4",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1048576,
+          "is_free": true,
+          "created": 1797376078
+        },
         {
           "id": "meta/muse-ember-1.1:free",
           "name": "Meta: Muse Ember 1.1 (free)",
@@ -1587,23 +1596,59 @@
           "context_length": 262144,
           "is_free": true,
           "created": 1775148486
-        },
-        {
-          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 256000,
-          "is_free": true,
-          "created": 1777393095
         }
       ],
       "recent_models": [
         {
+          "id": "google/lyria-4",
+          "name": "Google: Lyria 4",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 1048576,
+          "is_free": true,
+          "created": 1797376078
+        },
+        {
+          "id": "juice/juice-1",
+          "name": "MagicPath: Juice 1",
+          "prompt_per_m": 4.0,
+          "completion_per_m": 22.0,
+          "context_length": 32000,
+          "is_free": false,
+          "created": 1797368414
+        },
+        {
+          "id": "qwen/qwen3.8-flash-next",
+          "name": "Qwen: Qwen3.8 Flash Next",
+          "prompt_per_m": 0.15,
+          "completion_per_m": 0.5,
+          "context_length": 262144,
+          "is_free": false,
+          "created": 1797366751
+        },
+        {
+          "id": "scaledown/toolcall-fast:free",
+          "name": "ScaleDown: Toolcall Fast (free)",
+          "prompt_per_m": 0.0,
+          "completion_per_m": 0.0,
+          "context_length": 100000,
+          "is_free": true,
+          "created": 1797356898
+        },
+        {
           "id": "deepseek/deepseek-v4.1-flash-1214",
           "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "prompt_per_m": 0.08,
-          "completion_per_m": 0.1,
+          "prompt_per_m": 0.3,
+          "completion_per_m": 1.2,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797250980
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+          "prompt_per_m": 0.05,
+          "completion_per_m": 0.2,
           "context_length": 1048576,
           "is_free": false,
           "created": 1797250980
@@ -1643,67 +1688,44 @@
           "context_length": 1048576,
           "is_free": true,
           "created": 1796741635
-        },
-        {
-          "id": "qwen/qwen4-35b-a3b",
-          "name": "Qwen: Qwen4 35B A3B",
-          "prompt_per_m": 0.024,
-          "completion_per_m": 0.144,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796350868
-        },
-        {
-          "id": "qwen/qwen4-35b-a3b:tee",
-          "name": "Qwen: Qwen4 35B A3B (TEE)",
-          "prompt_per_m": 0.029,
-          "completion_per_m": 0.175,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796350868
-        },
-        {
-          "id": "minimax/minimax-m4",
-          "name": "MiniMax: MiniMax M4",
-          "prompt_per_m": 0.8,
-          "completion_per_m": 3.1,
-          "context_length": 1000000,
-          "is_free": false,
-          "created": 1796311489
-        },
-        {
-          "id": "~recursive/flint-latest:free",
-          "name": "Recursive: Flint Latest (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 262144,
-          "is_free": true,
-          "created": 1796252847
-        },
-        {
-          "id": "recursive/flint-v1.1:free",
-          "name": "Recursive: Flint 1.1 (free)",
-          "prompt_per_m": 0.0,
-          "completion_per_m": 0.0,
-          "context_length": 262144,
-          "is_free": true,
-          "created": 1796248465
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-15T05:50:42.400013",
+      "last_checked_at": "2026-12-16T01:43:38.794882",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-15T05:50:42.400013"
+      "catalog_refreshed_at": "2026-12-16T01:43:38.794882"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-08",
+      "since": "2026-12-09",
       "window_days": 7,
       "ai": [
         {
+          "full_name": "walidboulanouar/freefall",
+          "stars": 7175,
+          "language": "Python",
+          "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "created_at": "2026-12-15T00:03:35Z",
+          "topics": [
+            "ai-agent",
+            "claude",
+            "computer-use",
+            "gemini",
+            "llm",
+            "macos",
+            "mcp",
+            "open-source",
+            "openai",
+            "swift",
+            "swiftui",
+            "voice-assistant"
+          ]
+        },
+        {
           "full_name": "51bodila/all-uncensored-ai",
-          "stars": 6720,
+          "stars": 7010,
           "language": "Python",
           "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
           "url": "https://github.com/51bodila/all-uncensored-ai",
@@ -1725,36 +1747,8 @@
           ]
         },
         {
-          "full_name": "Misakago/langcore-live2d-studio",
-          "stars": 3342,
-          "language": "TypeScript",
-          "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-          "url": "https://github.com/Misakago/langcore-live2d-studio",
-          "created_at": "2026-12-09T12:17:22Z",
-          "topics": [
-            "2d-animation",
-            "agent-skills",
-            "ai-agent",
-            "anime",
-            "arkit",
-            "avatar",
-            "cloudflare-workers",
-            "face-tracking",
-            "gemini",
-            "live2d",
-            "mediapipe",
-            "nano-banana-3",
-            "physics",
-            "react",
-            "typescript",
-            "vtuber",
-            "webgl2",
-            "zero-sdk"
-          ]
-        },
-        {
           "full_name": "RitOnchain/awesome-free-ai-apis",
-          "stars": 2881,
+          "stars": 2972,
           "language": "Python",
           "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
           "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
@@ -1766,7 +1760,7 @@
         },
         {
           "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 2484,
+          "stars": 2717,
           "language": "Python",
           "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
           "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -1784,46 +1778,8 @@
           ]
         },
         {
-          "full_name": "warpdotdev/open-factory-spec",
-          "stars": 1348,
-          "language": "",
-          "description": "Open Factory Spec is an open, declarative specification for building software factories.",
-          "url": "https://github.com/warpdotdev/open-factory-spec",
-          "created_at": "2026-12-09T22:12:08Z",
-          "topics": [
-            "agentic-ai",
-            "ai-agents",
-            "coding-agents",
-            "developer-tools",
-            "factories-as-code",
-            "open-specification",
-            "software-factory"
-          ]
-        },
-        {
-          "full_name": "maobao-ai/banana3-25d-parallax",
-          "stars": 1227,
-          "language": "Python",
-          "description": "Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted occlusions, zero AI morphing. (Antigravity Agent Skill)",
-          "url": "https://github.com/maobao-ai/banana3-25d-parallax",
-          "created_at": "2026-12-09T16:31:18Z",
-          "topics": [
-            "2-5d",
-            "agent-skills",
-            "ai-video",
-            "antigravity",
-            "ffmpeg",
-            "image-to-video",
-            "nano-banana",
-            "nano-banana-3",
-            "opencv",
-            "parallax",
-            "rgba"
-          ]
-        },
-        {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1079,
+          "stars": 1121,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -1851,8 +1807,30 @@
       "general": [],
       "items": [
         {
+          "full_name": "walidboulanouar/freefall",
+          "stars": 7175,
+          "language": "Python",
+          "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "created_at": "2026-12-15T00:03:35Z",
+          "topics": [
+            "ai-agent",
+            "claude",
+            "computer-use",
+            "gemini",
+            "llm",
+            "macos",
+            "mcp",
+            "open-source",
+            "openai",
+            "swift",
+            "swiftui",
+            "voice-assistant"
+          ]
+        },
+        {
           "full_name": "51bodila/all-uncensored-ai",
-          "stars": 6720,
+          "stars": 7010,
           "language": "Python",
           "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
           "url": "https://github.com/51bodila/all-uncensored-ai",
@@ -1874,36 +1852,8 @@
           ]
         },
         {
-          "full_name": "Misakago/langcore-live2d-studio",
-          "stars": 3342,
-          "language": "TypeScript",
-          "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-          "url": "https://github.com/Misakago/langcore-live2d-studio",
-          "created_at": "2026-12-09T12:17:22Z",
-          "topics": [
-            "2d-animation",
-            "agent-skills",
-            "ai-agent",
-            "anime",
-            "arkit",
-            "avatar",
-            "cloudflare-workers",
-            "face-tracking",
-            "gemini",
-            "live2d",
-            "mediapipe",
-            "nano-banana-3",
-            "physics",
-            "react",
-            "typescript",
-            "vtuber",
-            "webgl2",
-            "zero-sdk"
-          ]
-        },
-        {
           "full_name": "RitOnchain/awesome-free-ai-apis",
-          "stars": 2881,
+          "stars": 2972,
           "language": "Python",
           "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
           "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
@@ -1915,7 +1865,7 @@
         },
         {
           "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 2484,
+          "stars": 2717,
           "language": "Python",
           "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
           "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -1933,46 +1883,8 @@
           ]
         },
         {
-          "full_name": "warpdotdev/open-factory-spec",
-          "stars": 1348,
-          "language": "",
-          "description": "Open Factory Spec is an open, declarative specification for building software factories.",
-          "url": "https://github.com/warpdotdev/open-factory-spec",
-          "created_at": "2026-12-09T22:12:08Z",
-          "topics": [
-            "agentic-ai",
-            "ai-agents",
-            "coding-agents",
-            "developer-tools",
-            "factories-as-code",
-            "open-specification",
-            "software-factory"
-          ]
-        },
-        {
-          "full_name": "maobao-ai/banana3-25d-parallax",
-          "stars": 1227,
-          "language": "Python",
-          "description": "Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted occlusions, zero AI morphing. (Antigravity Agent Skill)",
-          "url": "https://github.com/maobao-ai/banana3-25d-parallax",
-          "created_at": "2026-12-09T16:31:18Z",
-          "topics": [
-            "2-5d",
-            "agent-skills",
-            "ai-video",
-            "antigravity",
-            "ffmpeg",
-            "image-to-video",
-            "nano-banana",
-            "nano-banana-3",
-            "opencv",
-            "parallax",
-            "rgba"
-          ]
-        },
-        {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1079,
+          "stars": 1121,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -1997,8 +1909,8 @@
           ]
         }
       ],
-      "last_checked_at": "2026-12-15T05:50:42.400013",
-      "last_successful_fetch_at": "2026-12-15T05:50:42.400013"
+      "last_checked_at": "2026-12-16T01:43:38.794882",
+      "last_successful_fetch_at": "2026-12-16T01:43:38.794882"
     },
     "hackernews": {
       "status": "ok",
@@ -2052,85 +1964,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-15T05:50:42.400013",
-      "last_successful_fetch_at": "2026-12-15T05:50:42.400013"
+      "last_checked_at": "2026-12-16T01:43:38.794882",
+      "last_successful_fetch_at": "2026-12-16T01:43:38.794882"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 2263,
-          "downloads": 0,
+          "likes": 2860,
+          "downloads": 22018,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 9675,
-          "downloads": 313071,
+          "likes": 9937,
+          "downloads": 331870,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 3664,
-          "downloads": 11152849,
+          "likes": 3837,
+          "downloads": 12116254,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         },
         {
+          "id": "ideogram-ai/Ideogram-4.6-dev",
+          "likes": 1213,
+          "downloads": 7989,
+          "pipeline_tag": "image-to-image",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        },
+        {
           "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 2189,
-          "downloads": 4500767,
+          "likes": 2276,
+          "downloads": 4766974,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 3899,
-          "downloads": 30442817,
+          "likes": 4034,
+          "downloads": 31858394,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
-          "id": "ideogram-ai/Ideogram-4.6-dev",
-          "likes": 1120,
-          "downloads": 7358,
-          "pipeline_tag": "image-to-image",
-          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
-        },
-        {
           "id": "ACE-Music/ACE-Music-V1-Flash",
-          "likes": 749,
-          "downloads": 5367,
+          "likes": 879,
+          "downloads": 6745,
           "pipeline_tag": "text-to-audio",
           "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
         },
         {
           "id": "Nanbeige/Nanbeige4.3-3B",
-          "likes": 1520,
-          "downloads": 12974,
+          "likes": 1595,
+          "downloads": 14787,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
         },
         {
           "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-          "likes": 939,
-          "downloads": 352488,
+          "likes": 1044,
+          "downloads": 384341,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
         },
         {
-          "id": "CohereLabs/cohere-transcribe-2.0",
-          "likes": 1043,
-          "downloads": 29947,
-          "pipeline_tag": "automatic-speech-recognition",
-          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+          "id": "ukisai/Swift-Qwen4-35B-A3B",
+          "likes": 566,
+          "downloads": 4050,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
         }
       ],
-      "last_checked_at": "2026-12-15T05:50:42.400013",
-      "last_successful_fetch_at": "2026-12-15T05:50:42.400013"
+      "last_checked_at": "2026-12-16T01:43:38.794882",
+      "last_successful_fetch_at": "2026-12-16T01:43:38.794882"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2142,7 +2054,7 @@
           "index": 65.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 108,
+          "tokens_per_second": 109,
           "release_date": "2026-11-09",
           "rank": 1,
           "score": 65
@@ -2154,7 +2066,7 @@
           "index": 64.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 62,
+          "tokens_per_second": 61,
           "release_date": "2026-12-11",
           "rank": 2,
           "score": 64
@@ -2166,7 +2078,7 @@
           "index": 63.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 61,
+          "tokens_per_second": 60,
           "release_date": "2026-12-11",
           "rank": 3,
           "score": 63
@@ -2178,7 +2090,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 107,
+          "tokens_per_second": 108,
           "release_date": "2026-11-09",
           "rank": 4,
           "score": 62
@@ -2190,7 +2102,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 42,
+          "tokens_per_second": 50,
           "release_date": "2026-11-17",
           "rank": 4,
           "score": 62
@@ -2202,7 +2114,7 @@
           "index": 62.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 42,
+          "tokens_per_second": 49,
           "release_date": "2026-11-17",
           "rank": 4,
           "score": 62
@@ -2226,7 +2138,7 @@
           "index": 61.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 59,
+          "tokens_per_second": 60,
           "release_date": "2026-12-11",
           "rank": 8,
           "score": 61
@@ -2238,7 +2150,7 @@
           "index": 59.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 111,
+          "tokens_per_second": 113,
           "release_date": "2026-09-22",
           "rank": 9,
           "score": 59
@@ -2250,7 +2162,7 @@
           "index": 58.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 84,
+          "tokens_per_second": 81,
           "release_date": "2026-10-28",
           "rank": 10,
           "score": 58
@@ -2262,7 +2174,7 @@
           "index": 57.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 56,
+          "tokens_per_second": 58,
           "release_date": "2026-09-03",
           "rank": 11,
           "score": 57
@@ -2274,7 +2186,7 @@
           "index": 56.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 108,
+          "tokens_per_second": 109,
           "release_date": "2026-11-09",
           "rank": 12,
           "score": 56
@@ -2298,7 +2210,7 @@
           "index": 55.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 133,
+          "tokens_per_second": 132,
           "release_date": "2026-11-18",
           "rank": 14,
           "score": 55
@@ -2310,7 +2222,7 @@
           "index": 55.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 57,
+          "tokens_per_second": 59,
           "release_date": "2026-09-03",
           "rank": 14,
           "score": 55
@@ -2322,7 +2234,7 @@
           "index": 52.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 49,
+          "tokens_per_second": 51,
           "release_date": "2026-09-29",
           "rank": 16,
           "score": 52
@@ -2334,7 +2246,7 @@
           "index": 50.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 49,
+          "tokens_per_second": 50,
           "release_date": "2026-09-29",
           "rank": 17,
           "score": 50
@@ -2346,7 +2258,7 @@
           "index": 49.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 88,
+          "tokens_per_second": 89,
           "release_date": "2026-09-01",
           "rank": 18,
           "score": 49
@@ -2358,7 +2270,7 @@
           "index": 48.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 63,
+          "tokens_per_second": 67,
           "release_date": "2026-09-30",
           "rank": 19,
           "score": 48
@@ -2370,7 +2282,7 @@
           "index": 47.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 30,
+          "tokens_per_second": 32,
           "release_date": "2026-10-23",
           "rank": 20,
           "score": 47
@@ -2382,7 +2294,7 @@
           "index": 47.0,
           "prompt_per_m": 0.8,
           "completion_per_m": 3.1,
-          "tokens_per_second": 78,
+          "tokens_per_second": 81,
           "release_date": "2026-12-03",
           "rank": 20,
           "score": 47
@@ -2394,7 +2306,7 @@
           "index": 44.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 127,
+          "tokens_per_second": 128,
           "release_date": "2026-11-18",
           "rank": 22,
           "score": 44
@@ -2406,7 +2318,7 @@
           "index": 43.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 90,
+          "tokens_per_second": 92,
           "release_date": "2026-09-01",
           "rank": 23,
           "score": 43
@@ -2418,7 +2330,7 @@
           "index": 43.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 57,
+          "tokens_per_second": 56,
           "release_date": "2026-12-11",
           "rank": 23,
           "score": 43
@@ -2442,7 +2354,7 @@
           "index": 41.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 149,
+          "tokens_per_second": 150,
           "release_date": "2026-09-28",
           "rank": 26,
           "score": 41
@@ -2454,7 +2366,7 @@
           "index": 41.0,
           "prompt_per_m": 0.8,
           "completion_per_m": 3.1,
-          "tokens_per_second": 78,
+          "tokens_per_second": 77,
           "release_date": "2026-12-03",
           "rank": 26,
           "score": 41
@@ -2466,7 +2378,7 @@
           "index": 41.0,
           "prompt_per_m": 0.07,
           "completion_per_m": 0.35,
-          "tokens_per_second": 161,
+          "tokens_per_second": 157,
           "release_date": "2026-12-08",
           "rank": 26,
           "score": 41
@@ -2478,7 +2390,7 @@
           "index": 41.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 123,
+          "tokens_per_second": 126,
           "release_date": "2026-10-12",
           "rank": 26,
           "score": 41
@@ -2490,7 +2402,7 @@
           "index": 40.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 2.7,
-          "tokens_per_second": 130,
+          "tokens_per_second": 126,
           "release_date": "2026-11-30",
           "rank": 30,
           "score": 40
@@ -2502,7 +2414,7 @@
           "index": 39.0,
           "prompt_per_m": 10.0,
           "completion_per_m": 50.0,
-          "tokens_per_second": 89,
+          "tokens_per_second": 91,
           "release_date": "2026-09-01",
           "rank": 31,
           "score": 39
@@ -2526,7 +2438,7 @@
           "index": 35.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 108,
+          "tokens_per_second": 109,
           "release_date": "2026-09-22",
           "rank": 32,
           "score": 35
@@ -2538,7 +2450,7 @@
           "index": 35.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 102,
+          "tokens_per_second": 97,
           "release_date": "2026-09-21",
           "rank": 32,
           "score": 35
@@ -2562,7 +2474,7 @@
           "index": 33.0,
           "prompt_per_m": 0.075,
           "completion_per_m": 0.22,
-          "tokens_per_second": 110,
+          "tokens_per_second": 105,
           "release_date": "2026-12-05",
           "rank": 36,
           "score": 33
@@ -2574,7 +2486,7 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 142,
+          "tokens_per_second": 146,
           "release_date": "2026-09-28",
           "rank": 37,
           "score": 31
@@ -2598,7 +2510,7 @@
           "index": 31.0,
           "prompt_per_m": 1.4,
           "completion_per_m": 4.4,
-          "tokens_per_second": 91,
+          "tokens_per_second": 92,
           "release_date": "2026-12-02",
           "rank": 37,
           "score": 31
@@ -2610,7 +2522,7 @@
           "index": 31.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 99,
+          "tokens_per_second": 102,
           "release_date": "2026-09-21",
           "rank": 37,
           "score": 31
@@ -2622,7 +2534,7 @@
           "index": 30.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 234,
+          "tokens_per_second": 236,
           "release_date": "2026-10-07",
           "rank": 41,
           "score": 30
@@ -2634,7 +2546,7 @@
           "index": 30.0,
           "prompt_per_m": 0.75,
           "completion_per_m": 3.75,
-          "tokens_per_second": 120,
+          "tokens_per_second": 124,
           "release_date": "2026-09-02",
           "rank": 41,
           "score": 30
@@ -2646,7 +2558,7 @@
           "index": 30.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 5.0,
-          "tokens_per_second": 66,
+          "tokens_per_second": 63,
           "release_date": "2026-10-26",
           "rank": 41,
           "score": 30
@@ -2670,7 +2582,7 @@
           "index": 30.0,
           "prompt_per_m": 0.43,
           "completion_per_m": 0.87,
-          "tokens_per_second": 45,
+          "tokens_per_second": 46,
           "release_date": "2026-09-21",
           "rank": 41,
           "score": 30
@@ -2694,7 +2606,7 @@
           "index": 29.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 2.7,
-          "tokens_per_second": 74,
+          "tokens_per_second": 75,
           "release_date": "2026-09-18",
           "rank": 47,
           "score": 29
@@ -2706,7 +2618,7 @@
           "index": 28.0,
           "prompt_per_m": 0.15,
           "completion_per_m": 0.5,
-          "tokens_per_second": 62,
+          "tokens_per_second": 63,
           "release_date": "2026-08-26",
           "rank": 48,
           "score": 28
@@ -2718,7 +2630,7 @@
           "index": 28.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 153,
+          "tokens_per_second": 151,
           "release_date": "2026-09-22",
           "rank": 48,
           "score": 28
@@ -2736,11 +2648,11 @@
           "score": 28
         }
       ],
-      "fetched_at": "2026-12-15T05:50:41.643519",
+      "fetched_at": "2026-12-16T01:43:38.336567",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-15T05:50:42.400013",
-      "last_successful_fetch_at": "2026-12-15T05:50:42.400013"
+      "last_checked_at": "2026-12-16T01:43:38.794882",
+      "last_successful_fetch_at": "2026-12-16T01:43:38.794882"
     }
   }
 }
