@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:55:32.372183",
+  "generated_at": "2026-12-17T19:28:23.115707",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-17T14:55:32.372183",
-      "last_successful_fetch_at": "2026-12-17T14:55:32.372183"
+      "last_checked_at": "2026-12-17T19:28:23.115707",
+      "last_successful_fetch_at": "2026-12-17T19:28:23.115707"
     },
     "openrouter": {
       "status": "stale",
@@ -1606,6 +1606,24 @@
       ],
       "recent_models": [
         {
+          "id": "mistralai/mistral-5-flash",
+          "name": "Mistral: Mistral 5 Flash",
+          "prompt_per_m": 0.105,
+          "completion_per_m": 0.3,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797522689
+        },
+        {
+          "id": "mistralai/mistral-5-nano",
+          "name": "Mistral: Mistral 5 Nano",
+          "prompt_per_m": 0.0525,
+          "completion_per_m": 0.15,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797522689
+        },
+        {
           "id": "google/lyria-4",
           "name": "Google: Lyria 4",
           "prompt_per_m": 0.0,
@@ -1676,31 +1694,13 @@
           "context_length": 131072,
           "is_free": false,
           "created": 1796749366
-        },
-        {
-          "id": "meta/muse-ember-1.1",
-          "name": "Meta: Muse Ember 1.1",
-          "prompt_per_m": 0.07,
-          "completion_per_m": 0.35,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796741635
-        },
-        {
-          "id": "qwen/qwen4-35b-a3b",
-          "name": "Qwen: Qwen4 35B A3B",
-          "prompt_per_m": 0.02,
-          "completion_per_m": 0.15,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1796350868
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-17T14:55:32.372183",
+      "last_checked_at": "2026-12-17T19:28:23.115707",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-17T14:55:32.372183"
+      "catalog_refreshed_at": "2026-12-17T19:28:23.115707"
     },
     "github": {
       "status": "ok",
@@ -1709,7 +1709,7 @@
       "ai": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 23795,
+          "stars": 24917,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1737,7 +1737,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 4326,
+          "stars": 4600,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1767,7 +1767,7 @@
         },
         {
           "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 3694,
+          "stars": 3729,
           "language": "Python",
           "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
           "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -1786,7 +1786,7 @@
         },
         {
           "full_name": "lymvista/DeskDive",
-          "stars": 1934,
+          "stars": 2106,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -1814,7 +1814,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1271,
+          "stars": 1449,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1823,7 +1823,7 @@
         },
         {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1157,
+          "stars": 1159,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -1849,7 +1849,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1064,
+          "stars": 1071,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -1858,7 +1858,7 @@
         },
         {
           "full_name": "ShintoKosei/Opusetta",
-          "stars": 1052,
+          "stars": 1053,
           "language": "Kotlin",
           "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
           "url": "https://github.com/ShintoKosei/Opusetta",
@@ -1878,7 +1878,7 @@
         },
         {
           "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1029,
+          "stars": 1049,
           "language": "Python",
           "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
           "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
@@ -1901,7 +1901,7 @@
       "items": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 23795,
+          "stars": 24917,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1929,7 +1929,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 4326,
+          "stars": 4600,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1959,7 +1959,7 @@
         },
         {
           "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 3694,
+          "stars": 3729,
           "language": "Python",
           "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
           "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -1978,7 +1978,7 @@
         },
         {
           "full_name": "lymvista/DeskDive",
-          "stars": 1934,
+          "stars": 2106,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -2006,7 +2006,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1271,
+          "stars": 1449,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -2015,7 +2015,7 @@
         },
         {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1157,
+          "stars": 1159,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -2041,7 +2041,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1064,
+          "stars": 1071,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -2050,7 +2050,7 @@
         },
         {
           "full_name": "ShintoKosei/Opusetta",
-          "stars": 1052,
+          "stars": 1053,
           "language": "Kotlin",
           "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
           "url": "https://github.com/ShintoKosei/Opusetta",
@@ -2070,7 +2070,7 @@
         },
         {
           "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1029,
+          "stars": 1049,
           "language": "Python",
           "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
           "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
@@ -2089,8 +2089,8 @@
           ]
         }
       ],
-      "last_checked_at": "2026-12-17T14:55:32.372183",
-      "last_successful_fetch_at": "2026-12-17T14:55:32.372183"
+      "last_checked_at": "2026-12-17T19:28:23.115707",
+      "last_successful_fetch_at": "2026-12-17T19:28:23.115707"
     },
     "hackernews": {
       "status": "ok",
@@ -2144,85 +2144,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-17T14:55:32.372183",
-      "last_successful_fetch_at": "2026-12-17T14:55:32.372183"
+      "last_checked_at": "2026-12-17T19:28:23.115707",
+      "last_successful_fetch_at": "2026-12-17T19:28:23.115707"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 3461,
+          "likes": 3523,
           "downloads": 66827,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 10303,
+          "likes": 10352,
           "downloads": 378565,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
-          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 4134,
-          "downloads": 13846172,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
-        },
-        {
           "id": "ACE-Music/ACE-Music-V1-Flash",
-          "likes": 1038,
+          "likes": 1057,
           "downloads": 9008,
           "pipeline_tag": "text-to-audio",
           "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
         },
         {
+          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+          "likes": 4161,
+          "downloads": 13846172,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+        },
+        {
           "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 2408,
+          "likes": 2424,
           "downloads": 5480647,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 4193,
+          "likes": 4209,
           "downloads": 34959868,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
-          "id": "ideogram-ai/Ideogram-4.6-dev",
-          "likes": 1328,
-          "downloads": 9175,
-          "pipeline_tag": "image-to-image",
-          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
-        },
-        {
           "id": "ukisai/Swift-Qwen4-35B-A3B",
-          "likes": 643,
+          "likes": 650,
           "downloads": 5602,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
         },
         {
+          "id": "ideogram-ai/Ideogram-4.6-dev",
+          "likes": 1334,
+          "downloads": 9175,
+          "pipeline_tag": "image-to-image",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        },
+        {
           "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-          "likes": 1183,
+          "likes": 1204,
           "downloads": 431816,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
         },
         {
-          "id": "SteelmanLabs/Dexter-1-0.8B",
-          "likes": 590,
-          "downloads": 3645,
-          "pipeline_tag": "robotics",
-          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
+          "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "likes": 408,
+          "downloads": 0,
+          "pipeline_tag": "",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         }
       ],
-      "last_checked_at": "2026-12-17T14:55:32.372183",
-      "last_successful_fetch_at": "2026-12-17T14:55:32.372183"
+      "last_checked_at": "2026-12-17T19:28:23.115707",
+      "last_successful_fetch_at": "2026-12-17T19:28:23.115707"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2831,8 +2831,9 @@
       "fetched_at": "2026-12-17T14:55:31.561675",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-17T14:55:32.372183",
-      "last_successful_fetch_at": "2026-12-17T14:55:32.372183"
+      "last_checked_at": "2026-12-17T19:28:23.115707",
+      "last_successful_fetch_at": "2026-12-17T14:55:31.561675",
+      "cached": true
     }
   }
 }
