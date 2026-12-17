@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:30:33.505883",
+  "generated_at": "2026-12-17T01:58:45.517467",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-16T21:30:33.505883",
-      "last_successful_fetch_at": "2026-12-16T21:30:33.505883"
+      "last_checked_at": "2026-12-17T01:58:45.517467",
+      "last_successful_fetch_at": "2026-12-17T01:58:45.517467"
     },
     "openrouter": {
       "status": "stale",
@@ -1644,8 +1644,8 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-1214",
           "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "prompt_per_m": 0.035,
-          "completion_per_m": 0.22,
+          "prompt_per_m": 0.034,
+          "completion_per_m": 0.46,
           "context_length": 1048576,
           "is_free": false,
           "created": 1797250980
@@ -1698,18 +1698,18 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-16T21:30:33.505883",
+      "last_checked_at": "2026-12-17T01:58:45.517467",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-16T21:30:33.505883"
+      "catalog_refreshed_at": "2026-12-17T01:58:45.517467"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-09",
+      "since": "2026-12-10",
       "window_days": 7,
       "ai": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 17668,
+          "stars": 18874,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1718,74 +1718,26 @@
             "ai-agent",
             "claude",
             "computer-use",
+            "desktop-agent",
             "gemini",
+            "linux",
             "llm",
             "macos",
             "mcp",
             "open-source",
             "openai",
+            "screen-agent",
+            "skydive-alternative",
             "swift",
             "swiftui",
-            "voice-assistant"
-          ]
-        },
-        {
-          "full_name": "51bodila/all-uncensored-ai",
-          "stars": 7150,
-          "language": "Python",
-          "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-          "url": "https://github.com/51bodila/all-uncensored-ai",
-          "created_at": "2026-12-10T16:25:28Z",
-          "topics": [
-            "abliterated",
-            "cli",
-            "gguf",
-            "llm",
-            "local-ai",
-            "local-llm",
-            "offline-ai",
-            "ollama",
-            "privacy",
-            "python",
-            "self-hosted",
-            "uncensored",
-            "uncensored-ai"
-          ]
-        },
-        {
-          "full_name": "RitOnchain/awesome-free-ai-apis",
-          "stars": 3040,
-          "language": "Python",
-          "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
-          "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
-          "created_at": "2026-12-10T15:21:20Z",
-          "topics": [
-            "awesome-list",
-            "free-llm-api"
-          ]
-        },
-        {
-          "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 2914,
-          "language": "Python",
-          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-          "created_at": "2026-12-11T04:21:45Z",
-          "topics": [
-            "llama-cpp",
-            "local-ai",
-            "looped-transformer",
-            "mlx",
-            "music-generation",
-            "song-generation",
-            "text-to-audio",
-            "text-to-music",
-            "vllm"
+            "voice-assistant",
+            "voice-control",
+            "windows"
           ]
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 2631,
+          "stars": 3016,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1814,26 +1766,55 @@
           ]
         },
         {
-          "full_name": "future-agi/omega",
-          "stars": 1442,
-          "language": "TypeScript",
-          "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
-          "url": "https://github.com/future-agi/omega",
-          "created_at": "2026-12-10T07:24:56Z",
+          "full_name": "ACE-Music/ACE-Music-V1-Flash",
+          "stars": 2954,
+          "language": "Python",
+          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+          "created_at": "2026-12-11T04:21:45Z",
           "topics": [
-            "agent-framework",
-            "ai-agents",
-            "autonomous-agents",
+            "llama-cpp",
+            "local-ai",
+            "looped-transformer",
+            "mlx",
+            "music-generation",
+            "song-generation",
+            "text-to-audio",
+            "text-to-music",
+            "vllm"
+          ]
+        },
+        {
+          "full_name": "lymvista/DeskDive",
+          "stars": 1216,
+          "language": "Rust",
+          "description": "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+          "url": "https://github.com/lymvista/DeskDive",
+          "created_at": "2026-12-15T09:45:49Z",
+          "topics": [
+            "codex",
+            "computer-use",
+            "computer-use-agent",
+            "deepseek",
+            "desktop-agent",
+            "desktop-automation",
+            "gemini-live",
+            "gui-agent",
+            "linux",
+            "macos",
             "mcp",
-            "multi-agent",
-            "open-source",
-            "python",
-            "typescript"
+            "ollama",
+            "openai-skydive",
+            "rust",
+            "skydive",
+            "skydive-alternative",
+            "voice-control",
+            "windows"
           ]
         },
         {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1149,
+          "stars": 1153,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -1859,7 +1840,7 @@
         },
         {
           "full_name": "ShintoKosei/Opusetta",
-          "stars": 1027,
+          "stars": 1029,
           "language": "Kotlin",
           "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
           "url": "https://github.com/ShintoKosei/Opusetta",
@@ -1879,7 +1860,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1008,
+          "stars": 1015,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -1891,7 +1872,7 @@
       "items": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 17668,
+          "stars": 18874,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1900,74 +1881,26 @@
             "ai-agent",
             "claude",
             "computer-use",
+            "desktop-agent",
             "gemini",
+            "linux",
             "llm",
             "macos",
             "mcp",
             "open-source",
             "openai",
+            "screen-agent",
+            "skydive-alternative",
             "swift",
             "swiftui",
-            "voice-assistant"
-          ]
-        },
-        {
-          "full_name": "51bodila/all-uncensored-ai",
-          "stars": 7150,
-          "language": "Python",
-          "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-          "url": "https://github.com/51bodila/all-uncensored-ai",
-          "created_at": "2026-12-10T16:25:28Z",
-          "topics": [
-            "abliterated",
-            "cli",
-            "gguf",
-            "llm",
-            "local-ai",
-            "local-llm",
-            "offline-ai",
-            "ollama",
-            "privacy",
-            "python",
-            "self-hosted",
-            "uncensored",
-            "uncensored-ai"
-          ]
-        },
-        {
-          "full_name": "RitOnchain/awesome-free-ai-apis",
-          "stars": 3040,
-          "language": "Python",
-          "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
-          "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
-          "created_at": "2026-12-10T15:21:20Z",
-          "topics": [
-            "awesome-list",
-            "free-llm-api"
-          ]
-        },
-        {
-          "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 2914,
-          "language": "Python",
-          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-          "created_at": "2026-12-11T04:21:45Z",
-          "topics": [
-            "llama-cpp",
-            "local-ai",
-            "looped-transformer",
-            "mlx",
-            "music-generation",
-            "song-generation",
-            "text-to-audio",
-            "text-to-music",
-            "vllm"
+            "voice-assistant",
+            "voice-control",
+            "windows"
           ]
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 2631,
+          "stars": 3016,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1996,26 +1929,55 @@
           ]
         },
         {
-          "full_name": "future-agi/omega",
-          "stars": 1442,
-          "language": "TypeScript",
-          "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
-          "url": "https://github.com/future-agi/omega",
-          "created_at": "2026-12-10T07:24:56Z",
+          "full_name": "ACE-Music/ACE-Music-V1-Flash",
+          "stars": 2954,
+          "language": "Python",
+          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+          "created_at": "2026-12-11T04:21:45Z",
           "topics": [
-            "agent-framework",
-            "ai-agents",
-            "autonomous-agents",
+            "llama-cpp",
+            "local-ai",
+            "looped-transformer",
+            "mlx",
+            "music-generation",
+            "song-generation",
+            "text-to-audio",
+            "text-to-music",
+            "vllm"
+          ]
+        },
+        {
+          "full_name": "lymvista/DeskDive",
+          "stars": 1216,
+          "language": "Rust",
+          "description": "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+          "url": "https://github.com/lymvista/DeskDive",
+          "created_at": "2026-12-15T09:45:49Z",
+          "topics": [
+            "codex",
+            "computer-use",
+            "computer-use-agent",
+            "deepseek",
+            "desktop-agent",
+            "desktop-automation",
+            "gemini-live",
+            "gui-agent",
+            "linux",
+            "macos",
             "mcp",
-            "multi-agent",
-            "open-source",
-            "python",
-            "typescript"
+            "ollama",
+            "openai-skydive",
+            "rust",
+            "skydive",
+            "skydive-alternative",
+            "voice-control",
+            "windows"
           ]
         },
         {
           "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1149,
+          "stars": 1153,
           "language": "Python",
           "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
           "url": "https://github.com/51bodila/awesome-chatgpt-trading",
@@ -2041,7 +2003,7 @@
         },
         {
           "full_name": "ShintoKosei/Opusetta",
-          "stars": 1027,
+          "stars": 1029,
           "language": "Kotlin",
           "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
           "url": "https://github.com/ShintoKosei/Opusetta",
@@ -2061,7 +2023,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1008,
+          "stars": 1015,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -2069,8 +2031,8 @@
           "topics": []
         }
       ],
-      "last_checked_at": "2026-12-16T21:30:33.505883",
-      "last_successful_fetch_at": "2026-12-16T21:30:33.505883"
+      "last_checked_at": "2026-12-17T01:58:45.517467",
+      "last_successful_fetch_at": "2026-12-17T01:58:45.517467"
     },
     "hackernews": {
       "status": "ok",
@@ -2124,85 +2086,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-16T21:30:33.505883",
-      "last_successful_fetch_at": "2026-12-16T21:30:33.505883"
+      "last_checked_at": "2026-12-17T01:58:45.517467",
+      "last_successful_fetch_at": "2026-12-17T01:58:45.517467"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 3207,
+          "likes": 3291,
           "downloads": 44508,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 10138,
+          "likes": 10182,
           "downloads": 355962,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 3999,
+          "likes": 4047,
           "downloads": 13017502,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         },
         {
           "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 2350,
+          "likes": 2370,
           "downloads": 5044120,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
         },
         {
-          "id": "ideogram-ai/Ideogram-4.6-dev",
-          "likes": 1288,
-          "downloads": 8624,
-          "pipeline_tag": "image-to-image",
-          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
-        },
-        {
           "id": "ACE-Music/ACE-Music-V1-Flash",
-          "likes": 953,
+          "likes": 988,
           "downloads": 7849,
           "pipeline_tag": "text-to-audio",
           "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
         },
         {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 4117,
+          "likes": 4149,
           "downloads": 33426285,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
+          "id": "ideogram-ai/Ideogram-4.6-dev",
+          "likes": 1312,
+          "downloads": 8624,
+          "pipeline_tag": "image-to-image",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        },
+        {
           "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-          "likes": 1119,
+          "likes": 1147,
           "downloads": 409761,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
         },
         {
           "id": "ukisai/Swift-Qwen4-35B-A3B",
-          "likes": 611,
+          "likes": 635,
           "downloads": 4901,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
         },
         {
           "id": "Nanbeige/Nanbeige4.3-3B",
-          "likes": 1635,
+          "likes": 1661,
           "downloads": 16770,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
         }
       ],
-      "last_checked_at": "2026-12-16T21:30:33.505883",
-      "last_successful_fetch_at": "2026-12-16T21:30:33.505883"
+      "last_checked_at": "2026-12-17T01:58:45.517467",
+      "last_successful_fetch_at": "2026-12-17T01:58:45.517467"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2811,8 +2773,9 @@
       "fetched_at": "2026-12-16T21:30:32.936965",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-16T21:30:33.505883",
-      "last_successful_fetch_at": "2026-12-16T21:30:33.505883"
+      "last_checked_at": "2026-12-17T01:58:45.517467",
+      "last_successful_fetch_at": "2026-12-16T21:30:32.936965",
+      "cached": true
     }
   }
 }
