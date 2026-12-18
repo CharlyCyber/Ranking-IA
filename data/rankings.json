@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:33:12.141783",
+  "generated_at": "2026-12-18T20:53:17.519940",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1370,8 +1370,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-18T16:33:12.141783",
-      "last_successful_fetch_at": "2026-12-18T16:33:12.141783"
+      "last_checked_at": "2026-12-18T20:53:17.519940",
+      "last_successful_fetch_at": "2026-12-18T20:53:17.519940"
     },
     "openrouter": {
       "status": "stale",
@@ -1605,6 +1605,33 @@
       ],
       "recent_models": [
         {
+          "id": "~google/gemini-helium-latest",
+          "name": "Google: Gemini Helium Latest",
+          "prompt_per_m": 1.5,
+          "completion_per_m": 7.5,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797612338
+        },
+        {
+          "id": "google/gemini-helium",
+          "name": "Google: Gemini Helium",
+          "prompt_per_m": 1.5,
+          "completion_per_m": 7.5,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797612338
+        },
+        {
+          "id": "google/gemini-helium:batch",
+          "name": "Google: Gemini Helium (batch)",
+          "prompt_per_m": 0.75,
+          "completion_per_m": 3.75,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797612338
+        },
+        {
           "id": "mistralai/mistral-5-flash",
           "name": "Mistral: Mistral 5 Flash",
           "prompt_per_m": 0.084,
@@ -1621,6 +1648,15 @@
           "context_length": 1048576,
           "is_free": false,
           "created": 1797522689
+        },
+        {
+          "id": "nex-agi/nex-ic",
+          "name": "Nex AGI: Nex-IC",
+          "prompt_per_m": 0.6,
+          "completion_per_m": 2.4,
+          "context_length": 262144,
+          "is_free": false,
+          "created": 1797504610
         },
         {
           "id": "google/lyria-4",
@@ -1652,54 +1688,18 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-1214",
           "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "prompt_per_m": 0.15,
+          "prompt_per_m": 0.034,
           "completion_per_m": 0.6,
           "context_length": 1048576,
           "is_free": false,
           "created": 1797250980
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-          "prompt_per_m": 0.05,
-          "completion_per_m": 0.15,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1797250980
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1214:tee",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
-          "prompt_per_m": 0.6,
-          "completion_per_m": 1.45,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1797250980
-        },
-        {
-          "id": "openai/gpt-6.3-astra",
-          "name": "OpenAI: GPT-6.3 Astra",
-          "prompt_per_m": 8.0,
-          "completion_per_m": 40.0,
-          "context_length": 1050000,
-          "is_free": false,
-          "created": 1796996550
-        },
-        {
-          "id": "openai/gpt-6.3-astra:batch",
-          "name": "OpenAI: GPT-6.3 Astra (batch)",
-          "prompt_per_m": 4.0,
-          "completion_per_m": 20.0,
-          "context_length": 1050000,
-          "is_free": false,
-          "created": 1796996550
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-18T16:33:12.141783",
+      "last_checked_at": "2026-12-18T20:53:17.519940",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-18T16:33:12.141783"
+      "catalog_refreshed_at": "2026-12-18T20:53:17.519940"
     },
     "github": {
       "status": "ok",
@@ -1708,7 +1708,7 @@
       "ai": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 29522,
+          "stars": 30204,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1736,7 +1736,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 5495,
+          "stars": 5607,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1766,7 +1766,7 @@
         },
         {
           "full_name": "lymvista/DeskDive",
-          "stars": 2986,
+          "stars": 3177,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -1794,7 +1794,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1981,
+          "stars": 2017,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1803,7 +1803,7 @@
         },
         {
           "full_name": "nexu-io/opentv",
-          "stars": 1400,
+          "stars": 1444,
           "language": "TypeScript",
           "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, Sh",
           "url": "https://github.com/nexu-io/opentv",
@@ -1833,7 +1833,7 @@
         },
         {
           "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1159,
+          "stars": 1177,
           "language": "Python",
           "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
           "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
@@ -1853,7 +1853,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1115,
+          "stars": 1118,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -1865,7 +1865,7 @@
       "items": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 29522,
+          "stars": 30204,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1893,7 +1893,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 5495,
+          "stars": 5607,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1923,7 +1923,7 @@
         },
         {
           "full_name": "lymvista/DeskDive",
-          "stars": 2986,
+          "stars": 3177,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -1951,7 +1951,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1981,
+          "stars": 2017,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1960,7 +1960,7 @@
         },
         {
           "full_name": "nexu-io/opentv",
-          "stars": 1400,
+          "stars": 1444,
           "language": "TypeScript",
           "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, Sh",
           "url": "https://github.com/nexu-io/opentv",
@@ -1990,7 +1990,7 @@
         },
         {
           "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1159,
+          "stars": 1177,
           "language": "Python",
           "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
           "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
@@ -2010,7 +2010,7 @@
         },
         {
           "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1115,
+          "stars": 1118,
           "language": "Python",
           "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
           "url": "https://github.com/zhenbai123/GPT-code-video-skills",
@@ -2018,8 +2018,8 @@
           "topics": []
         }
       ],
-      "last_checked_at": "2026-12-18T16:33:12.141783",
-      "last_successful_fetch_at": "2026-12-18T16:33:12.141783"
+      "last_checked_at": "2026-12-18T20:53:17.519940",
+      "last_successful_fetch_at": "2026-12-18T20:53:17.519940"
     },
     "hackernews": {
       "status": "ok",
@@ -2073,85 +2073,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-18T16:33:12.141783",
-      "last_successful_fetch_at": "2026-12-18T16:33:12.141783"
+      "last_checked_at": "2026-12-18T20:53:17.519940",
+      "last_successful_fetch_at": "2026-12-18T20:53:17.519940"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 3727,
+          "likes": 3769,
           "downloads": 90338,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
-          "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 10489,
-          "downloads": 403520,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
-        },
-        {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 1306,
+          "likes": 1390,
           "downloads": 6081,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
+          "id": "Qwen/Qwen4-35B-A3B",
+          "likes": 10538,
+          "downloads": 403520,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
           "id": "ACE-Music/ACE-Music-V1-Flash",
-          "likes": 1102,
+          "likes": 1121,
           "downloads": 9944,
           "pipeline_tag": "text-to-audio",
           "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
         },
         {
           "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 4204,
+          "likes": 4228,
           "downloads": 14535156,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         },
         {
-          "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 2454,
-          "downloads": 5775642,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
-        },
-        {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 4265,
+          "likes": 4293,
           "downloads": 36286946,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
-          "id": "ukisai/Swift-Qwen4-35B-A3B",
-          "likes": 678,
-          "downloads": 6181,
+          "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "likes": 2469,
+          "downloads": 5775642,
           "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
         },
         {
           "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "likes": 470,
+          "likes": 506,
           "downloads": 1840,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
         },
         {
+          "id": "ukisai/Swift-Qwen4-35B-A3B",
+          "likes": 691,
+          "downloads": 6181,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+        },
+        {
           "id": "LoyalAI/loyal-6gb",
-          "likes": 462,
+          "likes": 475,
           "downloads": 147378,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/LoyalAI/loyal-6gb"
         }
       ],
-      "last_checked_at": "2026-12-18T16:33:12.141783",
-      "last_successful_fetch_at": "2026-12-18T16:33:12.141783"
+      "last_checked_at": "2026-12-18T20:53:17.519940",
+      "last_successful_fetch_at": "2026-12-18T20:53:17.519940"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2640,8 +2640,9 @@
       "fetched_at": "2026-12-18T16:33:11.588074",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-18T16:33:12.141783",
-      "last_successful_fetch_at": "2026-12-18T16:33:12.141783"
+      "last_checked_at": "2026-12-18T20:53:17.519940",
+      "last_successful_fetch_at": "2026-12-18T16:33:11.588074",
+      "cached": true
     }
   }
 }
