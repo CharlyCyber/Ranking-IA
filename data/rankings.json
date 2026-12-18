@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:15:24.493412",
+  "generated_at": "2026-12-18T03:02:54.046389",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1371,8 +1371,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-17T23:15:24.493412",
-      "last_successful_fetch_at": "2026-12-17T23:15:24.493412"
+      "last_checked_at": "2026-12-18T03:02:54.046389",
+      "last_successful_fetch_at": "2026-12-18T03:02:54.046389"
     },
     "openrouter": {
       "status": "stale",
@@ -1669,6 +1669,15 @@
           "created": 1797250980
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+          "prompt_per_m": 0.6,
+          "completion_per_m": 1.45,
+          "context_length": 1048576,
+          "is_free": false,
+          "created": 1797250980
+        },
+        {
           "id": "openai/gpt-6.3-astra",
           "name": "OpenAI: GPT-6.3 Astra",
           "prompt_per_m": 8.0,
@@ -1685,31 +1694,22 @@
           "context_length": 1050000,
           "is_free": false,
           "created": 1796996550
-        },
-        {
-          "id": "google/gemini-nano-banana-3",
-          "name": "Google: Nano Banana 3",
-          "prompt_per_m": 1.5,
-          "completion_per_m": 7.5,
-          "context_length": 131072,
-          "is_free": false,
-          "created": 1796749366
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-17T23:15:24.493412",
+      "last_checked_at": "2026-12-18T03:02:54.046389",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-17T23:15:24.493412"
+      "catalog_refreshed_at": "2026-12-18T03:02:54.046389"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-10",
+      "since": "2026-12-11",
       "window_days": 7,
       "ai": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 25600,
+          "stars": 26445,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1737,7 +1737,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 4747,
+          "stars": 4925,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1766,27 +1766,8 @@
           ]
         },
         {
-          "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 3749,
-          "language": "Python",
-          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-          "created_at": "2026-12-11T04:21:45Z",
-          "topics": [
-            "llama-cpp",
-            "local-ai",
-            "looped-transformer",
-            "mlx",
-            "music-generation",
-            "song-generation",
-            "text-to-audio",
-            "text-to-music",
-            "vllm"
-          ]
-        },
-        {
           "full_name": "lymvista/DeskDive",
-          "stars": 2219,
+          "stars": 2357,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -1814,7 +1795,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1484,
+          "stars": 1638,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1822,83 +1803,8 @@
           "topics": []
         },
         {
-          "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1161,
-          "language": "Python",
-          "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
-          "url": "https://github.com/51bodila/awesome-chatgpt-trading",
-          "created_at": "2026-12-11T21:31:11Z",
-          "topics": [
-            "ai-trading",
-            "algorithmic-trading",
-            "alpaca",
-            "backtesting",
-            "chatgpt",
-            "codex",
-            "learn-trading",
-            "llm",
-            "multi-agent",
-            "openai",
-            "paper-trading",
-            "python",
-            "quant-trading",
-            "quantitative-finance",
-            "trading-agents",
-            "trading-bot"
-          ]
-        },
-        {
-          "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1073,
-          "language": "Python",
-          "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
-          "url": "https://github.com/zhenbai123/GPT-code-video-skills",
-          "created_at": "2026-12-12T08:03:30Z",
-          "topics": []
-        },
-        {
-          "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1059,
-          "language": "Python",
-          "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
-          "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
-          "created_at": "2026-12-13T03:00:55Z",
-          "topics": [
-            "agent-skill",
-            "cc0",
-            "gamedev",
-            "godot",
-            "indie-game",
-            "isometric",
-            "nano-banana-3",
-            "pixel-art",
-            "sprite-sheet",
-            "top-down"
-          ]
-        },
-        {
-          "full_name": "ShintoKosei/Opusetta",
-          "stars": 1054,
-          "language": "Kotlin",
-          "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
-          "url": "https://github.com/ShintoKosei/Opusetta",
-          "created_at": "2026-12-11T22:53:47Z",
-          "topics": [
-            "android",
-            "claude",
-            "jetpack-compose",
-            "kotlin",
-            "libxposed",
-            "lsposed",
-            "miuix",
-            "privacy",
-            "region-spoofing",
-            "xposed"
-          ]
-        },
-        {
           "full_name": "nexu-io/opentv",
-          "stars": 1013,
+          "stars": 1111,
           "language": "TypeScript",
           "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, Sh",
           "url": "https://github.com/nexu-io/opentv",
@@ -1924,6 +1830,35 @@
             "reelshort",
             "short-drama",
             "video-generation"
+          ]
+        },
+        {
+          "full_name": "zhenbai123/GPT-code-video-skills",
+          "stars": 1084,
+          "language": "Python",
+          "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
+          "url": "https://github.com/zhenbai123/GPT-code-video-skills",
+          "created_at": "2026-12-12T08:03:30Z",
+          "topics": []
+        },
+        {
+          "full_name": "cayden970207/nb3-pixel-character-craft",
+          "stars": 1076,
+          "language": "Python",
+          "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
+          "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+          "created_at": "2026-12-13T03:00:55Z",
+          "topics": [
+            "agent-skill",
+            "cc0",
+            "gamedev",
+            "godot",
+            "indie-game",
+            "isometric",
+            "nano-banana-3",
+            "pixel-art",
+            "sprite-sheet",
+            "top-down"
           ]
         }
       ],
@@ -1931,7 +1866,7 @@
       "items": [
         {
           "full_name": "walidboulanouar/freefall",
-          "stars": 25600,
+          "stars": 26445,
           "language": "Python",
           "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -1959,7 +1894,7 @@
         },
         {
           "full_name": "saadkamal/opensky",
-          "stars": 4747,
+          "stars": 4925,
           "language": "JavaScript",
           "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
           "url": "https://github.com/saadkamal/opensky",
@@ -1988,27 +1923,8 @@
           ]
         },
         {
-          "full_name": "ACE-Music/ACE-Music-V1-Flash",
-          "stars": 3749,
-          "language": "Python",
-          "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-          "created_at": "2026-12-11T04:21:45Z",
-          "topics": [
-            "llama-cpp",
-            "local-ai",
-            "looped-transformer",
-            "mlx",
-            "music-generation",
-            "song-generation",
-            "text-to-audio",
-            "text-to-music",
-            "vllm"
-          ]
-        },
-        {
           "full_name": "lymvista/DeskDive",
-          "stars": 2219,
+          "stars": 2357,
           "language": "Rust",
           "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
@@ -2036,7 +1952,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 1484,
+          "stars": 1638,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -2044,83 +1960,8 @@
           "topics": []
         },
         {
-          "full_name": "51bodila/awesome-chatgpt-trading",
-          "stars": 1161,
-          "language": "Python",
-          "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex",
-          "url": "https://github.com/51bodila/awesome-chatgpt-trading",
-          "created_at": "2026-12-11T21:31:11Z",
-          "topics": [
-            "ai-trading",
-            "algorithmic-trading",
-            "alpaca",
-            "backtesting",
-            "chatgpt",
-            "codex",
-            "learn-trading",
-            "llm",
-            "multi-agent",
-            "openai",
-            "paper-trading",
-            "python",
-            "quant-trading",
-            "quantitative-finance",
-            "trading-agents",
-            "trading-bot"
-          ]
-        },
-        {
-          "full_name": "zhenbai123/GPT-code-video-skills",
-          "stars": 1073,
-          "language": "Python",
-          "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
-          "url": "https://github.com/zhenbai123/GPT-code-video-skills",
-          "created_at": "2026-12-12T08:03:30Z",
-          "topics": []
-        },
-        {
-          "full_name": "cayden970207/nb3-pixel-character-craft",
-          "stars": 1059,
-          "language": "Python",
-          "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
-          "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
-          "created_at": "2026-12-13T03:00:55Z",
-          "topics": [
-            "agent-skill",
-            "cc0",
-            "gamedev",
-            "godot",
-            "indie-game",
-            "isometric",
-            "nano-banana-3",
-            "pixel-art",
-            "sprite-sheet",
-            "top-down"
-          ]
-        },
-        {
-          "full_name": "ShintoKosei/Opusetta",
-          "stars": 1054,
-          "language": "Kotlin",
-          "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
-          "url": "https://github.com/ShintoKosei/Opusetta",
-          "created_at": "2026-12-11T22:53:47Z",
-          "topics": [
-            "android",
-            "claude",
-            "jetpack-compose",
-            "kotlin",
-            "libxposed",
-            "lsposed",
-            "miuix",
-            "privacy",
-            "region-spoofing",
-            "xposed"
-          ]
-        },
-        {
           "full_name": "nexu-io/opentv",
-          "stars": 1013,
+          "stars": 1111,
           "language": "TypeScript",
           "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, Sh",
           "url": "https://github.com/nexu-io/opentv",
@@ -2147,10 +1988,39 @@
             "short-drama",
             "video-generation"
           ]
+        },
+        {
+          "full_name": "zhenbai123/GPT-code-video-skills",
+          "stars": 1084,
+          "language": "Python",
+          "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
+          "url": "https://github.com/zhenbai123/GPT-code-video-skills",
+          "created_at": "2026-12-12T08:03:30Z",
+          "topics": []
+        },
+        {
+          "full_name": "cayden970207/nb3-pixel-character-craft",
+          "stars": 1076,
+          "language": "Python",
+          "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
+          "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+          "created_at": "2026-12-13T03:00:55Z",
+          "topics": [
+            "agent-skill",
+            "cc0",
+            "gamedev",
+            "godot",
+            "indie-game",
+            "isometric",
+            "nano-banana-3",
+            "pixel-art",
+            "sprite-sheet",
+            "top-down"
+          ]
         }
       ],
-      "last_checked_at": "2026-12-17T23:15:24.493412",
-      "last_successful_fetch_at": "2026-12-17T23:15:24.493412"
+      "last_checked_at": "2026-12-18T03:02:54.046389",
+      "last_successful_fetch_at": "2026-12-18T03:02:54.046389"
     },
     "hackernews": {
       "status": "ok",
@@ -2204,85 +2074,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-17T23:15:24.493412",
-      "last_successful_fetch_at": "2026-12-17T23:15:24.493412"
+      "last_checked_at": "2026-12-18T03:02:54.046389",
+      "last_successful_fetch_at": "2026-12-18T03:02:54.046389"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 3574,
+          "likes": 3624,
           "downloads": 66827,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 10411,
+          "likes": 10455,
           "downloads": 378565,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
-          "id": "ACE-Music/ACE-Music-V1-Flash",
-          "likes": 1076,
-          "downloads": 9008,
-          "pipeline_tag": "text-to-audio",
-          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
-        },
-        {
-          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 4198,
-          "downloads": 13846172,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
-        },
-        {
-          "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "likes": 2452,
-          "downloads": 5480647,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
-        },
-        {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 702,
+          "likes": 870,
           "downloads": 0,
           "pipeline_tag": "",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
+          "id": "ACE-Music/ACE-Music-V1-Flash",
+          "likes": 1096,
+          "downloads": 9008,
+          "pipeline_tag": "text-to-audio",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+        },
+        {
+          "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "likes": 2471,
+          "downloads": 5480647,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+        },
+        {
+          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+          "likes": 4223,
+          "downloads": 13846172,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+        },
+        {
           "id": "unsloth/Qwen4-35B-A3B-GGUF",
-          "likes": 4257,
+          "likes": 4285,
           "downloads": 34959868,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
         },
         {
           "id": "ukisai/Swift-Qwen4-35B-A3B",
-          "likes": 676,
+          "likes": 696,
           "downloads": 5602,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
         },
         {
           "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-          "likes": 1239,
+          "likes": 1258,
           "downloads": 431816,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
         },
         {
           "id": "ideogram-ai/Ideogram-4.6-dev",
-          "likes": 1351,
+          "likes": 1362,
           "downloads": 9175,
           "pipeline_tag": "image-to-image",
           "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
         }
       ],
-      "last_checked_at": "2026-12-17T23:15:24.493412",
-      "last_successful_fetch_at": "2026-12-17T23:15:24.493412"
+      "last_checked_at": "2026-12-18T03:02:54.046389",
+      "last_successful_fetch_at": "2026-12-18T03:02:54.046389"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2891,8 +2761,9 @@
       "fetched_at": "2026-12-17T23:15:23.876141",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-17T23:15:24.493412",
-      "last_successful_fetch_at": "2026-12-17T23:15:24.493412"
+      "last_checked_at": "2026-12-18T03:02:54.046389",
+      "last_successful_fetch_at": "2026-12-17T23:15:23.876141",
+      "cached": true
     }
   }
 }
