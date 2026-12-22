@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:17:47.010978",
+  "generated_at": "2026-12-22T19:45:19.420977",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1370,8 +1370,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-22T12:17:47.010978",
-      "last_successful_fetch_at": "2026-12-22T12:17:47.010978"
+      "last_checked_at": "2026-12-22T19:45:19.420977",
+      "last_successful_fetch_at": "2026-12-22T19:45:19.420977"
     },
     "openrouter": {
       "status": "stale",
@@ -1623,10 +1623,28 @@
           "created": 1797877359
         },
         {
+          "id": "anthropic/claude-opus-5.6:batch",
+          "name": "Anthropic: Claude Opus 5.6 (batch)",
+          "prompt_per_m": 2.0,
+          "completion_per_m": 10.0,
+          "context_length": 1000000,
+          "is_free": false,
+          "created": 1797877359
+        },
+        {
           "id": "anthropic/claude-sonnet-5.6",
           "name": "Anthropic: Claude Sonnet 5.6",
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
+          "context_length": 1000000,
+          "is_free": false,
+          "created": 1797877358
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.6:batch",
+          "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+          "prompt_per_m": 1.0,
+          "completion_per_m": 5.0,
           "context_length": 1000000,
           "is_free": false,
           "created": 1797877358
@@ -1675,31 +1693,13 @@
           "context_length": 1048576,
           "is_free": false,
           "created": 1797612338
-        },
-        {
-          "id": "google/gemini-helium",
-          "name": "Google: Gemini Helium",
-          "prompt_per_m": 1.5,
-          "completion_per_m": 7.5,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1797612338
-        },
-        {
-          "id": "google/gemini-helium:batch",
-          "name": "Google: Gemini Helium (batch)",
-          "prompt_per_m": 0.75,
-          "completion_per_m": 3.75,
-          "context_length": 1048576,
-          "is_free": false,
-          "created": 1797612338
         }
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-22T12:17:47.010978",
+      "last_checked_at": "2026-12-22T19:45:19.420977",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-22T12:17:47.010978"
+      "catalog_refreshed_at": "2026-12-22T19:45:19.420977"
     },
     "github": {
       "status": "ok",
@@ -1708,7 +1708,7 @@
       "ai": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 21099,
+          "stars": 21725,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1717,9 +1717,9 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 2939,
+          "stars": 3013,
           "language": "Python",
-          "description": "3D modeling, animation and photoreal rendering for AI agents. 189x faster than Blender on average across 31 benchmark parts. One 1.22 MB file, no dependencies.",
+          "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
           "created_at": "2026-12-18T20:56:48Z",
           "topics": [
@@ -1737,7 +1737,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 2579,
+          "stars": 2619,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1746,7 +1746,7 @@
         },
         {
           "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2229,
+          "stars": 2233,
           "language": "Python",
           "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
@@ -1776,7 +1776,7 @@
         },
         {
           "full_name": "TiElixir/blender-anything",
-          "stars": 1918,
+          "stars": 1957,
           "language": "Python",
           "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
           "url": "https://github.com/TiElixir/blender-anything",
@@ -1792,7 +1792,7 @@
         },
         {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1706,
+          "stars": 1728,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -1812,7 +1812,7 @@
         },
         {
           "full_name": "51bodila/101-percent-of-astra-6.3",
-          "stars": 1528,
+          "stars": 1537,
           "language": "PowerShell",
           "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
           "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
@@ -1821,7 +1821,7 @@
         },
         {
           "full_name": "stefaniaeth2/uncensored-ai-photo-video-generator",
-          "stars": 1448,
+          "stars": 1446,
           "language": "",
           "description": "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily here: https://aicompaniondesk.com",
           "url": "https://github.com/stefaniaeth2/uncensored-ai-photo-video-generator",
@@ -1838,7 +1838,7 @@
         },
         {
           "full_name": "yushu-ing/MacOverseas",
-          "stars": 1355,
+          "stars": 1362,
           "language": "Swift",
           "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)",
           "url": "https://github.com/yushu-ing/MacOverseas",
@@ -1867,33 +1867,17 @@
           ]
         },
         {
-          "full_name": "web-casa/divemakeup",
-          "stars": 1332,
-          "language": "Go",
-          "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-          "url": "https://github.com/web-casa/divemakeup",
-          "created_at": "2026-12-17T04:27:51Z",
+          "full_name": "RitOnchain/opentick",
+          "stars": 1345,
+          "language": "HTML",
+          "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
+          "url": "https://github.com/RitOnchain/opentick",
+          "created_at": "2026-12-19T18:23:00Z",
           "topics": [
-            "ai-agent",
-            "byok",
-            "computer-use",
-            "computer-use-agent",
-            "desktop-agent",
-            "desktop-automation",
-            "gemini-live",
-            "linux",
-            "macos",
-            "mcp",
-            "mcp-server",
-            "mygo",
-            "ollama",
-            "openai-skydive",
-            "realtime-ai",
-            "skydive",
-            "skydive-alternative",
-            "voice-assistant",
-            "voice-control",
-            "windows"
+            "anthropic",
+            "rattle",
+            "self-hosted",
+            "tradingview-alternative"
           ]
         }
       ],
@@ -1901,7 +1885,7 @@
       "items": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 21099,
+          "stars": 21725,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1910,9 +1894,9 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 2939,
+          "stars": 3013,
           "language": "Python",
-          "description": "3D modeling, animation and photoreal rendering for AI agents. 189x faster than Blender on average across 31 benchmark parts. One 1.22 MB file, no dependencies.",
+          "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
           "created_at": "2026-12-18T20:56:48Z",
           "topics": [
@@ -1930,7 +1914,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 2579,
+          "stars": 2619,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1939,7 +1923,7 @@
         },
         {
           "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2229,
+          "stars": 2233,
           "language": "Python",
           "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
@@ -1969,7 +1953,7 @@
         },
         {
           "full_name": "TiElixir/blender-anything",
-          "stars": 1918,
+          "stars": 1957,
           "language": "Python",
           "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
           "url": "https://github.com/TiElixir/blender-anything",
@@ -1985,7 +1969,7 @@
         },
         {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1706,
+          "stars": 1728,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -2005,7 +1989,7 @@
         },
         {
           "full_name": "51bodila/101-percent-of-astra-6.3",
-          "stars": 1528,
+          "stars": 1537,
           "language": "PowerShell",
           "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
           "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
@@ -2014,7 +1998,7 @@
         },
         {
           "full_name": "stefaniaeth2/uncensored-ai-photo-video-generator",
-          "stars": 1448,
+          "stars": 1446,
           "language": "",
           "description": "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily here: https://aicompaniondesk.com",
           "url": "https://github.com/stefaniaeth2/uncensored-ai-photo-video-generator",
@@ -2031,7 +2015,7 @@
         },
         {
           "full_name": "yushu-ing/MacOverseas",
-          "stars": 1355,
+          "stars": 1362,
           "language": "Swift",
           "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)",
           "url": "https://github.com/yushu-ing/MacOverseas",
@@ -2060,38 +2044,8 @@
           ]
         },
         {
-          "full_name": "web-casa/divemakeup",
-          "stars": 1332,
-          "language": "Go",
-          "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-          "url": "https://github.com/web-casa/divemakeup",
-          "created_at": "2026-12-17T04:27:51Z",
-          "topics": [
-            "ai-agent",
-            "byok",
-            "computer-use",
-            "computer-use-agent",
-            "desktop-agent",
-            "desktop-automation",
-            "gemini-live",
-            "linux",
-            "macos",
-            "mcp",
-            "mcp-server",
-            "mygo",
-            "ollama",
-            "openai-skydive",
-            "realtime-ai",
-            "skydive",
-            "skydive-alternative",
-            "voice-assistant",
-            "voice-control",
-            "windows"
-          ]
-        },
-        {
           "full_name": "RitOnchain/opentick",
-          "stars": 1308,
+          "stars": 1345,
           "language": "HTML",
           "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
           "url": "https://github.com/RitOnchain/opentick",
@@ -2104,8 +2058,38 @@
           ]
         },
         {
+          "full_name": "web-casa/divemakeup",
+          "stars": 1333,
+          "language": "Go",
+          "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+          "url": "https://github.com/web-casa/divemakeup",
+          "created_at": "2026-12-17T04:27:51Z",
+          "topics": [
+            "ai-agent",
+            "byok",
+            "computer-use",
+            "computer-use-agent",
+            "desktop-agent",
+            "desktop-automation",
+            "gemini-live",
+            "linux",
+            "macos",
+            "mcp",
+            "mcp-server",
+            "mygo",
+            "ollama",
+            "openai-skydive",
+            "realtime-ai",
+            "skydive",
+            "skydive-alternative",
+            "voice-assistant",
+            "voice-control",
+            "windows"
+          ]
+        },
+        {
           "full_name": "erlansandi76/AI-Futa-Manhwa-Generator",
-          "stars": 1300,
+          "stars": 1301,
           "language": "Python",
           "description": "Uncensored AI futa & manhwa character generator: trans and futa-style adult characters in anime or webtoon style, with chat, pictures and short videos. 18+ only. Try it: https://dchai.in/g/github.com/tn",
           "url": "https://github.com/erlansandi76/AI-Futa-Manhwa-Generator",
@@ -2135,7 +2119,7 @@
         },
         {
           "full_name": "arkanapatrick/AI-Waifu-Generator",
-          "stars": 1295,
+          "stars": 1294,
           "language": "Python",
           "description": "AI waifu generator: create an anime girlfriend (or husbando) who chats, remembers you and sends pictures. Not a streaming site or API, no code needed. 18+. Start free: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/arkanapatrick/AI-Waifu-Generator",
@@ -2165,16 +2149,46 @@
         },
         {
           "full_name": "xzx34/PaperDraw",
-          "stars": 1081,
+          "stars": 1091,
           "language": "Python",
           "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
           "url": "https://github.com/xzx34/PaperDraw",
           "created_at": "2026-12-16T21:50:17Z",
           "topics": []
+        },
+        {
+          "full_name": "xuliang2024/lowb",
+          "stars": 1014,
+          "language": "TypeScript",
+          "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
+          "url": "https://github.com/xuliang2024/lowb",
+          "created_at": "2026-12-16T14:46:24Z",
+          "topics": [
+            "ai",
+            "ai-agent",
+            "ai-pricing",
+            "ai-subscription",
+            "api-relay",
+            "chatgpt",
+            "claude",
+            "claude-code",
+            "cli",
+            "codex",
+            "cursor",
+            "gemini",
+            "grok",
+            "llms-txt",
+            "openai",
+            "price-comparison",
+            "price-tracker",
+            "react",
+            "typescript",
+            "vite"
+          ]
         }
       ],
-      "last_checked_at": "2026-12-22T12:17:47.010978",
-      "last_successful_fetch_at": "2026-12-22T12:17:47.010978"
+      "last_checked_at": "2026-12-22T19:45:19.420977",
+      "last_successful_fetch_at": "2026-12-22T19:45:19.420977"
     },
     "hackernews": {
       "status": "ok",
@@ -2228,85 +2242,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-22T12:17:47.010978",
-      "last_successful_fetch_at": "2026-12-22T12:17:47.010978"
+      "last_checked_at": "2026-12-22T19:45:19.420977",
+      "last_successful_fetch_at": "2026-12-22T19:45:19.420977"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 2297,
+          "likes": 2360,
           "downloads": 29753,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 4619,
-          "downloads": 152991,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        },
-        {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 1396,
+          "likes": 1448,
           "downloads": 36579,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "likes": 4665,
+          "downloads": 152991,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 11185,
+          "likes": 11253,
           "downloads": 475674,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
-          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "likes": 836,
-          "downloads": 7771,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
-        },
-        {
           "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-          "likes": 779,
+          "likes": 815,
           "downloads": 11344,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         },
         {
+          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "likes": 849,
+          "downloads": 7771,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        },
+        {
           "id": "apple/FLiTo",
-          "likes": 804,
+          "likes": 827,
           "downloads": 68196,
           "pipeline_tag": "image-to-3d",
           "url": "https://huggingface.co/apple/FLiTo"
         },
         {
           "id": "LoyalAI/loyal-6gb",
-          "likes": 779,
+          "likes": 800,
           "downloads": 340642,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/LoyalAI/loyal-6gb"
         },
         {
           "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-          "likes": 681,
+          "likes": 703,
           "downloads": 2018639,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
         },
         {
-          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 4665,
-          "downloads": 17052958,
+          "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+          "likes": 777,
+          "downloads": 2160199,
           "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+          "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
         }
       ],
-      "last_checked_at": "2026-12-22T12:17:47.010978",
-      "last_successful_fetch_at": "2026-12-22T12:17:47.010978"
+      "last_checked_at": "2026-12-22T19:45:19.420977",
+      "last_successful_fetch_at": "2026-12-22T19:45:19.420977"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2342,7 +2356,7 @@
           "index": 61.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 53,
+          "tokens_per_second": 52,
           "release_date": "2026-12-11",
           "rank": 3,
           "score": 61
@@ -2354,7 +2368,7 @@
           "index": 59.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 124,
+          "tokens_per_second": 125,
           "release_date": "2026-12-21",
           "rank": 4,
           "score": 59
@@ -2378,7 +2392,7 @@
           "index": 59.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 53,
+          "tokens_per_second": 52,
           "release_date": "2026-12-11",
           "rank": 4,
           "score": 59
@@ -2390,7 +2404,7 @@
           "index": 58.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 55,
+          "tokens_per_second": 54,
           "release_date": "2026-12-11",
           "rank": 7,
           "score": 58
@@ -2402,7 +2416,7 @@
           "index": 57.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 161,
+          "tokens_per_second": 162,
           "release_date": "2026-12-21",
           "rank": 8,
           "score": 57
@@ -2438,7 +2452,7 @@
           "index": 54.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 159,
+          "tokens_per_second": 161,
           "release_date": "2026-12-21",
           "rank": 10,
           "score": 54
@@ -2450,7 +2464,7 @@
           "index": 53.0,
           "prompt_per_m": 4.0,
           "completion_per_m": 20.0,
-          "tokens_per_second": 92,
+          "tokens_per_second": 93,
           "release_date": "2026-10-28",
           "rank": 12,
           "score": 53
@@ -2462,7 +2476,7 @@
           "index": 52.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 69,
+          "tokens_per_second": 68,
           "release_date": "2026-11-17",
           "rank": 13,
           "score": 52
@@ -2486,7 +2500,7 @@
           "index": 50.0,
           "prompt_per_m": 1.5,
           "completion_per_m": 7.5,
-          "tokens_per_second": 242,
+          "tokens_per_second": 241,
           "release_date": "2026-12-18",
           "rank": 15,
           "score": 50
@@ -2498,7 +2512,7 @@
           "index": 46.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 10.0,
-          "tokens_per_second": 153,
+          "tokens_per_second": 152,
           "release_date": "2026-12-21",
           "rank": 16,
           "score": 46
@@ -2522,7 +2536,7 @@
           "index": 43.0,
           "prompt_per_m": 0.8,
           "completion_per_m": 3.1,
-          "tokens_per_second": 88,
+          "tokens_per_second": 89,
           "release_date": "2026-12-03",
           "rank": 17,
           "score": 43
@@ -2534,7 +2548,7 @@
           "index": 39.0,
           "prompt_per_m": 3.0,
           "completion_per_m": 15.0,
-          "tokens_per_second": 122,
+          "tokens_per_second": 121,
           "release_date": "2026-11-18",
           "rank": 19,
           "score": 39
@@ -2546,7 +2560,7 @@
           "index": 39.0,
           "prompt_per_m": 8.0,
           "completion_per_m": 40.0,
-          "tokens_per_second": 52,
+          "tokens_per_second": 51,
           "release_date": "2026-12-11",
           "rank": 19,
           "score": 39
@@ -2570,7 +2584,7 @@
           "index": 37.0,
           "prompt_per_m": 0.21,
           "completion_per_m": 0.6,
-          "tokens_per_second": 155,
+          "tokens_per_second": 154,
           "release_date": "2026-12-17",
           "rank": 22,
           "score": 37
@@ -2582,7 +2596,7 @@
           "index": 37.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 223,
+          "tokens_per_second": 198,
           "release_date": "2026-12-21",
           "rank": 22,
           "score": 37
@@ -2618,7 +2632,7 @@
           "index": 34.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 70,
+          "tokens_per_second": 69,
           "release_date": "2026-09-21",
           "rank": 26,
           "score": 34
@@ -2630,7 +2644,7 @@
           "index": 34.0,
           "prompt_per_m": 0.07,
           "completion_per_m": 0.35,
-          "tokens_per_second": 300,
+          "tokens_per_second": 289,
           "release_date": "2026-12-08",
           "rank": 26,
           "score": 34
@@ -2642,7 +2656,7 @@
           "index": 33.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 75,
+          "tokens_per_second": 74,
           "release_date": "2026-09-21",
           "rank": 28,
           "score": 33
@@ -2654,7 +2668,7 @@
           "index": 33.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.3,
-          "tokens_per_second": 305,
+          "tokens_per_second": 304,
           "release_date": "2026-12-17",
           "rank": 28,
           "score": 33
@@ -2690,7 +2704,7 @@
           "index": 29.0,
           "prompt_per_m": 0.28,
           "completion_per_m": 1.13,
-          "tokens_per_second": 207,
+          "tokens_per_second": 209,
           "release_date": "2026-11-23",
           "rank": 32,
           "score": 29
@@ -2702,7 +2716,7 @@
           "index": 29.0,
           "prompt_per_m": 0.3,
           "completion_per_m": 0.9,
-          "tokens_per_second": 114,
+          "tokens_per_second": 113,
           "release_date": "2026-12-05",
           "rank": 32,
           "score": 29
@@ -2726,7 +2740,7 @@
           "index": 28.0,
           "prompt_per_m": 1.0,
           "completion_per_m": 5.0,
-          "tokens_per_second": 58,
+          "tokens_per_second": 57,
           "release_date": "2026-10-26",
           "rank": 34,
           "score": 28
@@ -2738,7 +2752,7 @@
           "index": 28.0,
           "prompt_per_m": 2.0,
           "completion_per_m": 6.0,
-          "tokens_per_second": 67,
+          "tokens_per_second": 66,
           "release_date": "2026-09-21",
           "rank": 34,
           "score": 28
@@ -2798,7 +2812,7 @@
           "index": 25.0,
           "prompt_per_m": 1.5,
           "completion_per_m": 7.5,
-          "tokens_per_second": 217,
+          "tokens_per_second": 215,
           "release_date": "2026-12-18",
           "rank": 41,
           "score": 25
@@ -2810,7 +2824,7 @@
           "index": 24.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 140,
+          "tokens_per_second": 141,
           "release_date": "2026-09-22",
           "rank": 42,
           "score": 24
@@ -2822,7 +2836,7 @@
           "index": 21.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 130,
+          "tokens_per_second": 128,
           "release_date": "2026-09-22",
           "rank": 43,
           "score": 21
@@ -2846,7 +2860,7 @@
           "index": 16.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 128,
+          "tokens_per_second": 127,
           "release_date": "2026-09-22",
           "rank": 45,
           "score": 16
@@ -2858,7 +2872,7 @@
           "index": 15.0,
           "prompt_per_m": 0.35,
           "completion_per_m": 1.1,
-          "tokens_per_second": 403,
+          "tokens_per_second": 401,
           "release_date": "2026-10-16",
           "rank": 46,
           "score": 15
@@ -2870,7 +2884,7 @@
           "index": 9.0,
           "prompt_per_m": 0.1,
           "completion_per_m": 0.5,
-          "tokens_per_second": 116,
+          "tokens_per_second": 115,
           "release_date": "2026-09-22",
           "rank": 47,
           "score": 9
@@ -2882,7 +2896,7 @@
           "index": 6.0,
           "prompt_per_m": 0.0,
           "completion_per_m": 0.0,
-          "tokens_per_second": 182,
+          "tokens_per_second": 181,
           "release_date": "2026-05-20",
           "rank": 48,
           "score": 6
@@ -2906,17 +2920,17 @@
           "index": 3.0,
           "prompt_per_m": 0.0,
           "completion_per_m": 0.0,
-          "tokens_per_second": 237,
+          "tokens_per_second": 233,
           "release_date": "2026-06-09",
           "rank": 50,
           "score": 3
         }
       ],
-      "fetched_at": "2026-12-22T12:17:46.466284",
+      "fetched_at": "2026-12-22T19:45:18.832321",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-22T12:17:47.010978",
-      "last_successful_fetch_at": "2026-12-22T12:17:47.010978"
+      "last_checked_at": "2026-12-22T19:45:19.420977",
+      "last_successful_fetch_at": "2026-12-22T19:45:19.420977"
     }
   }
 }
