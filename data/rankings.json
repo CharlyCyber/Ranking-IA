@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:21:55.507562",
+  "generated_at": "2026-12-22T04:44:43.254570",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1376,8 +1376,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-21T23:21:55.507562",
-      "last_successful_fetch_at": "2026-12-21T23:21:55.507562"
+      "last_checked_at": "2026-12-22T04:44:43.254570",
+      "last_successful_fetch_at": "2026-12-22T04:44:43.254570"
     },
     "openrouter": {
       "status": "stale",
@@ -1703,46 +1703,18 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-21T23:21:55.507562",
+      "last_checked_at": "2026-12-22T04:44:43.254570",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-21T23:21:55.507562"
+      "catalog_refreshed_at": "2026-12-22T04:44:43.254570"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-14",
+      "since": "2026-12-15",
       "window_days": 7,
       "ai": [
         {
-          "full_name": "walidboulanouar/freefall",
-          "stars": 38469,
-          "language": "Python",
-          "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-          "url": "https://github.com/walidboulanouar/freefall",
-          "created_at": "2026-12-15T00:03:35Z",
-          "topics": [
-            "ai-agent",
-            "claude",
-            "computer-use",
-            "desktop-agent",
-            "gemini",
-            "linux",
-            "llm",
-            "macos",
-            "mcp",
-            "open-source",
-            "openai",
-            "screen-agent",
-            "skydive-alternative",
-            "swift",
-            "swiftui",
-            "voice-assistant",
-            "voice-control",
-            "windows"
-          ]
-        },
-        {
           "full_name": "the-shop/mitnc",
-          "stars": 19428,
+          "stars": 20101,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1750,36 +1722,8 @@
           "topics": []
         },
         {
-          "full_name": "lymvista/DeskDive",
-          "stars": 4962,
-          "language": "Rust",
-          "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
-          "url": "https://github.com/lymvista/DeskDive",
-          "created_at": "2026-12-15T09:45:49Z",
-          "topics": [
-            "codex",
-            "computer-use",
-            "computer-use-agent",
-            "deepseek",
-            "desktop-agent",
-            "desktop-automation",
-            "gemini-live",
-            "gui-agent",
-            "linux",
-            "macos",
-            "mcp",
-            "ollama",
-            "openai-skydive",
-            "rust",
-            "skydive",
-            "skydive-alternative",
-            "voice-control",
-            "windows"
-          ]
-        },
-        {
           "full_name": "Bndrwe/bob",
-          "stars": 2806,
+          "stars": 2869,
           "language": "Python",
           "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
@@ -1799,7 +1743,7 @@
         },
         {
           "full_name": "SirilLM/siri-llm",
-          "stars": 2501,
+          "stars": 2537,
           "language": "JavaScript",
           "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
           "url": "https://github.com/SirilLM/siri-llm",
@@ -1808,7 +1752,7 @@
         },
         {
           "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2332,
+          "stars": 2227,
           "language": "Python",
           "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
@@ -1837,38 +1781,8 @@
           ]
         },
         {
-          "full_name": "kesnsandi/Uncensored-AI-Image-Video-Generator",
-          "stars": 1898,
-          "language": "",
-          "description": "Uncensored AI image & video generator for adults (18+). Design a realistic or anime character, then get photos and short videos of them right in the chat. No GPU, no setup. Start free: https://dchai.in/g/github.com/sn",
-          "url": "https://github.com/kesnsandi/Uncensored-AI-Image-Video-Generator",
-          "created_at": "2026-12-15T16:38:48Z",
-          "topics": [
-            "ai-animation-generator",
-            "ai-chatbot",
-            "ai-futa-generator",
-            "ai-futanari-generator",
-            "ai-generated-futa",
-            "ai-image-generator-free",
-            "anime-api",
-            "anime-downloader",
-            "animepahe",
-            "animepahe-anime",
-            "chatbot",
-            "chatbots",
-            "doujin",
-            "gogoanime",
-            "image-to-video-ai",
-            "nudity",
-            "rule34",
-            "uncensored-ai-chat",
-            "uncensored-ai-image-video-generator",
-            "unrestricted-ai"
-          ]
-        },
-        {
           "full_name": "TiElixir/blender-anything",
-          "stars": 1848,
+          "stars": 1874,
           "language": "Python",
           "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
           "url": "https://github.com/TiElixir/blender-anything",
@@ -1883,261 +1797,8 @@
           ]
         },
         {
-          "full_name": "jasersandi/AI-Girlfriend-Photo-Video-Generator",
-          "stars": 1844,
-          "language": "",
-          "description": "AI girlfriend photo & video generator: create your own AI girlfriend or boyfriend, chat, and ask for custom photos and short videos. Realistic or anime, uncensored for 18+. Start free: https://dchai.in/g/github.com/sn",
-          "url": "https://github.com/jasersandi/AI-Girlfriend-Photo-Video-Generator",
-          "created_at": "2026-12-15T16:19:47Z",
-          "topics": [
-            "9anime",
-            "ai-futa-generator",
-            "ai-girfriend-call",
-            "ai-waifu",
-            "aigirl",
-            "anime-app",
-            "anime-streaming",
-            "anime-tv",
-            "crunchyroll-api",
-            "hentai2read",
-            "janitor-ai",
-            "manga-downloader",
-            "sextoys",
-            "toonily",
-            "twist-moe",
-            "uncensored-ai-image-video-generator",
-            "uncensored-llm-2026",
-            "undres",
-            "virtual-girlfriend",
-            "wan-nsfw"
-          ]
-        },
-        {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1632,
-          "language": "TypeScript",
-          "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-          "url": "https://github.com/Sudhendra/pretrain-index",
-          "created_at": "2026-12-19T21:14:14Z",
-          "topics": [
-            "ai-agents",
-            "cloudflare-pages",
-            "foundation-models",
-            "knowledge-base",
-            "llm",
-            "machine-learning",
-            "mcp",
-            "mcp-server",
-            "multimodal",
-            "pretraining"
-          ]
-        }
-      ],
-      "general": [],
-      "items": [
-        {
-          "full_name": "walidboulanouar/freefall",
-          "stars": 38469,
-          "language": "Python",
-          "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-          "url": "https://github.com/walidboulanouar/freefall",
-          "created_at": "2026-12-15T00:03:35Z",
-          "topics": [
-            "ai-agent",
-            "claude",
-            "computer-use",
-            "desktop-agent",
-            "gemini",
-            "linux",
-            "llm",
-            "macos",
-            "mcp",
-            "open-source",
-            "openai",
-            "screen-agent",
-            "skydive-alternative",
-            "swift",
-            "swiftui",
-            "voice-assistant",
-            "voice-control",
-            "windows"
-          ]
-        },
-        {
-          "full_name": "the-shop/mitnc",
-          "stars": 19428,
-          "language": "",
-          "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-          "url": "https://github.com/the-shop/mitnc",
-          "created_at": "2026-12-19T13:24:49Z",
-          "topics": []
-        },
-        {
-          "full_name": "lymvista/DeskDive",
-          "stars": 4962,
-          "language": "Rust",
-          "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
-          "url": "https://github.com/lymvista/DeskDive",
-          "created_at": "2026-12-15T09:45:49Z",
-          "topics": [
-            "codex",
-            "computer-use",
-            "computer-use-agent",
-            "deepseek",
-            "desktop-agent",
-            "desktop-automation",
-            "gemini-live",
-            "gui-agent",
-            "linux",
-            "macos",
-            "mcp",
-            "ollama",
-            "openai-skydive",
-            "rust",
-            "skydive",
-            "skydive-alternative",
-            "voice-control",
-            "windows"
-          ]
-        },
-        {
-          "full_name": "Bndrwe/bob",
-          "stars": 2806,
-          "language": "Python",
-          "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
-          "url": "https://github.com/Bndrwe/bob",
-          "created_at": "2026-12-18T20:56:48Z",
-          "topics": [
-            "3d",
-            "agents",
-            "ai-agents",
-            "cad",
-            "llm-tools",
-            "mcp",
-            "path-tracing",
-            "rattle",
-            "render",
-            "rendering"
-          ]
-        },
-        {
-          "full_name": "SirilLM/siri-llm",
-          "stars": 2501,
-          "language": "JavaScript",
-          "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
-          "url": "https://github.com/SirilLM/siri-llm",
-          "created_at": "2026-12-16T14:01:50Z",
-          "topics": []
-        },
-        {
-          "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2332,
-          "language": "Python",
-          "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
-          "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
-          "created_at": "2026-12-17T18:51:24Z",
-          "topics": [
-            "ai-futa-generator",
-            "ai-futanari-generator",
-            "ai-girl",
-            "ai-waifu",
-            "aigirl",
-            "anime-downloader",
-            "anime-streaming",
-            "anime-tv",
-            "chatbots",
-            "desnude-ia",
-            "free-video-generator",
-            "gogoanime",
-            "hanime-api",
-            "manga",
-            "mangareader",
-            "qwen-uncensored",
-            "rule34",
-            "rule34xxx",
-            "uncensored-ai-chat",
-            "xxx"
-          ]
-        },
-        {
-          "full_name": "kesnsandi/Uncensored-AI-Image-Video-Generator",
-          "stars": 1898,
-          "language": "",
-          "description": "Uncensored AI image & video generator for adults (18+). Design a realistic or anime character, then get photos and short videos of them right in the chat. No GPU, no setup. Start free: https://dchai.in/g/github.com/sn",
-          "url": "https://github.com/kesnsandi/Uncensored-AI-Image-Video-Generator",
-          "created_at": "2026-12-15T16:38:48Z",
-          "topics": [
-            "ai-animation-generator",
-            "ai-chatbot",
-            "ai-futa-generator",
-            "ai-futanari-generator",
-            "ai-generated-futa",
-            "ai-image-generator-free",
-            "anime-api",
-            "anime-downloader",
-            "animepahe",
-            "animepahe-anime",
-            "chatbot",
-            "chatbots",
-            "doujin",
-            "gogoanime",
-            "image-to-video-ai",
-            "nudity",
-            "rule34",
-            "uncensored-ai-chat",
-            "uncensored-ai-image-video-generator",
-            "unrestricted-ai"
-          ]
-        },
-        {
-          "full_name": "TiElixir/blender-anything",
-          "stars": 1848,
-          "language": "Python",
-          "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-          "url": "https://github.com/TiElixir/blender-anything",
-          "created_at": "2026-12-16T12:56:18Z",
-          "topics": [
-            "3d-reconstruction",
-            "agent-skills",
-            "blender",
-            "camera-tracking",
-            "claude-code",
-            "python"
-          ]
-        },
-        {
-          "full_name": "jasersandi/AI-Girlfriend-Photo-Video-Generator",
-          "stars": 1844,
-          "language": "",
-          "description": "AI girlfriend photo & video generator: create your own AI girlfriend or boyfriend, chat, and ask for custom photos and short videos. Realistic or anime, uncensored for 18+. Start free: https://dchai.in/g/github.com/sn",
-          "url": "https://github.com/jasersandi/AI-Girlfriend-Photo-Video-Generator",
-          "created_at": "2026-12-15T16:19:47Z",
-          "topics": [
-            "9anime",
-            "ai-futa-generator",
-            "ai-girfriend-call",
-            "ai-waifu",
-            "aigirl",
-            "anime-app",
-            "anime-streaming",
-            "anime-tv",
-            "crunchyroll-api",
-            "hentai2read",
-            "janitor-ai",
-            "manga-downloader",
-            "sextoys",
-            "toonily",
-            "twist-moe",
-            "uncensored-ai-image-video-generator",
-            "uncensored-llm-2026",
-            "undres",
-            "virtual-girlfriend",
-            "wan-nsfw"
-          ]
-        },
-        {
-          "full_name": "Sudhendra/pretrain-index",
-          "stars": 1632,
+          "stars": 1681,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -2157,7 +1818,7 @@
         },
         {
           "full_name": "51bodila/101-percent-of-astra-6.3",
-          "stars": 1500,
+          "stars": 1515,
           "language": "PowerShell",
           "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
           "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
@@ -2182,8 +1843,231 @@
           ]
         },
         {
+          "full_name": "yushu-ing/MacOverseas",
+          "stars": 1305,
+          "language": "Swift",
+          "description": "【Mac解锁助手 / MacOverseas】原生 macOS 跨区解锁与 AI 伴侣：一键解锁 Apple 智能 / Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理 · Unlock Apple Intelligence, Any AI for Siri, Apple News & Global Maps on Mac (Liquid Glass · 中文/日本語/EN)",
+          "url": "https://github.com/yushu-ing/MacOverseas",
+          "created_at": "2026-12-16T07:40:07Z",
+          "topics": [
+            "appkit",
+            "apple-intelligence",
+            "apple-maps",
+            "apple-news",
+            "apple-silicon",
+            "cat-app",
+            "chatgpt",
+            "claude",
+            "deepseek",
+            "gemini",
+            "icloud-private-relay",
+            "liquid-glass",
+            "llm",
+            "mac",
+            "macos",
+            "macos-app",
+            "qwen",
+            "siri",
+            "swift",
+            "unlock"
+          ]
+        },
+        {
           "full_name": "erlansandi76/AI-Futa-Manhwa-Generator",
-          "stars": 1441,
+          "stars": 1303,
+          "language": "Python",
+          "description": "Uncensored AI futa & manhwa character generator: trans and futa-style adult characters in anime or webtoon style, with chat, pictures and short videos. 18+ only. Try it: https://dchai.in/g/github.com/tn",
+          "url": "https://github.com/erlansandi76/AI-Futa-Manhwa-Generator",
+          "created_at": "2026-12-17T18:20:29Z",
+          "topics": [
+            "9anime",
+            "ai-futa-generator",
+            "ai-futanari-generator",
+            "ai-generated-futa",
+            "ai-generator-tools",
+            "ai-girlfriend",
+            "animepahe-anime",
+            "chub",
+            "crunchyroll-api",
+            "doujinshi",
+            "exhentai",
+            "image-to-video-ai",
+            "janitor-ai",
+            "manga-downloader",
+            "manga-reader",
+            "nudity",
+            "redgifs-scraper",
+            "rule34",
+            "undres",
+            "unrestricted-ai-video-generator"
+          ]
+        }
+      ],
+      "general": [],
+      "items": [
+        {
+          "full_name": "the-shop/mitnc",
+          "stars": 20101,
+          "language": "",
+          "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+          "url": "https://github.com/the-shop/mitnc",
+          "created_at": "2026-12-19T13:24:49Z",
+          "topics": []
+        },
+        {
+          "full_name": "Bndrwe/bob",
+          "stars": 2869,
+          "language": "Python",
+          "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+          "url": "https://github.com/Bndrwe/bob",
+          "created_at": "2026-12-18T20:56:48Z",
+          "topics": [
+            "3d",
+            "agents",
+            "ai-agents",
+            "cad",
+            "llm-tools",
+            "mcp",
+            "path-tracing",
+            "rattle",
+            "render",
+            "rendering"
+          ]
+        },
+        {
+          "full_name": "SirilLM/siri-llm",
+          "stars": 2537,
+          "language": "JavaScript",
+          "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+          "url": "https://github.com/SirilLM/siri-llm",
+          "created_at": "2026-12-16T14:01:50Z",
+          "topics": []
+        },
+        {
+          "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
+          "stars": 2227,
+          "language": "Python",
+          "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
+          "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
+          "created_at": "2026-12-17T18:51:24Z",
+          "topics": [
+            "ai-futa-generator",
+            "ai-futanari-generator",
+            "ai-girl",
+            "ai-waifu",
+            "aigirl",
+            "anime-downloader",
+            "anime-streaming",
+            "anime-tv",
+            "chatbots",
+            "desnude-ia",
+            "free-video-generator",
+            "gogoanime",
+            "hanime-api",
+            "manga",
+            "mangareader",
+            "qwen-uncensored",
+            "rule34",
+            "rule34xxx",
+            "uncensored-ai-chat",
+            "xxx"
+          ]
+        },
+        {
+          "full_name": "TiElixir/blender-anything",
+          "stars": 1874,
+          "language": "Python",
+          "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+          "url": "https://github.com/TiElixir/blender-anything",
+          "created_at": "2026-12-16T12:56:18Z",
+          "topics": [
+            "3d-reconstruction",
+            "agent-skills",
+            "blender",
+            "camera-tracking",
+            "claude-code",
+            "python"
+          ]
+        },
+        {
+          "full_name": "Sudhendra/pretrain-index",
+          "stars": 1681,
+          "language": "TypeScript",
+          "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+          "url": "https://github.com/Sudhendra/pretrain-index",
+          "created_at": "2026-12-19T21:14:14Z",
+          "topics": [
+            "ai-agents",
+            "cloudflare-pages",
+            "foundation-models",
+            "knowledge-base",
+            "llm",
+            "machine-learning",
+            "mcp",
+            "mcp-server",
+            "multimodal",
+            "pretraining"
+          ]
+        },
+        {
+          "full_name": "51bodila/101-percent-of-astra-6.3",
+          "stars": 1515,
+          "language": "PowerShell",
+          "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
+          "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
+          "created_at": "2026-12-17T17:43:09Z",
+          "topics": []
+        },
+        {
+          "full_name": "stefaniaeth2/uncensored-ai-photo-video-generator",
+          "stars": 1449,
+          "language": "",
+          "description": "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily here: https://aicompaniondesk.com",
+          "url": "https://github.com/stefaniaeth2/uncensored-ai-photo-video-generator",
+          "created_at": "2026-12-18T16:12:00Z",
+          "topics": [
+            "adult-api",
+            "ai-image-generator-free",
+            "chatbot",
+            "chatbot-development",
+            "chatbots",
+            "nudity",
+            "uncensored-ai-image-video-generator"
+          ]
+        },
+        {
+          "full_name": "yushu-ing/MacOverseas",
+          "stars": 1305,
+          "language": "Swift",
+          "description": "【Mac解锁助手 / MacOverseas】原生 macOS 跨区解锁与 AI 伴侣：一键解锁 Apple 智能 / Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理 · Unlock Apple Intelligence, Any AI for Siri, Apple News & Global Maps on Mac (Liquid Glass · 中文/日本語/EN)",
+          "url": "https://github.com/yushu-ing/MacOverseas",
+          "created_at": "2026-12-16T07:40:07Z",
+          "topics": [
+            "appkit",
+            "apple-intelligence",
+            "apple-maps",
+            "apple-news",
+            "apple-silicon",
+            "cat-app",
+            "chatgpt",
+            "claude",
+            "deepseek",
+            "gemini",
+            "icloud-private-relay",
+            "liquid-glass",
+            "llm",
+            "mac",
+            "macos",
+            "macos-app",
+            "qwen",
+            "siri",
+            "swift",
+            "unlock"
+          ]
+        },
+        {
+          "full_name": "erlansandi76/AI-Futa-Manhwa-Generator",
+          "stars": 1303,
           "language": "Python",
           "description": "Uncensored AI futa & manhwa character generator: trans and futa-style adult characters in anime or webtoon style, with chat, pictures and short videos. 18+ only. Try it: https://dchai.in/g/github.com/tn",
           "url": "https://github.com/erlansandi76/AI-Futa-Manhwa-Generator",
@@ -2212,8 +2096,38 @@
           ]
         },
         {
+          "full_name": "web-casa/divemakeup",
+          "stars": 1299,
+          "language": "Go",
+          "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+          "url": "https://github.com/web-casa/divemakeup",
+          "created_at": "2026-12-17T04:27:51Z",
+          "topics": [
+            "ai-agent",
+            "byok",
+            "computer-use",
+            "computer-use-agent",
+            "desktop-agent",
+            "desktop-automation",
+            "gemini-live",
+            "linux",
+            "macos",
+            "mcp",
+            "mcp-server",
+            "mygo",
+            "ollama",
+            "openai-skydive",
+            "realtime-ai",
+            "skydive",
+            "skydive-alternative",
+            "voice-assistant",
+            "voice-control",
+            "windows"
+          ]
+        },
+        {
           "full_name": "arkanapatrick/AI-Waifu-Generator",
-          "stars": 1441,
+          "stars": 1297,
           "language": "Python",
           "description": "AI waifu generator: create an anime girlfriend (or husbando) who chats, remembers you and sends pictures. Not a streaming site or API, no code needed. 18+. Start free: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/arkanapatrick/AI-Waifu-Generator",
@@ -2242,38 +2156,31 @@
           ]
         },
         {
-          "full_name": "web-casa/divemakeup",
-          "stars": 1298,
-          "language": "Go",
-          "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-          "url": "https://github.com/web-casa/divemakeup",
-          "created_at": "2026-12-17T04:27:51Z",
+          "full_name": "RitOnchain/opentick",
+          "stars": 1272,
+          "language": "HTML",
+          "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
+          "url": "https://github.com/RitOnchain/opentick",
+          "created_at": "2026-12-19T18:23:00Z",
           "topics": [
-            "ai-agent",
-            "byok",
-            "computer-use",
-            "computer-use-agent",
-            "desktop-agent",
-            "desktop-automation",
-            "gemini-live",
-            "linux",
-            "macos",
-            "mcp",
-            "mcp-server",
-            "mygo",
-            "ollama",
-            "openai-skydive",
-            "realtime-ai",
-            "skydive",
-            "skydive-alternative",
-            "voice-assistant",
-            "voice-control",
-            "windows"
+            "anthropic",
+            "rattle",
+            "self-hosted",
+            "tradingview-alternative"
           ]
+        },
+        {
+          "full_name": "xzx34/PaperDraw",
+          "stars": 1055,
+          "language": "Python",
+          "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
+          "url": "https://github.com/xzx34/PaperDraw",
+          "created_at": "2026-12-16T21:50:17Z",
+          "topics": []
         }
       ],
-      "last_checked_at": "2026-12-21T23:21:55.507562",
-      "last_successful_fetch_at": "2026-12-21T23:21:55.507562"
+      "last_checked_at": "2026-12-22T04:44:43.254570",
+      "last_successful_fetch_at": "2026-12-22T04:44:43.254570"
     },
     "hackernews": {
       "status": "ok",
@@ -2327,85 +2234,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-21T23:21:55.507562",
-      "last_successful_fetch_at": "2026-12-21T23:21:55.507562"
+      "last_checked_at": "2026-12-22T04:44:43.254570",
+      "last_successful_fetch_at": "2026-12-22T04:44:43.254570"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 2211,
+          "likes": 2252,
           "downloads": 24547,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 4527,
+          "likes": 4567,
           "downloads": 134345,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 1306,
+          "likes": 1349,
           "downloads": 24309,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 11098,
+          "likes": 11133,
           "downloads": 455790,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "likes": 805,
+          "likes": 828,
           "downloads": 6537,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
         },
         {
           "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-          "likes": 713,
+          "likes": 755,
           "downloads": 7907,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         },
         {
           "id": "apple/FLiTo",
-          "likes": 754,
+          "likes": 777,
           "downloads": 0,
           "pipeline_tag": "image-to-3d",
           "url": "https://huggingface.co/apple/FLiTo"
         },
         {
           "id": "LoyalAI/loyal-6gb",
-          "likes": 724,
+          "likes": 749,
           "downloads": 302373,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/LoyalAI/loyal-6gb"
         },
         {
           "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-          "likes": 620,
+          "likes": 657,
           "downloads": 1540448,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
         },
         {
           "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "likes": 4604,
+          "likes": 4638,
           "downloads": 16469910,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
         }
       ],
-      "last_checked_at": "2026-12-21T23:21:55.507562",
-      "last_successful_fetch_at": "2026-12-21T23:21:55.507562"
+      "last_checked_at": "2026-12-22T04:44:43.254570",
+      "last_successful_fetch_at": "2026-12-22T04:44:43.254570"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -3014,8 +2921,9 @@
       "fetched_at": "2026-12-21T23:21:54.989397",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-21T23:21:55.507562",
-      "last_successful_fetch_at": "2026-12-21T23:21:55.507562"
+      "last_checked_at": "2026-12-22T04:44:43.254570",
+      "last_successful_fetch_at": "2026-12-21T23:21:54.989397",
+      "cached": true
     }
   }
 }
