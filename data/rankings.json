@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:30:21.274189",
+  "generated_at": "2026-12-23T20:17:43.297450",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1374,8 +1374,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-23T14:30:21.274189",
-      "last_successful_fetch_at": "2026-12-23T14:30:21.274189"
+      "last_checked_at": "2026-12-23T20:17:43.297450",
+      "last_successful_fetch_at": "2026-12-23T20:17:43.297450"
     },
     "openrouter": {
       "status": "stale",
@@ -1701,9 +1701,9 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-23T14:30:21.274189",
+      "last_checked_at": "2026-12-23T20:17:43.297450",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-23T14:30:21.274189"
+      "catalog_refreshed_at": "2026-12-23T20:17:43.297450"
     },
     "github": {
       "status": "ok",
@@ -1712,7 +1712,7 @@
       "ai": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 23113,
+          "stars": 23362,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1721,7 +1721,7 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 3356,
+          "stars": 3426,
           "language": "Python",
           "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
@@ -1741,7 +1741,7 @@
         },
         {
           "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2239,
+          "stars": 2241,
           "language": "Python",
           "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
@@ -1771,7 +1771,7 @@
         },
         {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1755,
+          "stars": 1767,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -1790,8 +1790,17 @@
           ]
         },
         {
+          "full_name": "PycKamil/skyfall",
+          "stars": 1622,
+          "language": "Swift",
+          "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+          "url": "https://github.com/PycKamil/skyfall",
+          "created_at": "2026-12-19T22:45:06Z",
+          "topics": []
+        },
+        {
           "full_name": "51bodila/101-percent-of-astra-6.3",
-          "stars": 1556,
+          "stars": 1558,
           "language": "PowerShell",
           "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
           "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
@@ -1800,7 +1809,7 @@
         },
         {
           "full_name": "RitOnchain/opentick",
-          "stars": 1430,
+          "stars": 1449,
           "language": "HTML",
           "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
           "url": "https://github.com/RitOnchain/opentick",
@@ -1814,7 +1823,7 @@
         },
         {
           "full_name": "web-casa/divemakeup",
-          "stars": 1374,
+          "stars": 1386,
           "language": "Go",
           "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
           "url": "https://github.com/web-casa/divemakeup",
@@ -1844,7 +1853,7 @@
         },
         {
           "full_name": "erlansandi76/AI-Futa-Manhwa-Generator",
-          "stars": 1303,
+          "stars": 1304,
           "language": "Python",
           "description": "Uncensored AI futa & manhwa character generator: trans and futa-style adult characters in anime or webtoon style, with chat, pictures and short videos. 18+ only. Try it: https://dchai.in/g/github.com/tn",
           "url": "https://github.com/erlansandi76/AI-Futa-Manhwa-Generator",
@@ -1901,22 +1910,13 @@
             "twist-moe",
             "uncensored-model"
           ]
-        },
-        {
-          "full_name": "PycKamil/skyfall",
-          "stars": 1058,
-          "language": "Swift",
-          "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-          "url": "https://github.com/PycKamil/skyfall",
-          "created_at": "2026-12-19T22:45:06Z",
-          "topics": []
         }
       ],
       "general": [],
       "items": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 23113,
+          "stars": 23362,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1925,7 +1925,7 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 3356,
+          "stars": 3426,
           "language": "Python",
           "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
@@ -1945,7 +1945,7 @@
         },
         {
           "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-          "stars": 2239,
+          "stars": 2241,
           "language": "Python",
           "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
           "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
@@ -1975,7 +1975,7 @@
         },
         {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1755,
+          "stars": 1767,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -1994,8 +1994,17 @@
           ]
         },
         {
+          "full_name": "PycKamil/skyfall",
+          "stars": 1622,
+          "language": "Swift",
+          "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+          "url": "https://github.com/PycKamil/skyfall",
+          "created_at": "2026-12-19T22:45:06Z",
+          "topics": []
+        },
+        {
           "full_name": "51bodila/101-percent-of-astra-6.3",
-          "stars": 1556,
+          "stars": 1558,
           "language": "PowerShell",
           "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
           "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
@@ -2004,7 +2013,7 @@
         },
         {
           "full_name": "RitOnchain/opentick",
-          "stars": 1430,
+          "stars": 1449,
           "language": "HTML",
           "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
           "url": "https://github.com/RitOnchain/opentick",
@@ -2018,7 +2027,7 @@
         },
         {
           "full_name": "web-casa/divemakeup",
-          "stars": 1374,
+          "stars": 1386,
           "language": "Go",
           "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
           "url": "https://github.com/web-casa/divemakeup",
@@ -2048,7 +2057,7 @@
         },
         {
           "full_name": "erlansandi76/AI-Futa-Manhwa-Generator",
-          "stars": 1303,
+          "stars": 1304,
           "language": "Python",
           "description": "Uncensored AI futa & manhwa character generator: trans and futa-style adult characters in anime or webtoon style, with chat, pictures and short videos. 18+ only. Try it: https://dchai.in/g/github.com/tn",
           "url": "https://github.com/erlansandi76/AI-Futa-Manhwa-Generator",
@@ -2105,19 +2114,10 @@
             "twist-moe",
             "uncensored-model"
           ]
-        },
-        {
-          "full_name": "PycKamil/skyfall",
-          "stars": 1058,
-          "language": "Swift",
-          "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-          "url": "https://github.com/PycKamil/skyfall",
-          "created_at": "2026-12-19T22:45:06Z",
-          "topics": []
         }
       ],
-      "last_checked_at": "2026-12-23T14:30:21.274189",
-      "last_successful_fetch_at": "2026-12-23T14:30:21.274189"
+      "last_checked_at": "2026-12-23T20:17:43.297450",
+      "last_successful_fetch_at": "2026-12-23T20:17:43.297450"
     },
     "hackernews": {
       "status": "ok",
@@ -2171,85 +2171,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-23T14:30:21.274189",
-      "last_successful_fetch_at": "2026-12-23T14:30:21.274189"
+      "last_checked_at": "2026-12-23T20:17:43.297450",
+      "last_successful_fetch_at": "2026-12-23T20:17:43.297450"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 2473,
+          "likes": 2513,
           "downloads": 34632,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 1586,
+          "likes": 1618,
           "downloads": 45627,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 4805,
+          "likes": 4824,
           "downloads": 175509,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 11398,
+          "likes": 11432,
           "downloads": 496288,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-          "likes": 886,
+          "likes": 899,
           "downloads": 14012,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         },
         {
           "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "likes": 896,
+          "likes": 906,
           "downloads": 8832,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
         },
         {
           "id": "apple/FLiTo",
-          "likes": 912,
+          "likes": 921,
           "downloads": 75403,
           "pipeline_tag": "image-to-3d",
           "url": "https://huggingface.co/apple/FLiTo"
         },
         {
           "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-          "likes": 779,
+          "likes": 794,
           "downloads": 2408280,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
         },
         {
-          "id": "LoyalAI/loyal-6gb",
-          "likes": 858,
-          "downloads": 386094,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/LoyalAI/loyal-6gb"
-        },
-        {
           "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-          "likes": 871,
+          "likes": 892,
           "downloads": 2794246,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
+        },
+        {
+          "id": "zai-org/GLM-5.4",
+          "likes": 449,
+          "downloads": 328,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
         }
       ],
-      "last_checked_at": "2026-12-23T14:30:21.274189",
-      "last_successful_fetch_at": "2026-12-23T14:30:21.274189"
+      "last_checked_at": "2026-12-23T20:17:43.297450",
+      "last_successful_fetch_at": "2026-12-23T20:17:43.297450"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2858,8 +2858,9 @@
       "fetched_at": "2026-12-23T14:30:20.643161",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-23T14:30:21.274189",
-      "last_successful_fetch_at": "2026-12-23T14:30:21.274189"
+      "last_checked_at": "2026-12-23T20:17:43.297450",
+      "last_successful_fetch_at": "2026-12-23T14:30:20.643161",
+      "cached": true
     }
   }
 }
