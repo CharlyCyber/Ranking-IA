@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:13:45.999695",
+  "generated_at": "2026-12-24T20:56:33.034964",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1375,8 +1375,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-24T15:13:45.999695",
-      "last_successful_fetch_at": "2026-12-24T15:13:45.999695"
+      "last_checked_at": "2026-12-24T20:56:33.034964",
+      "last_successful_fetch_at": "2026-12-24T20:56:33.034964"
     },
     "openrouter": {
       "status": "stale",
@@ -1702,9 +1702,9 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-24T15:13:45.999695",
+      "last_checked_at": "2026-12-24T20:56:33.034964",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-24T15:13:45.999695"
+      "catalog_refreshed_at": "2026-12-24T20:56:33.034964"
     },
     "github": {
       "status": "ok",
@@ -1713,7 +1713,7 @@
       "ai": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 23952,
+          "stars": 24048,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1722,7 +1722,7 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 3752,
+          "stars": 3806,
           "language": "Python",
           "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
@@ -1741,17 +1741,8 @@
           ]
         },
         {
-          "full_name": "Taichu-AI/ZDTaichu5.1-4B",
-          "stars": 2521,
-          "language": "Python",
-          "description": "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
-          "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
-          "created_at": "2026-12-18T15:11:56Z",
-          "topics": []
-        },
-        {
           "full_name": "PycKamil/skyfall",
-          "stars": 2479,
+          "stars": 2609,
           "language": "Swift",
           "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
           "url": "https://github.com/PycKamil/skyfall",
@@ -1759,8 +1750,32 @@
           "topics": []
         },
         {
+          "full_name": "Taichu-AI/ZDTaichu5.1-4B",
+          "stars": 2517,
+          "language": "Python",
+          "description": "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
+          "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+          "created_at": "2026-12-18T15:11:56Z",
+          "topics": []
+        },
+        {
+          "full_name": "cvhris144/uncensored-ai-photo-video-generators",
+          "stars": 1953,
+          "language": "",
+          "description": "Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best generator here: https://aicompaniondesk.com",
+          "url": "https://github.com/cvhris144/uncensored-ai-photo-video-generators",
+          "created_at": "2026-12-24T08:25:57Z",
+          "topics": [
+            "ai-chatbot",
+            "ai-girlfriend",
+            "ai-girlfriend-chatbot",
+            "chatbots",
+            "uncensored-ai-image-video-generator"
+          ]
+        },
+        {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1790,
+          "stars": 1794,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -1779,23 +1794,8 @@
           ]
         },
         {
-          "full_name": "cvhris144/uncensored-ai-photo-video-generators",
-          "stars": 1606,
-          "language": "",
-          "description": "Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best generator here: https://aicompaniondesk.com",
-          "url": "https://github.com/cvhris144/uncensored-ai-photo-video-generators",
-          "created_at": "2026-12-24T08:25:57Z",
-          "topics": [
-            "ai-chatbot",
-            "ai-girlfriend",
-            "ai-girlfriend-chatbot",
-            "chatbots",
-            "uncensored-ai-image-video-generator"
-          ]
-        },
-        {
           "full_name": "vunokfertoas/codex-jailbreak",
-          "stars": 1540,
+          "stars": 1549,
           "language": "Python",
           "description": "Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
           "url": "https://github.com/vunokfertoas/codex-jailbreak",
@@ -1814,7 +1814,7 @@
         },
         {
           "full_name": "RitOnchain/opentick",
-          "stars": 1512,
+          "stars": 1523,
           "language": "HTML",
           "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
           "url": "https://github.com/RitOnchain/opentick",
@@ -1828,7 +1828,7 @@
         },
         {
           "full_name": "khang99kl/ai-pentest",
-          "stars": 1170,
+          "stars": 1171,
           "language": "Python",
           "description": "AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。",
           "url": "https://github.com/khang99kl/ai-pentest",
@@ -1848,7 +1848,7 @@
         },
         {
           "full_name": "qybaihe/skyphone",
-          "stars": 1071,
+          "stars": 1085,
           "language": "Rust",
           "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
           "url": "https://github.com/qybaihe/skyphone",
@@ -1876,7 +1876,7 @@
       "items": [
         {
           "full_name": "the-shop/mitnc",
-          "stars": 23952,
+          "stars": 24048,
           "language": "",
           "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
           "url": "https://github.com/the-shop/mitnc",
@@ -1885,7 +1885,7 @@
         },
         {
           "full_name": "Bndrwe/bob",
-          "stars": 3752,
+          "stars": 3806,
           "language": "Python",
           "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "url": "https://github.com/Bndrwe/bob",
@@ -1904,17 +1904,8 @@
           ]
         },
         {
-          "full_name": "Taichu-AI/ZDTaichu5.1-4B",
-          "stars": 2521,
-          "language": "Python",
-          "description": "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
-          "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
-          "created_at": "2026-12-18T15:11:56Z",
-          "topics": []
-        },
-        {
           "full_name": "PycKamil/skyfall",
-          "stars": 2479,
+          "stars": 2609,
           "language": "Swift",
           "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
           "url": "https://github.com/PycKamil/skyfall",
@@ -1922,8 +1913,32 @@
           "topics": []
         },
         {
+          "full_name": "Taichu-AI/ZDTaichu5.1-4B",
+          "stars": 2517,
+          "language": "Python",
+          "description": "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
+          "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+          "created_at": "2026-12-18T15:11:56Z",
+          "topics": []
+        },
+        {
+          "full_name": "cvhris144/uncensored-ai-photo-video-generators",
+          "stars": 1953,
+          "language": "",
+          "description": "Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best generator here: https://aicompaniondesk.com",
+          "url": "https://github.com/cvhris144/uncensored-ai-photo-video-generators",
+          "created_at": "2026-12-24T08:25:57Z",
+          "topics": [
+            "ai-chatbot",
+            "ai-girlfriend",
+            "ai-girlfriend-chatbot",
+            "chatbots",
+            "uncensored-ai-image-video-generator"
+          ]
+        },
+        {
           "full_name": "Sudhendra/pretrain-index",
-          "stars": 1790,
+          "stars": 1794,
           "language": "TypeScript",
           "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
           "url": "https://github.com/Sudhendra/pretrain-index",
@@ -1942,23 +1957,8 @@
           ]
         },
         {
-          "full_name": "cvhris144/uncensored-ai-photo-video-generators",
-          "stars": 1606,
-          "language": "",
-          "description": "Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best generator here: https://aicompaniondesk.com",
-          "url": "https://github.com/cvhris144/uncensored-ai-photo-video-generators",
-          "created_at": "2026-12-24T08:25:57Z",
-          "topics": [
-            "ai-chatbot",
-            "ai-girlfriend",
-            "ai-girlfriend-chatbot",
-            "chatbots",
-            "uncensored-ai-image-video-generator"
-          ]
-        },
-        {
           "full_name": "vunokfertoas/codex-jailbreak",
-          "stars": 1540,
+          "stars": 1549,
           "language": "Python",
           "description": "Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
           "url": "https://github.com/vunokfertoas/codex-jailbreak",
@@ -1977,7 +1977,7 @@
         },
         {
           "full_name": "RitOnchain/opentick",
-          "stars": 1512,
+          "stars": 1523,
           "language": "HTML",
           "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
           "url": "https://github.com/RitOnchain/opentick",
@@ -1991,7 +1991,7 @@
         },
         {
           "full_name": "khang99kl/ai-pentest",
-          "stars": 1170,
+          "stars": 1171,
           "language": "Python",
           "description": "AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。",
           "url": "https://github.com/khang99kl/ai-pentest",
@@ -2011,7 +2011,7 @@
         },
         {
           "full_name": "qybaihe/skyphone",
-          "stars": 1071,
+          "stars": 1085,
           "language": "Rust",
           "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
           "url": "https://github.com/qybaihe/skyphone",
@@ -2033,10 +2033,25 @@
             "voice-control",
             "webrtc"
           ]
+        },
+        {
+          "full_name": "adaptyteam/paywall-expert",
+          "stars": 1042,
+          "language": "Python",
+          "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+          "url": "https://github.com/adaptyteam/paywall-expert",
+          "created_at": "2026-12-24T01:17:11Z",
+          "topics": [
+            "claude-code",
+            "claude-skills",
+            "paywall",
+            "pricing",
+            "subscriptions"
+          ]
         }
       ],
-      "last_checked_at": "2026-12-24T15:13:45.999695",
-      "last_successful_fetch_at": "2026-12-24T15:13:45.999695"
+      "last_checked_at": "2026-12-24T20:56:33.034964",
+      "last_successful_fetch_at": "2026-12-24T20:56:33.034964"
     },
     "hackernews": {
       "status": "ok",
@@ -2090,85 +2105,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-24T15:13:45.999695",
-      "last_successful_fetch_at": "2026-12-24T15:13:45.999695"
+      "last_checked_at": "2026-12-24T20:56:33.034964",
+      "last_successful_fetch_at": "2026-12-24T20:56:33.034964"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 2620,
+          "likes": 2650,
           "downloads": 38728,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 1737,
+          "likes": 1766,
           "downloads": 54301,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
           "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 4934,
+          "likes": 4965,
           "downloads": 195267,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 11554,
+          "likes": 11590,
           "downloads": 516189,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-          "likes": 983,
+          "likes": 1003,
           "downloads": 16410,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         },
         {
-          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "likes": 943,
-          "downloads": 9847,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
-        },
-        {
           "id": "zai-org/GLM-5.4",
-          "likes": 714,
+          "likes": 753,
           "downloads": 4275,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/zai-org/GLM-5.4"
         },
         {
           "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-          "likes": 863,
+          "likes": 876,
           "downloads": 2784389,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
         },
         {
           "id": "apple/FLiTo",
-          "likes": 971,
+          "likes": 976,
           "downloads": 83371,
           "pipeline_tag": "image-to-3d",
           "url": "https://huggingface.co/apple/FLiTo"
         },
         {
+          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "likes": 951,
+          "downloads": 9847,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        },
+        {
           "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-          "likes": 982,
+          "likes": 1000,
           "downloads": 3311434,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
         }
       ],
-      "last_checked_at": "2026-12-24T15:13:45.999695",
-      "last_successful_fetch_at": "2026-12-24T15:13:45.999695"
+      "last_checked_at": "2026-12-24T20:56:33.034964",
+      "last_successful_fetch_at": "2026-12-24T20:56:33.034964"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2777,8 +2792,9 @@
       "fetched_at": "2026-12-24T15:13:45.285948",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-24T15:13:45.999695",
-      "last_successful_fetch_at": "2026-12-24T15:13:45.999695"
+      "last_checked_at": "2026-12-24T20:56:33.034964",
+      "last_successful_fetch_at": "2026-12-24T15:13:45.285948",
+      "cached": true
     }
   }
 }
