@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T18:25:02.552236",
+  "generated_at": "2026-12-30T00:00:00.955427",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1379,8 +1379,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-29T18:25:02.552236",
-      "last_successful_fetch_at": "2026-12-29T18:25:02.552236"
+      "last_checked_at": "2026-12-30T00:00:00.955427",
+      "last_successful_fetch_at": "2026-12-30T00:00:00.955427"
     },
     "openrouter": {
       "status": "stale",
@@ -1706,18 +1706,18 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-29T18:25:02.552236",
+      "last_checked_at": "2026-12-30T00:00:00.955427",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-29T18:25:02.552236"
+      "catalog_refreshed_at": "2026-12-30T00:00:00.955427"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-22",
+      "since": "2026-12-23",
       "window_days": 7,
       "ai": [
         {
           "full_name": "yetone/alma",
-          "stars": 8020,
+          "stars": 8034,
           "language": "Go",
           "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
           "url": "https://github.com/yetone/alma",
@@ -1725,48 +1725,8 @@
           "topics": []
         },
         {
-          "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
-          "stars": 3397,
-          "language": "",
-          "description": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
-          "url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
-          "created_at": "2026-12-26T18:25:56Z",
-          "topics": [
-            "ai-chatbot",
-            "ai-futa-generator",
-            "ai-futanari-generator",
-            "ai-generated-futa",
-            "ai-image-generator-free",
-            "image-to-video-ai",
-            "uncensored-ai-chat",
-            "uncensored-ai-image-video-generator",
-            "unrestricted-ai",
-            "unrestricted-ai-image-generator",
-            "unrestricted-ai-video-generator",
-            "wan-nsfw"
-          ]
-        },
-        {
-          "full_name": "LiteLoaderCC/LiteloaderCC",
-          "stars": 3041,
-          "language": "JavaScript",
-          "description": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
-          "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
-          "created_at": "2026-12-23T04:35:10Z",
-          "topics": [
-            "anthropic",
-            "anthropic-claude",
-            "claude",
-            "claude-code",
-            "network",
-            "network-analysis",
-            "network-security",
-            "reverse-enginnering"
-          ]
-        },
-        {
           "full_name": "andrew-babo/gflow4ai",
-          "stars": 2061,
+          "stars": 2064,
           "language": "TypeScript",
           "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
           "url": "https://github.com/andrew-babo/gflow4ai",
@@ -1791,7 +1751,7 @@
         },
         {
           "full_name": "adaptyteam/paywall-expert",
-          "stars": 1269,
+          "stars": 1270,
           "language": "Python",
           "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
           "url": "https://github.com/adaptyteam/paywall-expert",
@@ -1806,7 +1766,7 @@
         },
         {
           "full_name": "AgentlyLabs/OpenFactory",
-          "stars": 1093,
+          "stars": 1169,
           "language": "JavaScript",
           "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
           "url": "https://github.com/AgentlyLabs/OpenFactory",
@@ -1824,7 +1784,7 @@
       "items": [
         {
           "full_name": "yetone/alma",
-          "stars": 8020,
+          "stars": 8034,
           "language": "Go",
           "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
           "url": "https://github.com/yetone/alma",
@@ -1832,48 +1792,8 @@
           "topics": []
         },
         {
-          "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
-          "stars": 3397,
-          "language": "",
-          "description": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
-          "url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
-          "created_at": "2026-12-26T18:25:56Z",
-          "topics": [
-            "ai-chatbot",
-            "ai-futa-generator",
-            "ai-futanari-generator",
-            "ai-generated-futa",
-            "ai-image-generator-free",
-            "image-to-video-ai",
-            "uncensored-ai-chat",
-            "uncensored-ai-image-video-generator",
-            "unrestricted-ai",
-            "unrestricted-ai-image-generator",
-            "unrestricted-ai-video-generator",
-            "wan-nsfw"
-          ]
-        },
-        {
-          "full_name": "LiteLoaderCC/LiteloaderCC",
-          "stars": 3041,
-          "language": "JavaScript",
-          "description": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
-          "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
-          "created_at": "2026-12-23T04:35:10Z",
-          "topics": [
-            "anthropic",
-            "anthropic-claude",
-            "claude",
-            "claude-code",
-            "network",
-            "network-analysis",
-            "network-security",
-            "reverse-enginnering"
-          ]
-        },
-        {
           "full_name": "andrew-babo/gflow4ai",
-          "stars": 2061,
+          "stars": 2064,
           "language": "TypeScript",
           "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
           "url": "https://github.com/andrew-babo/gflow4ai",
@@ -1898,7 +1818,7 @@
         },
         {
           "full_name": "adaptyteam/paywall-expert",
-          "stars": 1269,
+          "stars": 1270,
           "language": "Python",
           "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
           "url": "https://github.com/adaptyteam/paywall-expert",
@@ -1913,7 +1833,7 @@
         },
         {
           "full_name": "AgentlyLabs/OpenFactory",
-          "stars": 1093,
+          "stars": 1169,
           "language": "JavaScript",
           "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
           "url": "https://github.com/AgentlyLabs/OpenFactory",
@@ -1927,8 +1847,8 @@
           ]
         }
       ],
-      "last_checked_at": "2026-12-29T18:25:02.552236",
-      "last_successful_fetch_at": "2026-12-29T18:25:02.552236"
+      "last_checked_at": "2026-12-30T00:00:00.955427",
+      "last_successful_fetch_at": "2026-12-30T00:00:00.955427"
     },
     "hackernews": {
       "status": "ok",
@@ -1982,85 +1902,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-29T18:25:02.552236",
-      "last_successful_fetch_at": "2026-12-29T18:25:02.552236"
+      "last_checked_at": "2026-12-30T00:00:00.955427",
+      "last_successful_fetch_at": "2026-12-30T00:00:00.955427"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "TelegramMessenger/TinyASR",
-          "likes": 1678,
+          "likes": 1915,
           "downloads": 0,
           "pipeline_tag": "automatic-speech-recognition",
           "url": "https://huggingface.co/TelegramMessenger/TinyASR"
         },
         {
           "id": "zai-org/GLM-5.4",
-          "likes": 1285,
+          "likes": 1322,
           "downloads": 19682,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/zai-org/GLM-5.4"
         },
         {
           "id": "FermionResearch/Neutrino-2",
-          "likes": 867,
+          "likes": 1009,
           "downloads": 17366,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/FermionResearch/Neutrino-2"
         },
         {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 2357,
+          "likes": 2400,
           "downloads": 99263,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 12251,
+          "likes": 12301,
           "downloads": 600651,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 3139,
+          "likes": 3168,
           "downloads": 57587,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "likes": 5526,
-          "downloads": 256332,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        },
-        {
           "id": "neuphonic/neutts-mini-1",
-          "likes": 704,
+          "likes": 759,
           "downloads": 14764,
           "pipeline_tag": "text-to-speech",
           "url": "https://huggingface.co/neuphonic/neutts-mini-1"
         },
         {
-          "id": "inclusionAI/Ling-3.3-flash",
-          "likes": 562,
-          "downloads": 5308,
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "likes": 5553,
+          "downloads": 256332,
           "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
           "id": "tencent/Hy4.1-flash",
-          "likes": 583,
+          "likes": 676,
           "downloads": 9351,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "id": "inclusionAI/Ling-3.3-flash",
+          "likes": 590,
+          "downloads": 5308,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
         }
       ],
-      "last_checked_at": "2026-12-29T18:25:02.552236",
-      "last_successful_fetch_at": "2026-12-29T18:25:02.552236"
+      "last_checked_at": "2026-12-30T00:00:00.955427",
+      "last_successful_fetch_at": "2026-12-30T00:00:00.955427"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2669,8 +2589,9 @@
       "fetched_at": "2026-12-29T18:25:01.951598",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-29T18:25:02.552236",
-      "last_successful_fetch_at": "2026-12-29T18:25:02.552236"
+      "last_checked_at": "2026-12-30T00:00:00.955427",
+      "last_successful_fetch_at": "2026-12-29T18:25:01.951598",
+      "cached": true
     }
   }
 }
