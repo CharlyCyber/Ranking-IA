@@ -2,6 +2,7 @@
 name = "ranking-ai-agent"
 version = "4.7.0"
 description = "Agente y plataforma pública gratuita de monitorización de rankings, precios y tendencias de modelos de IA"
+license = "PolyForm-Noncommercial-1.0.0"
 requires-python = ">=3.10"
 
 [tool.ruff]
