@@ -1,5 +1,5 @@
 python-telegram-bot[job-queue]==22.6
-google-genai==2.32.0
+google-genai==2.33.0
 python-dotenv==1.0.1
 flask==3.1.2
 gunicorn==23.0.0
