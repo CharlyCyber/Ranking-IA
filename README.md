@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/readme-banner.svg" alt="" width="100%" />
-  <h1>🏆 Ranking AI Agent v4 — Open &amp; Free AI Leaderboard Hub</h1>
+  <h1>🏆 Ranking AI Agent v4 — Free AI Leaderboard Hub | Source Available</h1>
   <p>
   <a href="https://github.com/CharlyCyber/Ranking-IA/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CharlyCyber/Ranking-IA/ci.yml?branch=main&amp;style=flat-square&amp;label=CI&amp;color=a8f01c&amp;labelColor=171c13" /></a>
   <img alt="Top language" src="https://img.shields.io/github/languages/top/CharlyCyber/Ranking-IA?style=flat-square&amp;color=a8f01c&amp;labelColor=171c13" />
@@ -10,7 +10,7 @@
 </div>
 
 
-Plataforma abierta y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) que, mientras el bot está desplegado y despierto, revisa **cada hora (objetivo configurable) rankings, precios y tendencias de modelos de IA**; la frescura real depende de cuándo publiquen las fuentes upstream y de que el hosting no se duerma, con **digest diario** (máximo 1 aviso cada 24 h; solo los repos virales avisan al instante), **briefing matutino cacheado** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo.
+Plataforma pública y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) que, mientras el bot está desplegado y despierto, revisa **cada hora (objetivo configurable) rankings, precios y tendencias de modelos de IA**; la frescura real depende de cuándo publiquen las fuentes upstream y de que el hosting no se duerma, con **digest diario** (máximo 1 aviso cada 24 h; solo los repos virales avisan al instante), **briefing matutino cacheado** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo.
 
 > 🟢 **¿Quieres desplegarlo con planes gratuitos?** Consulta [**DEPLOY_24_7_GRATIS.md**](DEPLOY_24_7_GRATIS.md). Los límites, suspensión e inclusiones de cada hosting/proveedor pueden cambiar: ningún plan gratuito garantiza uptime ni coste cero permanente.
 
@@ -181,7 +181,7 @@ La integración crea el esquema al arrancar y replica las nuevas escrituras. No 
 
 ## 📄 Licencia
 
-[MIT](LICENSE)
+El código original de la versión actual está disponible bajo [PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere una licencia escrita independiente. Las copias obtenidas bajo la licencia MIT antes de la transición conservan los permisos de esa licencia; consulta [LICENSING-TRANSITION.md](LICENSING-TRANSITION.md). Los componentes de terceros conservan sus licencias propias.
 
 
 ## 👨‍💻 Autor
