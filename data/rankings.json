@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:29:44.820321",
+  "generated_at": "2026-12-31T01:25:17.951903",
   "sources": {
     "arena": {
       "status": "ok",
@@ -1378,8 +1378,8 @@
         }
       ],
       "method": "api",
-      "last_checked_at": "2026-12-30T20:29:44.820321",
-      "last_successful_fetch_at": "2026-12-30T20:29:44.820321"
+      "last_checked_at": "2026-12-31T01:25:17.951903",
+      "last_successful_fetch_at": "2026-12-31T01:25:17.951903"
     },
     "openrouter": {
       "status": "stale",
@@ -1705,27 +1705,18 @@
       ],
       "error": "openrouter: status=error (OpenRouter: solo 0 filas parseadas)",
       "stale_since": "2026-11-11T02:21:51.468524",
-      "last_checked_at": "2026-12-30T20:29:44.820321",
+      "last_checked_at": "2026-12-31T01:25:17.951903",
       "last_successful_fetch_at": null,
-      "catalog_refreshed_at": "2026-12-30T20:29:44.820321"
+      "catalog_refreshed_at": "2026-12-31T01:25:17.951903"
     },
     "github": {
       "status": "ok",
-      "since": "2026-12-23",
+      "since": "2026-12-24",
       "window_days": 7,
       "ai": [
         {
-          "full_name": "yetone/alma",
-          "stars": 8261,
-          "language": "Go",
-          "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-          "url": "https://github.com/yetone/alma",
-          "created_at": "2026-12-24T12:09:19Z",
-          "topics": []
-        },
-        {
           "full_name": "andrew-babo/gflow4ai",
-          "stars": 2121,
+          "stars": 2126,
           "language": "TypeScript",
           "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
           "url": "https://github.com/andrew-babo/gflow4ai",
@@ -1750,7 +1741,7 @@
         },
         {
           "full_name": "DeadInternetStudios/wet-pixels",
-          "stars": 1349,
+          "stars": 1996,
           "language": "Python",
           "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
           "url": "https://github.com/DeadInternetStudios/wet-pixels",
@@ -1779,38 +1770,8 @@
           ]
         },
         {
-          "full_name": "AgentlyLabs/OpenFactory",
-          "stars": 1322,
-          "language": "JavaScript",
-          "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
-          "url": "https://github.com/AgentlyLabs/OpenFactory",
-          "created_at": "2026-12-24T15:28:49Z",
-          "topics": [
-            "agents-md",
-            "claude-code",
-            "codex",
-            "coding-agents",
-            "software-factory"
-          ]
-        },
-        {
-          "full_name": "adaptyteam/paywall-expert",
-          "stars": 1279,
-          "language": "Python",
-          "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
-          "url": "https://github.com/adaptyteam/paywall-expert",
-          "created_at": "2026-12-24T01:17:11Z",
-          "topics": [
-            "claude-code",
-            "claude-skills",
-            "paywall",
-            "pricing",
-            "subscriptions"
-          ]
-        },
-        {
           "full_name": "AliSharjeell/BUADive",
-          "stars": 1275,
+          "stars": 1306,
           "language": "Rust",
           "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
           "url": "https://github.com/AliSharjeell/BUADive",
@@ -1830,7 +1791,7 @@
         },
         {
           "full_name": "EddizEge/nobody",
-          "stars": 1121,
+          "stars": 1148,
           "language": "TypeScript",
           "description": "A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.",
           "url": "https://github.com/EddizEge/nobody",
@@ -1856,17 +1817,8 @@
       "general": [],
       "items": [
         {
-          "full_name": "yetone/alma",
-          "stars": 8261,
-          "language": "Go",
-          "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-          "url": "https://github.com/yetone/alma",
-          "created_at": "2026-12-24T12:09:19Z",
-          "topics": []
-        },
-        {
           "full_name": "andrew-babo/gflow4ai",
-          "stars": 2121,
+          "stars": 2126,
           "language": "TypeScript",
           "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
           "url": "https://github.com/andrew-babo/gflow4ai",
@@ -1891,7 +1843,7 @@
         },
         {
           "full_name": "DeadInternetStudios/wet-pixels",
-          "stars": 1349,
+          "stars": 1996,
           "language": "Python",
           "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
           "url": "https://github.com/DeadInternetStudios/wet-pixels",
@@ -1920,38 +1872,8 @@
           ]
         },
         {
-          "full_name": "AgentlyLabs/OpenFactory",
-          "stars": 1322,
-          "language": "JavaScript",
-          "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
-          "url": "https://github.com/AgentlyLabs/OpenFactory",
-          "created_at": "2026-12-24T15:28:49Z",
-          "topics": [
-            "agents-md",
-            "claude-code",
-            "codex",
-            "coding-agents",
-            "software-factory"
-          ]
-        },
-        {
-          "full_name": "adaptyteam/paywall-expert",
-          "stars": 1279,
-          "language": "Python",
-          "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
-          "url": "https://github.com/adaptyteam/paywall-expert",
-          "created_at": "2026-12-24T01:17:11Z",
-          "topics": [
-            "claude-code",
-            "claude-skills",
-            "paywall",
-            "pricing",
-            "subscriptions"
-          ]
-        },
-        {
           "full_name": "AliSharjeell/BUADive",
-          "stars": 1275,
+          "stars": 1306,
           "language": "Rust",
           "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
           "url": "https://github.com/AliSharjeell/BUADive",
@@ -1971,7 +1893,7 @@
         },
         {
           "full_name": "EddizEge/nobody",
-          "stars": 1121,
+          "stars": 1148,
           "language": "TypeScript",
           "description": "A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.",
           "url": "https://github.com/EddizEge/nobody",
@@ -1994,8 +1916,8 @@
           ]
         }
       ],
-      "last_checked_at": "2026-12-30T20:29:44.820321",
-      "last_successful_fetch_at": "2026-12-30T20:29:44.820321"
+      "last_checked_at": "2026-12-31T01:25:17.951903",
+      "last_successful_fetch_at": "2026-12-31T01:25:17.951903"
     },
     "hackernews": {
       "status": "ok",
@@ -2049,85 +1971,85 @@
           "url": "https://ciechanow.ski/mechanical-watch/"
         }
       ],
-      "last_checked_at": "2026-12-30T20:29:44.820321",
-      "last_successful_fetch_at": "2026-12-30T20:29:44.820321"
+      "last_checked_at": "2026-12-31T01:25:17.951903",
+      "last_successful_fetch_at": "2026-12-31T01:25:17.951903"
     },
     "huggingface": {
       "status": "ok",
       "items": [
         {
           "id": "TelegramMessenger/TinyASR",
-          "likes": 2919,
+          "likes": 3102,
           "downloads": 0,
           "pipeline_tag": "automatic-speech-recognition",
           "url": "https://huggingface.co/TelegramMessenger/TinyASR"
         },
         {
           "id": "FermionResearch/Neutrino-2",
-          "likes": 1121,
+          "likes": 1175,
           "downloads": 19361,
           "pipeline_tag": "text-generation",
           "url": "https://huggingface.co/FermionResearch/Neutrino-2"
         },
         {
-          "id": "zai-org/GLM-5.4",
-          "likes": 1399,
-          "downloads": 23342,
-          "pipeline_tag": "text-generation",
-          "url": "https://huggingface.co/zai-org/GLM-5.4"
-        },
-        {
           "id": "openbmb/MiniCPM-o-5_5",
-          "likes": 679,
+          "likes": 740,
           "downloads": 702,
           "pipeline_tag": "any-to-any",
           "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
-          "likes": 12459,
+          "likes": 12497,
           "downloads": 620206,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
+          "id": "zai-org/GLM-5.4",
+          "likes": 1427,
+          "downloads": 23342,
+          "pipeline_tag": "text-generation",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        },
+        {
           "id": "meta-models/Muse-Glimmer-1.5-30B",
-          "likes": 2494,
+          "likes": 2539,
           "downloads": 106653,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
         },
         {
           "id": "sand-ai/MAGI-2",
-          "likes": 600,
+          "likes": 629,
           "downloads": 1113,
           "pipeline_tag": "text-to-video",
           "url": "https://huggingface.co/sand-ai/MAGI-2"
         },
         {
           "id": "neuphonic/neutts-mini-1",
-          "likes": 892,
+          "likes": 921,
           "downloads": 19390,
           "pipeline_tag": "text-to-speech",
           "url": "https://huggingface.co/neuphonic/neutts-mini-1"
         },
         {
-          "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "likes": 3235,
-          "downloads": 60383,
-          "pipeline_tag": "image-text-to-text",
-          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
-        },
-        {
           "id": "tencent/Hy4.1-flash",
-          "likes": 716,
+          "likes": 747,
           "downloads": 10681,
           "pipeline_tag": "image-text-to-text",
           "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "likes": 3260,
+          "downloads": 60383,
+          "pipeline_tag": "image-text-to-text",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         }
       ],
-      "last_checked_at": "2026-12-30T20:29:44.820321",
-      "last_successful_fetch_at": "2026-12-30T20:29:44.820321"
+      "last_checked_at": "2026-12-31T01:25:17.951903",
+      "last_successful_fetch_at": "2026-12-31T01:25:17.951903"
     },
     "artificialanalysis": {
       "status": "ok",
@@ -2736,8 +2658,9 @@
       "fetched_at": "2026-12-30T20:29:43.869240",
       "method": "api",
       "attribution": "https://artificialanalysis.ai/",
-      "last_checked_at": "2026-12-30T20:29:44.820321",
-      "last_successful_fetch_at": "2026-12-30T20:29:44.820321"
+      "last_checked_at": "2026-12-31T01:25:17.951903",
+      "last_successful_fetch_at": "2026-12-30T20:29:43.869240",
+      "cached": true
     }
   }
 }
