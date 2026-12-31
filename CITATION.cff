@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Ranking-IA, please cite this repository."
+title: "Ranking-IA"
+type: software
+authors:
+  - family-names: Rodríguez
+    given-names: Charli
+repository-code: "https://github.com/CharlyCyber/Ranking-IA"
+license: "PolyForm-Noncommercial-1.0.0"
