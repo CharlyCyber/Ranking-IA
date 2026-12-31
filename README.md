@@ -179,10 +179,13 @@ La integración crea el esquema al arrancar y replica las nuevas escrituras. No 
    - **Horas gratuitas**: Render da 750 h al mes por workspace, y un servicio despierto 24/7 consume como mucho 744 h (mes de 31 días). Cabe **un solo** servicio gratuito siempre despierto; las horas solo se consumen mientras un servicio está en marcha, pero si tienes dos despiertos 24/7 en el mismo workspace se agotan y Render suspende todos los servicios gratuitos hasta el mes siguiente.
    - Elige un proveedor Docker según sus condiciones, recursos y políticas actuales. Para crecer, separa un único worker Telegram y las réplicas web; configura Turso y un CDN/API gateway.
 
-## 📄 Licencia
+## 📄 License
 
-El código original de la versión actual está disponible bajo [PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere una licencia escrita independiente. Las copias obtenidas bajo la licencia MIT antes de la transición conservan los permisos de esa licencia; consulta [LICENSING-TRANSITION.md](LICENSING-TRANSITION.md). Los componentes de terceros conservan sus licencias propias.
+**Current release: PolyForm Noncommercial License 1.0.0.** The original Ranking-IA code in the current release is available for noncommercial use only. Commercial use requires separate written permission. See [LICENSE](LICENSE) for the governing terms.
 
+**Historical copies:** copies obtained before the licensing transition were granted under MIT and retain those earlier permissions. See [LICENSING-TRANSITION.md](LICENSING-TRANSITION.md) and [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).
+
+Third-party components retain their own licenses. This repository is source-available under a noncommercial restriction; it is not Open Source under the OSI definition.
 
 ## 👨‍💻 Autor
 
