@@ -21,12 +21,13 @@ from src.config import (
     ADMIN_CHAT_ID,
     DAILY_BRIEF_HOUR,
     UPDATE_INTERVAL_MINUTES,
+    WEBHOOK_MODE,
 )
 from src.db import utc_now_iso
 from src.html_utils import (
     escape_html,
 )
-from src.keepalive import RUNTIME_STATE, self_ping
+from src.keepalive import RUNTIME_STATE
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +61,7 @@ async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> N
 async def heartbeat(context: ContextTypes.DEFAULT_TYPE) -> None:
     now_str = utc_now_iso()
     RUNTIME_STATE["last_heartbeat"] = now_str
-    # Señal compartida para que el dashboard y el job failover detecten el worker separado.
+    # Señal compartida para que un dashboard web separado conozca el worker local.
     await asyncio.to_thread(common.db.set_state, "bot_heartbeat", now_str)
     logger.debug("💓 Heartbeat — Bot activo a las %s UTC", now_str)
 
@@ -81,7 +82,8 @@ async def periodic_update(context: ContextTypes.DEFAULT_TYPE) -> None:
 async def post_init(application) -> None:
     """Registra comandos visibles y jobs periódicos tras inicializar el bot."""
     application.bot_data["start_time"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    RUNTIME_STATE["bot_polling_active"] = True
+    RUNTIME_STATE["bot_polling_active"] = not WEBHOOK_MODE
+    RUNTIME_STATE["webhook_active"] = False
     RUNTIME_STATE["last_heartbeat"] = utc_now_iso()
     await asyncio.to_thread(common.db.set_state, "bot_heartbeat", RUNTIME_STATE["last_heartbeat"])
     if ADMIN_CHAT_ID:
@@ -107,8 +109,15 @@ async def post_init(application) -> None:
     except Exception as exc:  # noqa: BLE001
         logger.warning("No se pudo registrar menú de comandos en Telegram: %s", exc)
 
+    if WEBHOOK_MODE:
+        # En producción el proceso puede dormir. Actions es el único scheduler de
+        # scraping y del reporte diario; aquí solo se procesan updates de Telegram.
+        logger.info("✅ Bot inicializado en modo webhook; jobs programados desactivados (cron en GitHub Actions)")
+        return
+
+    # Conservar los jobs locales para desarrollo/polling, sin pings periódicos ni
+    # jobs duplicados en el despliegue webhook + cron.
     update_seconds = max(60, UPDATE_INTERVAL_MINUTES * 60)
-    application.job_queue.run_repeating(self_ping, interval=300, first=30, name="self_ping")
     application.job_queue.run_repeating(heartbeat, interval=60, first=60, name="heartbeat")
     application.job_queue.run_repeating(
         periodic_update,
@@ -129,8 +138,8 @@ async def post_init(application) -> None:
     )
 
     logger.info(
-        "✅ Jobs registrados: self_ping (5 min), heartbeat (1 min), "
-        "periodic_update (%d min), daily_briefing (%02d:00 UTC), weekly_digest (domingos %02d:15 UTC)",
+        "✅ Jobs locales registrados: heartbeat (1 min), periodic_update (%d min), "
+        "daily_briefing (%02d:00 UTC), weekly_digest (domingos %02d:15 UTC)",
         UPDATE_INTERVAL_MINUTES,
         DAILY_BRIEF_HOUR,
         DAILY_BRIEF_HOUR,

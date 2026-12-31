@@ -10,7 +10,7 @@
 </div>
 
 
-Plataforma pública y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) que, mientras el bot está desplegado y despierto, revisa **cada hora (objetivo configurable) rankings, precios y tendencias de modelos de IA**; la frescura real depende de cuándo publiquen las fuentes upstream y de que el hosting no se duerma, con **digest diario** (máximo 1 aviso cada 24 h; solo los repos virales avisan al instante), **briefing matutino cacheado** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo.
+Plataforma pública y gratuita (Bot de Telegram + Dashboard Web / Mini App + API Abierta + RSS) con **revisiones horarias programadas por GitHub Actions** de rankings, precios y tendencias de modelos de IA; la frescura real depende de cuándo publiquen las fuentes upstream. Incluye **reporte diario** (`/hoy`), **menús instantáneos a 0 tokens** y **Modo Inline** para compartir comparativas en cualquier grupo. Render Free atiende Telegram por **webhook**, sin mantener el servicio despierto con pings.
 
 > 🟢 **¿Quieres desplegarlo con planes gratuitos?** Consulta [**DEPLOY_24_7_GRATIS.md**](DEPLOY_24_7_GRATIS.md). Los límites, suspensión e inclusiones de cada hosting/proveedor pueden cambiar: ningún plan gratuito garantiza uptime ni coste cero permanente.
 
@@ -24,10 +24,10 @@ Plataforma pública y gratuita (Bot de Telegram + Dashboard Web / Mini App + API
 - **Ingeniería de IA segura y sin coste descontrolado**:
   - **Menús interactivos y buscador a 0 tokens** (`/menu`, `/buscar`, `/chart`): las consultas habituales responden en `<50 ms` sin gastar llamadas al LLM.
   - **Caché global de `/hoy`**: el briefing diario se redacta **1 sola vez por snapshot** y se sirve desde caché a miles de usuarios.
-  - **Failover multi-proveedor para usar free tiers cuando estén disponibles**: cascada automática **Google Gemini** → **Groq** → **OpenRouter `openrouter/free`** (router gratuito dinámico; modelos configurables por variables de entorno).
+  - **Gemini en el despliegue Actions + Render**: el cron y el reporte usan `GEMINI_API_KEY`; el chat local conserva opcionalmente la cascada **Gemini → Groq → OpenRouter `openrouter/free`**.
   - **Defensa Anti-Prompt-Injection & Sanitizador HTML**: separación estricta de `system_instruction`, aislamiento `<untrusted_data>` para textos de GitHub/HN y whitelist HTML con cierre automático de etiquetas.
 - **Base técnica para uso público; escala según los límites de hosting y proveedores**:
-  - **Persistencia remota opcional con Turso/libSQL** vía HTTP API sin dependencias extra (permite persistir suscriptores en despliegues con disco efímero si el servicio remoto está disponible y configurado).
+  - **Persistencia compartida con Turso/libSQL** vía HTTP API sin dependencias extra; es obligatoria en la topología Actions + webhook para snapshots, suscriptores, historial y límites.
   - **Difusión en Canal Público** (`PUBLIC_CHANNEL_ID`): una sola publicación llega a todos los lectores del canal; los chats con preferencias individuales se envían por separado y están sujetos a límites de Telegram.
   - **Preferencias por usuario** (`/alertas`): elige recibir *Todas*, *Solo Nuevo #1*, *Solo Coding/UI* o *Silenciar*.
   - **Dashboard simplificado para principiantes**: interfaz ligera enfocada solo en lo esencial (la mejor IA hoy, tareas rápidas y explicación en palabras simples), con fondo animado de **shaders WebGL**, gradientes y un toque **3D** en las tarjetas.
@@ -66,15 +66,17 @@ src/
 ├── detector.py    # Diff local determinista + delta histórico de estrellas + filtro por preferencias
 ├── trending.py    # APIs oficiales de GitHub, Hugging Face y Hacker News (sin scraping)
 ├── updater.py     # Orquestador con asyncio.Lock, difusión a canal público y limpieza de bots bloqueados
-├── db.py          # SQLite WAL concurrente + sincronización opcional con Turso Cloud (HTTP Pipeline)
+├── db.py          # SQLite local + Turso Cloud compartido (HTTP Pipeline)
+├── daily_report.py # Reporte diario idempotente desde GitHub Actions
+├── webhook.py     # Validación y enqueue de updates de Telegram
 ├── web.py         # Dashboard Web / Telegram Mini App + API REST + RSS + Badges
-└── keepalive.py   # Servidor web + healthcheck externo/local
+└── keepalive.py   # Servidor Flask + healthcheck + endpoint del webhook
 ```
 
 ## 🕒 Frescura, conversación y despliegue escalable
 
-- El worker intenta revisar fuentes cada hora (`UPDATE_INTERVAL_MINUTES=60`), pero **no puede garantizar que los datos upstream cambien cada hora**. Cada respuesta conversacional incluye hora del snapshot, fuentes disponibles y aviso si el snapshot supera 5 minutos o contiene fuentes stale.
-- **Digest diario anti-spam**: el bot envía como máximo 1 aviso cada `ALERT_COOLDOWN_HOURS` (24 h por defecto). Los cambios intermedios se guardan y aparecen en `/hoy` y en el briefing diario, sin mensajes intermedios. La excepción viral exige un repo recién descubierto con `VIRAL_MIN_STARS=10000` estrellas o uno conocido con `VIRAL_ACCEL_STARS=2000` estrellas nuevas en 24 h. Un repo ya notificado no puede saltarse el cooldown otra vez durante 24 h, aunque cambie su delta o se reinicie el bot; esta marca se guarda tras una entrega confirmada en `app_state` (persistente entre despliegues si usas Turso). Pon `ALERT_COOLDOWN_HOURS=0` solo si quieres avisos instantáneos.
+- `.github/workflows/daily_scrape.yml` pide una revisión horaria y ejecuta el reporte diario a la hora UTC configurada (`DAILY_BRIEF_HOUR=9` por defecto). GitHub puede retrasar sus cron bajo carga y las fuentes upstream no cambian necesariamente cada hora. Cada respuesta conversacional incluye hora del snapshot, fuentes disponibles y aviso si el snapshot supera 5 minutos o contiene fuentes stale.
+- **Digest diario anti-spam**: en el despliegue Actions + Render, las revisiones horarias guardan cambios sin broadcasts intermedios y `src.daily_report` entrega un único briefing diario. En modo local/polling se conservan `ALERT_COOLDOWN_HOURS` (24 h por defecto) y las excepciones virales configuradas. Los cambios aparecen en `/hoy` y en el briefing; la marca de notificados se guarda en `app_state` (Turso en producción).
 - **Fusible de envíos** (best-effort): como máximo `MAX_BROADCASTS_PER_DAY` (5) envíos automáticos —alertas, briefing diario y resumen semanal— en 24 h, aunque falle la lógica de alertas. Cada envío cuenta 1 aunque llegue a varios suscriptores; los intentos que no llegan a nadie no consumen cupo. Si se alcanza, el bot deja de enviar y avisa una sola vez al admin: un bug futuro cuesta 5 mensajes, no 60. Límites: la reserva es atómica dentro del proceso del bot (no entre procesos distintos) y, si la base de datos falla, se permite el envío para no dejar el bot mudo.
 - **Fuentes caídas a la vista**: el briefing diario y el resumen semanal señalan las fuentes que llevan `STALE_ALERT_DAYS` (3) días o más sin datos nuevos.
 - **Canary semanal** (`.github/workflows/source_canary.yml`): cada lunes ejecuta las fuentes contra las webs reales (`python -m src.canary`) con las mismas reglas de validación que el bot (p. ej. mínimo de modelos por ranking). Abre un issue si alguna fuente obligatoria falla o si el propio canary no puede ejecutarse, y lo cierra cuando todo vuelve a funcionar. Excepciones: una semana sin repos de IA en GitHub es válida, y Hugging Face es complementaria (se informa, pero no abre issue). Los tests unitarios usan capturas guardadas y no detectan cambios de formato de las webs.
@@ -82,9 +84,9 @@ src/
 - **Configuración en un solo sitio**: `src/config.py` es la única fuente de verdad de variables de entorno, valores por defecto, versión (`APP_VERSION`, igual que `pyproject.toml`), URLs y nombres de las fuentes. `render.yaml` solo declara secretos y el `Dockerfile` solo lo propio de la imagen (`SKIP_CHROMIUM_INSTALL`, `PORT`). `tests/test_config_consistency.py` falla si vuelve a aparecer una copia, o si `.env.example` documenta un default distinto del real.
 - Con `TAVILY_API_KEY`, las preguntas abiertas consultan la web bajo demanda, aportan hasta tres textos extraídos de página cuando el proveedor los devuelve (si no, fragmentos) como evidencia no confiable y enlazan solo citas `[S1]`…`[S5]` que devuelve el buscador; una consulta idéntica se cachea cinco minutos. Configura `LIVE_SEARCH_DAILY_LIMIT`; sin clave, con cuota agotada o si falla el proveedor, el bot lo indica y limita la respuesta a los datos disponibles. La pregunta se envía al proveedor de búsqueda y al proveedor LLM configurado: no envíes información sensible. Ver resultados no equivale a verificar la fuente primaria.
 - El chat conserva hasta 20 mensajes por conversación y los limpia tras 7 días. `/olvidar` borra el historial del chat. Las respuestas se fundamentan en el snapshot disponible; si un dato no está ahí, el bot debe indicarlo en vez de inventarlo.
-- Para desplegar varias réplicas web y un solo bot/worker: configura `APP_MODE=bot` en el worker y sirve el dashboard con `gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 src.keepalive:flask_app`. Configura Turso para compartir snapshots, historial y límites LLM/usuario entre procesos. La API tiene rate limit básico por proceso; para varias réplicas, añade límites globales en CDN/API gateway. Conserva una sola instancia bot que haga polling.
-- El modo por defecto `APP_MODE=all` mantiene el despliegue antiguo de una instancia. `APP_MODE=web` queda disponible para pruebas locales; para producción, usa Gunicorn.
-- `openrouter/free` enruta a un modelo gratuito disponible en el momento de la llamada; Gemini, Groq y los fallbacks son configurables con `GEMINI_MODELS`, `GROQ_MODELS` y `OPENROUTER_FREE_MODELS`. La cuota gratuita, disponibilidad, modelos concretos y condiciones dependen de cada proveedor.
+- En la topología gratuita usa una sola instancia de bot en Render con `PUBLIC_URL` (o `RENDER_EXTERNAL_URL`) para webhook. GitHub Actions es el único scheduler de scraping y reporte; no ejecutes otro worker con el mismo token. Turso es obligatorio para compartir snapshots, historial, suscriptores y límites entre Actions y Render.
+- `APP_MODE=all` combina web y bot; `APP_MODE=bot` permite un worker webhook y `APP_MODE=web` sirve solo el dashboard/API. Sin `PUBLIC_URL`, el bot local conserva long polling. Para varias réplicas web, configura Turso y límites globales en CDN/API gateway.
+- El workflow de Actions y el modo webhook usan solo `GEMINI_API_KEY` para generar texto; no activan Groq/OpenRouter como fallbacks LLM. En desarrollo local el chat puede configurar la cascada con `GEMINI_MODELS`, `GROQ_MODELS` y `OPENROUTER_FREE_MODELS`. La cuota, disponibilidad, modelos y condiciones dependen de cada proveedor.
 
 ### Si recibes «🧯 Fusible de envíos activado»
 
@@ -92,7 +94,7 @@ El bot ha agotado el cupo compartido de alertas, briefing diario y resumen seman
 
 Antes de subir `MAX_BROADCASTS_PER_DAY`:
 
-1. En Render → servicio → **Logs**, busca `Repo viral detectado`, `📣` y `Fusible de envíos` durante las últimas 24 h. Comprueba también el workflow **AI Rankings Backup & Failover** si asumió los envíos.
+1. En Render → servicio → **Logs**, busca `Repo viral detectado`, `📣` y `Fusible de envíos` durante las últimas 24 h. Comprueba también el workflow **Hourly Rankings & Daily Report** si asumió los envíos.
 2. Revisa que `ALERT_COOLDOWN_HOURS` no esté a `0` y que solo haya una instancia del bot. Cinco envíos pueden ser legítimos con varios repos virales distintos, pero no deberían ser repeticiones horarias del mismo repo.
 3. Si inspeccionas la BD, `app_state.send_guard_log` contiene las reservas recientes (`at`, `kind`: `alert`, `briefing`, `weekly`), `last_broadcast_at` el cooldown general y `repo_alerts_sent_at` el cooldown por repo. No publiques tokens ni credenciales al compartir registros.
 
@@ -106,7 +108,7 @@ pip install -r requirements-dev.txt
 python -m playwright install --with-deps chromium
 
 # 2. Configuración
-cp .env.example .env   # rellena TELEGRAM_TOKEN, GEMINI_API_KEY, CHAT_ID, ADMIN_USER_ID y opcionalmente TAVILY_API_KEY
+cp .env.example .env   # rellena TELEGRAM_TOKEN, GEMINI_API_KEY, CHAT_ID, ADMIN_USER_ID; deja PUBLIC_URL vacío para polling local
 
 # 3. Lint y tests
 ruff check .
@@ -143,9 +145,9 @@ La integración ya está implementada en el código y usa la API HTTP de libSQL,
 2. Copia la URL de la base (normalmente con esquema `libsql://`) y guarda URL y token como secretos en Render → servicio → **Environment**:
    - `TURSO_DATABASE_URL` = URL de la base
    - `TURSO_AUTH_TOKEN` = token generado (secreto; no lo compartas ni lo pongas en el repositorio)
-3. Guarda los cambios y despliega el código que contiene esta integración. Tras el reinicio, `/status` debe indicar que la prueba remota de lectura/escritura funcionó; “configurado” por sí solo no confirma persistencia operativa. Si falla, el bot mantiene SQLite local como fallback y lo indicará.
+3. Guarda los cambios y despliega el código que contiene esta integración. El workflow de Actions comprueba lectura y escritura antes de ejecutar; en Render revisa `/status` y los logs (`/health` solo indica disponibilidad). “Configurado” por sí solo no confirma persistencia operativa.
 
-La integración crea el esquema al arrancar y replica las nuevas escrituras. No importa automáticamente todo el histórico SQLite preexistente a Turso; conserva una copia antes de cambiar o eliminar el servicio local. Comprueba el estado después del despliegue.
+La integración crea el esquema al arrancar y replica las nuevas escrituras. En la topología Actions + webhook, Turso es obligatorio y autoritativo: SQLite local y el JSON de la rama `data` son solo fallbacks/secundarios. No importa automáticamente todo el histórico SQLite preexistente; conserva una copia antes de cambiar o eliminar el servicio local.
 
 ## 🌐 Endpoints Públicos (Dashboard & Open Data)
 
@@ -163,21 +165,19 @@ La integración crea el esquema al arrancar y replica las nuevas escrituras. No 
 
 ## 💸 Publicación con tiers gratuitos (sujetos a límites y cambios)
 
-1. **Persistencia remota → [Turso](https://turso.tech) u otra base compatible**:
-   - Revisa los planes actuales y configura `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`. Es necesario para compartir datos entre réplicas; conserva respaldos.
-2. **Failover de IA → Gemini, Groq y OpenRouter**:
-   - Configura las claves de los proveedores que decidas usar. La cascada intenta alternativas, pero no puede asegurar disponibilidad ni evitar que todos los free tiers se agoten.
+1. **Persistencia compartida → [Turso](https://turso.tech)**:
+   - Configura `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` en Actions y Render. Es obligatorio para compartir snapshots, suscriptores, historial, caché y límites entre los procesos; conserva respaldos.
+2. **LLM → Google Gemini en Actions**:
+   - Configura `GEMINI_API_KEY`. El workflow no pasa claves de Groq ni OpenRouter; el chat local conserva los fallbacks opcionales si los configuras.
 3. **Difusión eficiente → Canal Público de Telegram**:
    - Crea un canal, añade el bot como administrador y define `PUBLIC_CHANNEL_ID`. Una publicación evita enviar un mensaje individual a cada lector del canal; las alertas personalizadas sí tienen coste de envío por chat y límites de Telegram.
-4. **Activar Modo Inline y Mini App en `@BotFather`**:
+4. **Activar Modo Inline, Mini App y webhook en `@BotFather`**:
    - Envía `/setinline` a `@BotFather` para habilitar `@TuBot <modelo>` en cualquier grupo.
-   - Define `PUBLIC_URL=https://tu-dominio-https` para que aparezca automáticamente el botón **📱 Abrir Dashboard Interactivo** dentro de Telegram.
-5. **Hosting**:
-   - El workflow `.github/workflows/daily_scrape.yml` es un **respaldo best-effort, no horario**: aunque su cron pide una ejecución cada hora, GitHub no garantiza los horarios de `schedule` (documenta que pueden retrasarse o descartarse cuando hay mucha carga). En este repo se ha **observado 1 ejecución al día** en diciembre de 2026 (de 2 a 5 al día en noviembre); GitHub no documenta un límite concreto, así que la cifra puede variar. Sirve para no perder el día si el bot cae, no para tener datos al minuto.
-   - **Qué mantiene despierto Render Free**: Render duerme un servicio gratuito tras 15 min sin tráfico entrante. El propio bot se hace un *self-ping* cada 5 min a su URL pública (`PUBLIC_URL`, o `RENDER_EXTERNAL_URL`, que Render define solo). Esa petición entra por el proxy de Render, cuenta como tráfico y evita que se duerma.
-   - `.github/workflows/keep_alive.yml` es solo un **respaldo** (se han observado 1–2 ejecuciones al día, no cada 14 min): si el servicio llegara a dormirse, el self-ping ya no puede despertarlo, y este workflow puede despertarlo; por lo observado, tardaría en torno a un día, pero GitHub no garantiza el horario y podría retrasarse o no ejecutarse. Para que despierte en minutos, añade un ping externo como [cron-job.org](https://cron-job.org) (ver [DEPLOY_24_7_GRATIS.md](DEPLOY_24_7_GRATIS.md)).
-   - **Horas gratuitas**: Render da 750 h al mes por workspace, y un servicio despierto 24/7 consume como mucho 744 h (mes de 31 días). Cabe **un solo** servicio gratuito siempre despierto; las horas solo se consumen mientras un servicio está en marcha, pero si tienes dos despiertos 24/7 en el mismo workspace se agotan y Render suspende todos los servicios gratuitos hasta el mes siguiente.
-   - Elige un proveedor Docker según sus condiciones, recursos y políticas actuales. Para crecer, separa un único worker Telegram y las réplicas web; configura Turso y un CDN/API gateway.
+   - Define `PUBLIC_URL=https://tu-dominio-https` o usa `RENDER_EXTERNAL_URL` de Render. El bot registra `/telegram-webhook` con `WEBHOOK_SECRET` y muestra el botón **📱 Abrir Dashboard Interactivo**.
+5. **Hosting gratuito sin keep-alive**:
+   - `.github/workflows/daily_scrape.yml` pide scraping cada hora y entrega el reporte diario cuando toca. GitHub `schedule` es *best-effort* y puede retrasarse bajo carga; no garantiza una hora exacta.
+   - Render Free atiende Telegram por webhook y puede dormir entre mensajes. No hay self-ping, `keep_alive.yml`, `BOT_URL` ni cron-job.org que consuman horas manteniendo el servicio despierto.
+   - Revisa los planes y límites actuales de Render, Turso y Google AI Studio; ningún tier gratuito garantiza uptime o coste cero permanente. Suspende los servicios gratuitos que no uses y sigue la guía [DEPLOY_24_7_GRATIS.md](DEPLOY_24_7_GRATIS.md).
 
 ## 📄 License
 

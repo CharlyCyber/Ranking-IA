@@ -77,6 +77,17 @@ OLD_V3 = {
 }
 
 
+async def test_telemetria_compartida_con_webhook(tmp_path, monkeypatch):
+    fetch_results = {"arena": {"status": "ok", "models": _models()}}
+    updater, _ = _make_updater(tmp_path, monkeypatch, fetch_results, old_snapshot=OLD_V3)
+
+    result = await updater.check_and_update()
+
+    assert result["success"] is True
+    assert updater.db.get_state("runtime:last_update_check")
+    assert updater.db.get_state("runtime:last_update_message") == result["message"]
+
+
 async def test_safety_net_conserva_datos_previos_si_scrape_falla(tmp_path, monkeypatch):
     """Un fetch fallido NO sobrescribe los datos buenos: se conservan como stale."""
     fetch_results = {
@@ -255,7 +266,7 @@ async def test_lock_impide_ejecuciones_concurrentes(tmp_path, monkeypatch):
 
 
 async def test_skip_telegram_broadcast_en_modo_respaldo(tmp_path, monkeypatch):
-    """Cuando el bot 24/7 ya está vivo, el backup horario persiste datos sin duplicar mensajes."""
+    """El modo silencioso de Actions persiste cambios sin duplicar mensajes."""
     monkeypatch.setattr("src.config.SKIP_TELEGRAM_BROADCAST", True)
     fetch_results = {"arena": {"status": "ok", "models": _models(swap_top=True)}}
     updater, bot = _make_updater(tmp_path, monkeypatch, fetch_results, old_snapshot=OLD_V3)

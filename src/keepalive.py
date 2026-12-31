@@ -1,23 +1,22 @@
-"""Servidor HTTP (Dashboard + API pública + healthcheck 24/7) — aislado del core del bot.
+"""Servidor HTTP para Dashboard, API pública, healthcheck y webhook de Telegram.
 
-- Arranca en <100 ms antes que cualquier descarga de navegador para que Render / HF Spaces /
-  Koyeb detecten el puerto abierto al instante sin timeouts de arranque.
-- ``/health`` devuelve telemetría real del scheduler horario (``last_update_check``,
-  ``bot_polling_active``, ``update_interval_minutes``) para monitores como cron-job.org.
+El puerto se abre antes de preparar Playwright para que el hosting detecte el
+servicio rápidamente. No hay auto-ping: en Render Free el webhook permite que el
+proceso duerma entre actualizaciones sin consumir horas gratuitas.
 """
 
 import logging
 import time
 from datetime import datetime, timezone
 
-import httpx
-from flask import Flask, redirect, request
+from flask import Flask, current_app, jsonify, redirect, request
 from werkzeug.serving import make_server
 
-from src.config import APP_MODE, APP_VERSION, HTTP_PORT, PUBLIC_URL, SKIP_CHROMIUM_INSTALL, UPDATE_INTERVAL_MINUTES
+from src.config import APP_MODE, APP_VERSION, HTTP_PORT, SKIP_CHROMIUM_INSTALL, UPDATE_INTERVAL_MINUTES, WEBHOOK_MODE
 from src.db import utc_now_iso
 from src.web import db as web_db
 from src.web import web
+from src.webhook import MAX_BODY_BYTES, WEBHOOK_BRIDGE_KEY, WEBHOOK_PATH
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +26,7 @@ _WORKER_STATUS_CACHE: dict[str, object] = {"checked_at": 0.0, "active": False, "
 RUNTIME_STATE: dict[str, object] = {
     "started_at": utc_now_iso(),
     "bot_polling_active": False,
+    "webhook_active": False,
     "chromium_ready": SKIP_CHROMIUM_INSTALL,
     "last_heartbeat": None,
     "last_update_check": None,
@@ -37,7 +37,7 @@ RUNTIME_STATE: dict[str, object] = {
 
 
 def _shared_worker_status() -> tuple[bool, str | None]:
-    """Lee el heartbeat compartido por Turso para la topología web+worker separada."""
+    """Lee el heartbeat compartido por Turso para compatibilidad con un worker separado."""
     if APP_MODE != "web" or not web_db._turso_endpoint:
         return False, None
     now = time.monotonic()
@@ -73,7 +73,8 @@ def create_flask_app() -> Flask:
         if not worker_active:
             worker_active, shared_heartbeat = _shared_worker_status()
             worker_heartbeat = shared_heartbeat or worker_heartbeat
-        return {
+        webhook_active = bool(current_app.config.get(WEBHOOK_BRIDGE_KEY))
+        payload = {
             "status": "ok",
             "message": "Ranking AI Agent is Alive!",
             "version": APP_VERSION,
@@ -81,7 +82,10 @@ def create_flask_app() -> Flask:
             "uptime_check": True,
             "update_interval_minutes": UPDATE_INTERVAL_MINUTES,
             "started_at": RUNTIME_STATE["started_at"],
+            # Se conservan las claves antiguas para no romper monitores existentes.
             "bot_polling_active": worker_active,
+            "webhook_active": webhook_active,
+            "bot_active": worker_active or webhook_active,
             "chromium_ready": RUNTIME_STATE["chromium_ready"],
             "last_heartbeat": worker_heartbeat,
             "last_update_check": RUNTIME_STATE["last_update_check"],
@@ -89,6 +93,27 @@ def create_flask_app() -> Flask:
             "last_change": RUNTIME_STATE["last_change"],
             "last_broadcast_count": RUNTIME_STATE["last_broadcast_count"],
         }
+        # En modo webhook, un healthcheck no debe anunciar disponibilidad antes de
+        # registrar el webhook. En local/polling se mantiene el comportamiento anterior.
+        if WEBHOOK_MODE and APP_MODE != "web" and not webhook_active:
+            return jsonify(payload), 503
+        return jsonify(payload)
+
+    @app.route(WEBHOOK_PATH, methods=["POST"])
+    def telegram_webhook():
+        """Recibe updates de Telegram y los entrega al bucle asyncio del bot."""
+        length = request.content_length
+        if length is not None and (length < 0 or length > MAX_BODY_BYTES):
+            return "", 413, {"Content-Type": "text/plain; charset=utf-8"}
+        bridge = current_app.config.get(WEBHOOK_BRIDGE_KEY)
+        if bridge is None:
+            # 503 hace que Telegram reintente durante el arranque o un reinicio.
+            return "", 503, {"Content-Type": "text/plain; charset=utf-8"}
+        body = request.get_data(cache=False)
+        if len(body) > MAX_BODY_BYTES:
+            return "", 413, {"Content-Type": "text/plain; charset=utf-8"}
+        status = bridge.handle(request.headers, body)
+        return "", status, {"Content-Type": "text/plain; charset=utf-8"}
 
     @app.route("/")
     def index():
@@ -108,19 +133,3 @@ def run_flask() -> None:
     server = make_server("0.0.0.0", port, flask_app, threaded=True)
     logger.info("🌐 Servidor HTTP escuchando en 0.0.0.0:%d", port)
     server.serve_forever()
-
-
-async def self_ping(context) -> None:
-    """Job cada 5 min: usa la URL pública externa si existe (evita sleep en PaaS con proxy)."""
-    port = resolve_http_port()
-    base = PUBLIC_URL if PUBLIC_URL.startswith("http") else f"http://127.0.0.1:{port}"
-    url = f"{base.rstrip('/')}/health"
-    try:
-        async with httpx.AsyncClient(follow_redirects=True) as client:
-            resp = await client.get(url, timeout=12)
-            if resp.status_code == 200:
-                logger.info("🏓 Health ping OK (%s)", url)
-            else:
-                logger.warning("⚠️ Health ping respondió con status %s (%s)", resp.status_code, url)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("⚠️ Health ping falló (%s): %s", url, exc)
