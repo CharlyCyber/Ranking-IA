@@ -1,27 +1,26 @@
-# PolyForm Noncommercial License 1.0.0
+# License for Ranking-IA
 
 Copyright (c) 2026 Charli Rodríguez
 
 Required Notice: Copyright (c) 2026 Charli Rodríguez.
 
-## Scope of this repository's license
+## Scope and transition
 
-This license applies to original Ranking-IA software and source code authored by Charli Rodríguez in the current release. Earlier copies already obtained under the former MIT license remain subject to that prior grant; see LICENSING-TRANSITION.md. The transition does not retroactively revoke rights in earlier copies.
+The original Ranking-IA software and source code authored by Charli Rodríguez in the current release are licensed under PolyForm Noncommercial License 1.0.0 below. Commercial use of that original software requires a separate written license from the copyright holder.
 
-Commercial use of the original software covered by this license requires a separate written license from the copyright holder. This scope note does not modify the official license terms below. Third-party code, dependencies, assets, fonts, media, trademarks, and other materials identified as third-party or governed by their own notices or licenses are excluded and remain under their respective terms.
+Earlier copies obtained under the former MIT license remain subject to that prior grant; see [LICENSING-TRANSITION.md](LICENSING-TRANSITION.md) and [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY). This transition does not retroactively revoke rights already granted for earlier copies.
 
-Official license text:
-https://polyformproject.org/licenses/noncommercial/1.0.0
+Third-party code, dependencies, assets, fonts, media, trademarks, and other materials identified as third-party or governed by their own notices or licenses are excluded and remain under their respective terms.
 
 ---
 
 # PolyForm Noncommercial License 1.0.0
 
-https://polyformproject.org/licenses/noncommercial/1.0.0
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
 
 ## Acceptance
 
-In order to get any license under these terms, You must agree to them as both strict obligations and conditions to all Your Licenses.
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
 ## Copyright License
 
@@ -63,7 +62,7 @@ You may have "fair use" rights for the software under the law. These terms do no
 
 ## No Other Rights
 
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting any other licenses. These terms do not imply any other licenses.
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
 
 ## Patent Defense
 
@@ -83,8 +82,8 @@ The licensor is the individual or entity offering these terms, and the software 
 
 You refers to the individual or entity agreeing to these terms.
 
-Your company is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. Control means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
+Your company is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or under common control with that organization. Control means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
 
-Your licenses are all the licenses granted to you for the software under these terms.
+Your licenses are all the licenses granted to you for the software.
 
 Use means anything you do with the software requiring one of your licenses.
