@@ -8,6 +8,7 @@ Reglas (las comprueba ``tests/test_config_consistency.py``):
 """
 
 import os
+import secrets
 
 from dotenv import load_dotenv
 
@@ -72,15 +73,26 @@ ADMIN_USER_ID = (os.getenv("ADMIN_USER_ID") or "").strip() or None
 # Canal público opcional (ej. @RankingIA_ES) para difusión masiva en 1 sola llamada
 PUBLIC_CHANNEL_ID = (os.getenv("PUBLIC_CHANNEL_ID") or "").strip() or None
 
-# URL pública externa (activa ping externo real y Telegram Mini App)
-# En Hugging Face Spaces se puede inferir de SPACE_HOST si no se define PUBLIC_URL
+# URL pública externa. En producción activa el webhook de Telegram y el Mini App;
+# Render también la expone como RENDER_EXTERNAL_URL. En Hugging Face Spaces se
+# puede inferir de SPACE_HOST si no se define PUBLIC_URL.
 _space_host = (os.getenv("SPACE_HOST") or "").strip()
 _default_public = f"https://{_space_host}" if _space_host else ""
 PUBLIC_URL = (
     os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or _default_public
 ).strip().rstrip("/")
 
-# Persistencia gratuita en la nube vía HTTP API de Turso (libSQL)
+# Sin PUBLIC_URL (por ejemplo, ejecución local) se conserva long polling. Con una
+# URL pública, Telegram empuja las actualizaciones a /telegram-webhook y el
+# proceso no mantiene una conexión de polling que impida que Render Free duerma.
+WEBHOOK_MODE = bool(PUBLIC_URL)
+# Secreto que Telegram envía en la cabecera de cada petición. Si no se configura,
+# se genera al arrancar y se registra junto con el webhook; en Render conviene
+# definir WEBHOOK_SECRET para que sea estable entre reinicios.
+WEBHOOK_SECRET = (os.getenv("WEBHOOK_SECRET") or "").strip() or secrets.token_urlsafe(32)
+
+# Persistencia gratuita en la nube vía HTTP API de Turso (libSQL). El cron de
+# GitHub Actions y el webhook de Render deben usar exactamente la misma base.
 TURSO_DATABASE_URL = (os.getenv("TURSO_DATABASE_URL") or "").strip().rstrip("/")
 TURSO_AUTH_TOKEN = (os.getenv("TURSO_AUTH_TOKEN") or "").strip()
 
@@ -142,7 +154,8 @@ APP_MODE = (os.getenv("APP_MODE") or "all").strip().lower()
 if APP_MODE not in {"all", "bot", "web"}:
     APP_MODE = "all"
 
-# Modo respaldo silencioso (usado por GitHub Actions cuando el bot 24/7 ya está despierto)
+# Persistencia sin broadcasts intermedios; Actions lo usa para dejar el reporte
+# diario como único aviso programado. También está disponible para despliegues locales.
 SKIP_TELEGRAM_BROADCAST = _env_bool("SKIP_TELEGRAM_BROADCAST", default=False)
 
 # Desactivar Playwright en contenedores de 512 MB RAM (usa solo APIs + HTTP ligero)

@@ -3,7 +3,10 @@ services:
     name: ranking-ia-agent
     runtime: docker
     plan: free
+    numInstances: 1
     healthCheckPath: /health
+    # No hace falta mantener long polling abierto al cerrar el proceso.
+    maxShutdownDelaySeconds: 35
     # Solo secretos (sync: false). Los defaults de la app viven en src/config.py y
     # SKIP_CHROMIUM_INSTALL/PORT en el Dockerfile: no los repitas aquí. Para cambiar un
     # valor (p. ej. UPDATE_INTERVAL_MINUTES) en un despliegue concreto, añádelo en el panel de Render.
@@ -13,6 +16,8 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: CHAT_ID
+        sync: false
+      - key: PUBLIC_CHANNEL_ID
         sync: false
       - key: ADMIN_USER_ID
         sync: false
@@ -25,4 +30,10 @@ services:
       - key: TURSO_DATABASE_URL
         sync: false
       - key: TURSO_AUTH_TOKEN
+        sync: false
+      # Render también expone RENDER_EXTERNAL_URL; PUBLIC_URL permite usar un dominio propio.
+      - key: PUBLIC_URL
+        sync: false
+      # Secreto estable para validar las peticiones de Telegram al webhook.
+      - key: WEBHOOK_SECRET
         sync: false

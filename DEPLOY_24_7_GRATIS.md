@@ -1,91 +1,115 @@
-# Guía de despliegue: opciones gratuitas y límites operativos
+# Despliegue gratuito: GitHub Actions + Render Free + Turso
 
-Esta guía explica cómo desplegar **Ranking AI Agent** usando opciones que pueden incluir tiers gratuitos. El worker intenta revisar rankings cada hora (`UPDATE_INTERVAL_MINUTES=60`) y envía como máximo 1 aviso al día (`ALERT_COOLDOWN_HOURS=24`; solo los repos virales avisan al instante), pero la frescura efectiva depende de cada fuente, límites de API y hosting. Los servicios gratuitos pueden dormir, limitar o cambiar sus condiciones; no se garantiza uptime ni coste cero permanente.
+Esta guía describe la topología sin *keep-alive*: **GitHub Actions** programa el
+scraping y el reporte diario, **Render Free** atiende Telegram por webhook y
+**Turso** comparte el estado entre ambos procesos. No se usan self-pings,
+`keep_alive.yml`, `BOT_URL` ni cron-job.org.
 
----
+> **Durante la migración:** suspende `ranking-ia-agent` en Render
+> (**Settings → Suspend service**) y no lo reactives hasta haber configurado y
+> probado el webhook y Turso.
 
-## 🧠 Disponibilidad, límites y failover (sin garantías de uptime gratuito)
+## 1. Arquitectura
 
-1. **Los cron jobs no son un servicio de uptime**: GitHub Actions y servicios externos pueden retrasarse, suspenderse o cambiar sus límites. Usa el ping solo como best-effort; no es una garantía de que el hosting permanezca despierto.
-2. **El arranque bloqueaba el puerto web**: antes el código descargaba Chromium (~180 MB) **antes** de abrir el puerto HTTP, provocando timeouts de 2 minutos al despertar.
-   - **Solucionado**: ahora el servidor HTTP arranca en **<100 ms** en primer lugar y el `Dockerfile` trae Chromium **ya preinstalado** (`SKIP_CHROMIUM_INSTALL=1`).
-3. **Failover best-effort (no horario)**: el workflow `.github/workflows/daily_scrape.yml` revisa el estado y actúa como respaldo si el bot cae. Su cron pide una ejecución cada hora, pero GitHub no garantiza los horarios programados (pueden retrasarse o descartarse con mucha carga) y en este repo se ha **observado 1 ejecución al día** (diciembre de 2026); la causa exacta no está documentada. Lo que mantiene despierto Render Free es el *self-ping* del propio bot (cada 5 min a su URL pública, `RENDER_EXTERNAL_URL`); `keep_alive.yml` (cada 14 min en teoría, 1–2 ejecuciones al día observadas) es solo un respaldo por si llegara a dormirse. El comportamiento depende de que GitHub Actions, la base de datos y las credenciales estén disponibles; verifica logs y alertas después del despliegue.
+```text
+GitHub Actions (cron horario)
+  ├─ scraping de rankings y tendencias
+  ├─ persistencia en Turso
+  └─ reporte diario /hoy cuando toca (09:00 UTC por defecto)
 
----
+Render Free (una instancia)
+  └─ Telegram → HTTPS /telegram-webhook → handlers del bot
+       /hoy, /menu, modo inline y chat conversacional
 
-## Opción de hosting: Hugging Face Spaces u otro proveedor compatible con Docker
+Turso (fuente autoritativa compartida)
+  snapshots, cambios, suscriptores, historial, caché, límites y fecha del reporte
+```
 
-Antes de desplegar, comprueba los recursos, límites de uso, política de suspensión y condiciones actuales del plan. Los planes y capacidades cambian; esta guía no presupone memoria, CPU ni uptime garantizados.
+El webhook no mantiene long polling. Render puede dormir el servicio entre
+mensajes; Telegram conserva las actualizaciones pendientes y reintenta durante
+el arranque. El despertar y el tiempo de respuesta dependen de Render y de la
+red, por lo que no se garantiza uptime ni una latencia concreta con un plan
+gratuito. GitHub `schedule` también es *best-effort*: puede retrasarse bajo carga.
 
-### Pasos generales:
-1. Crea una cuenta en [huggingface.co](https://huggingface.co), revisa las condiciones vigentes y pulsa **New Space**:
-   - **Space name**: `ranking-ia` (o el que prefieras)
-   - **SDK**: selecciona **Docker** → elige plantilla **Blank**
-   - **Hardware**: elige un perfil compatible con los requisitos actuales del contenedor y el presupuesto del proyecto
-   - **Visibility**: **Public** (los Spaces privados no permiten ping externo sin token)
-2. En la pestaña **Settings → Variables and secrets** del Space:
-   - Añade como **Secrets**:
-     - `TELEGRAM_TOKEN` = *(tu token de BotFather)*
-     - `GEMINI_API_KEY` = *(tu clave de Google AI Studio, según las condiciones vigentes)*
-     - `CHAT_ID` = *(tu ID numérico de Telegram)*
-     - *(Opcional)* `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `TAVILY_API_KEY`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`
-   - `TAVILY_API_KEY` habilita búsqueda web para preguntas abiertas; consulta la cuota y condiciones actuales antes de habilitarla públicamente.
-   - Añade como **Variables**:
-     - `UPDATE_INTERVAL_MINUTES` = `60`
-     - `ALERT_COOLDOWN_HOURS` = `24` *(máximo 1 aviso al día para eventos normales; los repos virales avisan al instante; 0 = instantáneo, no recomendado)*
-3. Sube o sincroniza tu repo de GitHub con el Space:
-   - Añade en la parte superior del `README.md` del Space este encabezado YAML (o súbelo con `git push`):
-     ```yaml
-     ---
-     title: Ranking IA Monitor
-     emoji: 🏆
-     colorFrom: blue
-     colorTo: cyan
-     sdk: docker
-     app_port: 7860
-     ---
-     ```
-   - El `Dockerfile` de este repositorio ya escucha en `7860`, usa el usuario `uid=1000` exigido por Hugging Face y arranca en `<1 segundo`.
-4. Tu URL pública será:
-   `https://<tu-usuario>-ranking-ia.hf.space`
-   *(El Dashboard estará en `/dashboard` y la salud en `/health`).*
+## 2. Configura Turso primero
 
----
+1. Crea una base en Turso y genera un token con permisos de lectura/escritura.
+2. Guarda en los secretos de GitHub Actions y de Render:
+   - `TURSO_DATABASE_URL` (puede usar `libsql://`)
+   - `TURSO_AUTH_TOKEN`
+3. El workflow comprueba lectura y escritura antes de scraping y falla si Turso
+   no está configurado o no responde. No uses SQLite local como sustituto en ese
+   despliegue: los dos procesos necesitan la misma base.
+4. El esquema se crea automáticamente. Conserva una copia de seguridad antes de
+   migrar datos locales; este cambio no importa automáticamente todo el SQLite
+   histórico.
 
-## Ping externo opcional (best-effort): `cron-job.org`
+El JSON de la rama `data` se mantiene solo como respaldo secundario. Turso es la
+fuente autoritativa para snapshots, suscriptores, cambios, caché, límites LLM y
+`last_daily_report_date`. Si Turso está vacío, el primer seed elige el snapshot
+más reciente entre SQLite local y JSON; un snapshot remoto existente siempre
+tiene prioridad sobre las copias locales.
 
-Un monitor externo puede reducir periodos de inactividad en algunos planes, pero no garantiza uptime ni evita suspensiones establecidas por el proveedor. Comprueba sus límites y términos antes de configurarlo.
+## 3. Render Free
 
-1. Crea una cuenta gratuita en [console.cron-job.org](https://console.cron-job.org) (0€, sin tarjeta).
-2. Pulsa **Create Cronjob**:
-   - **Title**: `Keep Ranking IA Awake`
-   - **URL**: `https://<tu-dominio-en-hf-o-render>/health`
-   - **Execution schedule**: **Every 10 minutes** (`*/10 * * * *`)
-   - Activa **Save responses / Notify me when cronjob fails** (así te llega email si algún día cae).
-3. Guarda también esa misma URL en tu repositorio de GitHub (`Settings → Secrets and variables → Actions → New repository secret`):
-   - Nombre: `BOT_URL`
-   - Valor: `https://<tu-dominio-en-hf-o-render>`
+1. En Render crea un **Blueprint** desde `render.yaml` o un Web Service Docker con
+   el mismo repositorio. Plan **Free**, **1 instancia**, health check `/health`.
+2. Configura los secretos:
+   - `TELEGRAM_TOKEN`
+   - `GEMINI_API_KEY`
+   - `CHAT_ID` y, opcionalmente, `ADMIN_USER_ID`
+   - `PUBLIC_CHANNEL_ID` si quieres publicar en un canal
+   - `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`
+   - `WEBHOOK_SECRET` con un valor largo y aleatorio
+   - `PUBLIC_URL` solo si quieres un dominio propio; si no, Render proporciona
+     `RENDER_EXTERNAL_URL` y el código lo detecta automáticamente.
+3. No configures `BOT_URL`, `SELF_PING_INTERVAL` ni una tarea externa que llame a
+   `/health`. El archivo `.github/workflows/keep_alive.yml` ya no existe.
+4. Despliega y revisa los logs. El bot debe registrar
+   `https://<servicio>/telegram-webhook` con el secreto configurado. `/health`
+   devuelve `webhook_active: true` cuando el puente está listo.
+5. En `@BotFather`, comprueba `/setinline` para el modo inline y `/setwebhook` si
+   necesitas diagnosticar el registro manual. No ejecutes otra instancia con el
+   mismo token: Telegram solo admite un consumidor del webhook.
 
-Este ping solo comprueba que el endpoint responde en ese momento. No elimina los límites de suspensión del hosting ni garantiza que el bot o el worker estén ejecutándose.
+## 4. GitHub Actions
 
----
+En **Settings → Secrets and variables → Actions** configura los mismos secretos
+necesarios para el scraping y el envío:
 
-## 🔄 Opción #2: Si prefieres seguir en Render Free
+- `TELEGRAM_TOKEN`, `CHAT_ID`, `PUBLIC_CHANNEL_ID`
+- `GEMINI_API_KEY`
+- `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`
+- opcionales: `ARTIFICIAL_ANALYSIS_API_KEY`, `GITHUB_TOKEN`
 
-Este repositorio ya incluye `render.yaml` configurado para usar **Docker** en vez del entorno nativo de Python:
-1. En Render → **New + → Blueprint** (o en tu Web Service actual cambia Runtime a **Docker**).
-2. Al usar nuestro `Dockerfile`, Chromium ya viene instalado en la imagen y el puerto abre en **<100 ms** (se acabaron los cuelgues de 2 minutos al despertar).
-3. Rellena tus secretos (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`, `CHAT_ID`…). `UPDATE_INTERVAL_MINUTES=60` y `ALERT_COOLDOWN_HOURS=24` ya son los valores por defecto de `src/config.py`, así que solo hace falta añadirlos si quieres cambiarlos. El bot se mantiene despierto solo con su self-ping (Render define `RENDER_EXTERNAL_URL` automáticamente). Opcional: conecta **cron-job.org** cada 10 minutos a `https://tu-servicio.onrender.com/health` para que lo despierte en minutos si alguna vez se duerme.
-4. **Horas gratuitas**: Render da 750 h al mes por workspace y este servicio 24/7 consume hasta 744 h. Las horas solo se consumen mientras un servicio está en marcha, así que un segundo servicio gratuito que se duerma cuando no se usa cabe; dos servicios despiertos 24/7 en el mismo workspace agotarían las horas y Render los suspendería hasta el mes siguiente.
+`daily_scrape.yml` pide una ejecución cada hora. Las revisiones guardan los
+cambios sin broadcasts intermedios; `src.daily_report --if-due` genera y entrega
+el briefing una vez al día a partir de `DAILY_BRIEF_HOUR` (09:00 UTC por defecto).
+Puedes definir la variable de repositorio `DAILY_BRIEF_HOUR` para cambiar la hora.
+El control de fecha vive en Turso para evitar duplicados entre ejecuciones.
 
-> 💡 **Persistencia en despliegues efímeros**: configura una base de datos remota compatible con Turso/libSQL y añade `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`. Verifica el estado del servicio y conserva copias de seguridad; la persistencia depende de su disponibilidad y del plan.
+En este workflow las llamadas de LLM usan **Google Gemini** mediante
+`GEMINI_API_KEY`; no se pasan las claves de Groq ni OpenRouter. El modo webhook
+tampoco activa esos fallbacks para generar texto, aunque puede conservar Groq
+para transcribir audio. La cuota y los modelos disponibles dependen de Google AI
+Studio. El chat y `/hoy` conservan su caché y respuesta determinista si el
+proveedor no está disponible.
 
-## Separar la web del worker de Telegram
+## 5. Verificación antes de reactivar
 
-Para una topología con web y worker en servicios distintos:
+- Ejecuta `ruff check .` y `pytest -q`.
+- Haz un `workflow_dispatch` de **Hourly Rankings & Daily Report** **antes de
+  reactivar Render** y revisa que Turso, el scraping y el reporte terminen
+  correctamente. Así Actions puede inicializar una base vacía con el respaldo
+  más reciente antes de que el webhook haga lecturas.
+- Envía un `/hoy`, una consulta de chat y una consulta inline real a Telegram.
+- Comprueba que no hay ningún ping periódico y que Render puede dormir el servicio.
+- Suspende los otros servicios gratuitos que no uses para no consumir las horas del
+  workspace. Reactiva `ranking-ia-agent` solo después de estas comprobaciones.
 
-1. En el servicio de bot configura `APP_MODE=bot` y arranca `python -m src.main`.
-2. En el servicio web ejecuta `gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 src.keepalive:flask_app`.
-3. Configura Turso/libSQL con la misma URL y token en ambos servicios. El worker actualiza un heartbeat compartido; `/health` lo declara activo solo mientras llega dentro de la ventana de tolerancia.
-4. Mantén **un solo worker de polling** de Telegram. Añadir réplicas de bot sin coordinar el polling puede duplicar procesos y trabajos.
-5. El limitador de API es por proceso. Si escalas la web a varias réplicas, configura límites globales en el CDN/API gateway.
+## Desarrollo local
+
+Para usar long polling local, deja vacías `PUBLIC_URL`, `RENDER_EXTERNAL_URL` y
+`SPACE_HOST`; `APP_MODE=all` arranca bot y dashboard. `APP_MODE=web` sirve solo la
+web. En local Turso puede ser opcional, pero en la topología Actions + Render es
+obligatorio.

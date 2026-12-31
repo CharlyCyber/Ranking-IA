@@ -144,6 +144,7 @@ def test_render_yaml_only_declares_secrets():
         "ADMIN_USER_ID",
         "PUBLIC_URL",
         "PUBLIC_CHANNEL_ID",
+        "WEBHOOK_SECRET",
     }
     extra = sorted({key for _, key in keys} - allowed)
     assert extra == [], f"render.yaml declara variables que no son secretos: {extra}"

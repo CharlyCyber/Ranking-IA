@@ -1,22 +1,39 @@
-name: AI Rankings Backup & Failover (best-effort)
+name: Hourly Rankings & Daily Report
 
 on:
   schedule:
-    # Pide 1 ejecución por hora, pero GitHub no garantiza los horarios de schedule (pueden retrasarse
-    # o descartarse con mucha carga); en este repo se han observado ~1 al día (dic. 2026).
-    # Es un respaldo/failover best-effort, no una revisión horaria.
+    # GitHub programa esta ejecución cada hora; los horarios pueden retrasarse
+    # bajo carga, por eso el reporte usa la hora UTC y su estado persistido.
     - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: ranking-ia-hourly-scrape
+  cancel-in-progress: false
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
-  scrape-and-update:
+  scrape-and-report:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+      PUBLIC_CHANNEL_ID: ${{ secrets.PUBLIC_CHANNEL_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+      DAILY_BRIEF_HOUR: ${{ vars.DAILY_BRIEF_HOUR || '9' }}
+      # Las revisiones horarias guardan cambios; el reporte diario es el único
+      # broadcast programado para no multiplicar avisos mientras el bot duerme.
+      SKIP_TELEGRAM_BROADCAST: "1"
 
     steps:
       - name: Checkout repo
@@ -31,31 +48,29 @@ jobs:
           python-version: '3.12'
           cache: pip
 
-      - name: Check if 24/7 Bot is Awake (Smart Failover)
-        id: bot_check
-        env:
-          BOT_URL: ${{ secrets.BOT_URL }}
-        run: |
-          if [ -n "$BOT_URL" ] && HEALTH_JSON=$(curl --fail --silent --location --max-time 15 "${BOT_URL%/}/health"); then
-            if python3 -c 'import json, sys; d = json.loads(sys.argv[1]); sys.exit(0 if d.get("bot_polling_active") else 1)' "$HEALTH_JSON" 2>/dev/null; then
-              echo "✅ Bot 24/7 activo con polling en $BOT_URL: ejecutando respaldo silencioso (sin duplicar ni consumir cambios de Turso)."
-              echo "skip_broadcast=1" >> "$GITHUB_OUTPUT"
-            else
-              echo "⚠️ Servidor web activo en $BOT_URL pero bot_polling_active=false: GitHub Actions asumirá las alertas."
-              echo "skip_broadcast=0" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            echo "🛡️ Bot externo no alcanzado o BOT_URL vacía: GitHub Actions enviará alertas si hay cambios."
-            echo "skip_broadcast=0" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Restore latest snapshot from data branch as baseline
+      - name: Verify shared Turso state
         run: |
+          python - <<'PY'
+          from src.db import Database
+
+          health = Database().turso_health()
+          print("Turso health:", health)
+          if not all(health.values()):
+              raise SystemExit(
+                  "Turso es obligatorio para compartir snapshots, suscriptores, "
+                  "límites y el control del reporte entre Actions y Render"
+              )
+          PY
+
+      - name: Restore latest JSON backup as a local fallback baseline
+        run: |
+          # Turso es la fuente autoritativa. Este paso solo inicializa el fallback
+          # local si todavía no existe ningún snapshot remoto.
           git fetch origin +refs/heads/data:refs/remotes/origin/data || true
           if git show refs/remotes/origin/data:data/rankings.json > /tmp/data_rankings.json 2>/dev/null; then
             python3 -c '
@@ -70,33 +85,26 @@ jobs:
                   l_ts = str(local.get("generated_at") or "")
                   if r_ts >= l_ts:
                       shutil.copyfile("/tmp/data_rankings.json", "data/rankings.json")
-                      print(f"✅ Línea base restaurada desde rama data ({r_ts})")
+                      print(f"✅ Respaldo JSON restaurado ({r_ts}); Turso sigue siendo autoritativo")
                   else:
-                      print(f"ℹ️ Snapshot en main ({l_ts}) es más reciente que rama data ({r_ts})")
+                      print(f"ℹ️ Snapshot local ({l_ts}) es más reciente que el respaldo ({r_ts})")
               else:
-                  print("ℹ️ Snapshot en rama data es legado; se usará el de main como línea base.")
+                  print("ℹ️ Respaldo JSON legado; se conservará el snapshot local")
           except Exception as exc:
-              print(f"⚠️ No se pudo comparar snapshot de rama data: {exc}")
+              print(f"⚠️ No se pudo comparar el respaldo JSON: {exc}")
           '
           fi
 
-      - name: Run Scraper
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-          PUBLIC_CHANNEL_ID: ${{ secrets.PUBLIC_CHANNEL_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TURSO_DATABASE_URL: ${{ steps.bot_check.outputs.skip_broadcast == '0' && secrets.TURSO_DATABASE_URL || '' }}
-          TURSO_AUTH_TOKEN: ${{ steps.bot_check.outputs.skip_broadcast == '0' && secrets.TURSO_AUTH_TOKEN || '' }}
-          SKIP_TELEGRAM_BROADCAST: ${{ steps.bot_check.outputs.skip_broadcast }}
+      - name: Run hourly scraper
         run: python -m src.update_data
 
-      - name: Commit and push JSON snapshot to data branch
+      - name: Send daily report when due
+        run: python -m src.daily_report --if-due
+
+      - name: Commit JSON backup to data branch
         run: |
+          # Respaldo secundario; los suscriptores, cambios, caché, límites y el
+          # estado del reporte viven en Turso y no dependen de esta rama.
           git config --global user.name "RankingAI Bot"
           git config --global user.email "bot@rankingai.com"
           cp data/rankings.json /tmp/rankings.json
@@ -114,7 +122,7 @@ jobs:
           git rm -f --ignore-unmatch data/rankings.db || true
           git add -f data/rankings.json
           if git diff --cached --quiet; then
-            echo "Sin cambios en los datos."
+            echo "Sin cambios en el respaldo JSON."
           else
             git commit -m "🔄 Actualización horaria automática de rankings"
             git push origin HEAD:refs/heads/data || git push --force-with-lease origin HEAD:refs/heads/data

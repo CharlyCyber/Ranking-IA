@@ -15,7 +15,8 @@ from src.insights import compute_value_leaders, fmt_compact_number, render_elo_s
 
 web = Blueprint("web", __name__, template_folder="templates")
 db = Database()
-db.get_or_seed_latest_snapshot()
+# No sembrar Turso al importarse: Actions restaura primero el respaldo JSON.
+# _latest_snapshot() inicializa de forma perezosa en la primera lectura.
 
 _CACHE_TTL_SECONDS = 60.0
 _CACHE_MAX_ENTRIES = 128

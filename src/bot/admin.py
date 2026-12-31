@@ -24,6 +24,7 @@ from src.config import (
     PUBLIC_CHANNEL_ID,
     TAVILY_API_KEY,
     UPDATE_INTERVAL_MINUTES,
+    WEBHOOK_MODE,
 )
 from src.html_utils import (
     escape_html,
@@ -52,6 +53,14 @@ def _source_age_label(source: dict) -> str:
     return f"último éxito hace {age_minutes // 60} h {age_minutes % 60} min"
 
 
+async def _read_shared_state(key: str):
+    """Lee estado compartido si el adaptador de base de datos lo soporta."""
+    getter = getattr(common.db, "get_state", None)
+    if not callable(getter):
+        return None
+    return await asyncio.to_thread(getter, key)
+
+
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Chequeo de salud del sistema (sin quemar cuota de IA)."""
     snapshot = await common.load_snapshot()
@@ -71,14 +80,23 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     brain_ok, brain_msg = common.brain.check_health()
     brain_status = f"✅ {escape_html(brain_msg)}" if brain_ok else f"❌ {escape_html(brain_msg)}"
 
-    last_check = RUNTIME_STATE.get("last_update_check") or "Pendiente"
-    last_msg = RUNTIME_STATE.get("last_update_message") or "Aún no ejecutada en esta sesión"
-    recent_changes, prefs, is_sub, total_subs = await asyncio.gather(
+    (
+        recent_changes,
+        prefs,
+        is_sub,
+        total_subs,
+        shared_last_check,
+        shared_last_msg,
+    ) = await asyncio.gather(
         asyncio.to_thread(common.db.get_changes, 30),
         asyncio.to_thread(common.db.get_subscriber_prefs, update.effective_chat.id),
         asyncio.to_thread(common.db.is_subscriber, update.effective_chat.id),
         asyncio.to_thread(common.db.list_subscribers),
+        _read_shared_state("runtime:last_update_check"),
+        _read_shared_state("runtime:last_update_message"),
     )
+    last_check = shared_last_check or RUNTIME_STATE.get("last_update_check") or "Pendiente"
+    last_msg = shared_last_msg or RUNTIME_STATE.get("last_update_message") or "Aún no ejecutada en esta sesión"
     last_change_str = (
         f"{str(recent_changes[0].get('detected_at', ''))[:16].replace('T', ' ')} UTC"
         if recent_changes
@@ -93,6 +111,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         db_mode = "Turso configurado, pero no responde; SQLite local como fallback"
     else:
         db_mode = "SQLite local (Turso no configurado)"
+    review_schedule = "GitHub Actions (horario)" if WEBHOOK_MODE else f"cada {UPDATE_INTERVAL_MINUTES} min"
     channel_info = PUBLIC_CHANNEL_ID or "No configurado"
     if TAVILY_API_KEY:
         search_key = f"live_search:{datetime.now(timezone.utc).date().isoformat()}"
@@ -111,7 +130,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"<b>Última revisión:</b> {escape_html(str(last_check)[:19].replace('T', ' '))}\n"
         f"<b>Resultado:</b> {escape_html(str(last_msg)[:140])}\n"
         f"<b>Último cambio:</b> {escape_html(last_change_str)}\n"
-        f"<b>Revisión automática:</b> cada {UPDATE_INTERVAL_MINUTES} min\n"
+        f"<b>Revisión automática:</b> {escape_html(review_schedule)}\n"
         f"<b>Alertas:</b> {_alert_mode_label()}\n"
         f"<b>Base de datos:</b> {escape_html(db_mode)}\n"
         f"<b>Canal público:</b> {escape_html(channel_info)}\n"

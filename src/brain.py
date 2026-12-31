@@ -1,4 +1,4 @@
-"""Cerebro conversacional con failover multi-proveedor (Gemini → Groq → OpenRouter/free).
+"""Cerebro conversacional: Gemini en webhook y failover multi-proveedor en local.
 
 Mejoras clave v4:
 - Separación real entre ``system_instruction`` y datos/consulta del usuario (defensa anti-prompt-injection).
@@ -24,6 +24,7 @@ from src.config import (
     OPENROUTER_API_KEY,
     SOURCE_LABELS,
     URLS,
+    WEBHOOK_MODE,
 )
 from src.config import (
     GROQ_MODELS as CONFIG_GROQ_MODELS,
@@ -233,8 +234,11 @@ def budget_remaining() -> int:
 class RankingBrain:
     def __init__(self):
         self.client = None
-        self.groq_key = GROQ_API_KEY
-        self.openrouter_key = OPENROUTER_API_KEY
+        # En el despliegue webhook la política es Gemini solamente. Las claves
+        # heredadas pueden seguir presentes en Render, pero no se activan como
+        # proveedores; el polling local conserva el failover configurable.
+        self.groq_key = None if WEBHOOK_MODE else GROQ_API_KEY
+        self.openrouter_key = None if WEBHOOK_MODE else OPENROUTER_API_KEY
         self.last_provider_used: str | None = None
         self.last_error: str | None = None
 
@@ -249,7 +253,7 @@ class RankingBrain:
 
         if not self.has_any_provider:
             logger.warning(
-                "ADVERTENCIA: No hay claves de LLM configuradas (GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY)."
+                "ADVERTENCIA: No hay una clave LLM usable configurada (GEMINI_API_KEY; en webhook solo Gemini)."
             )
 
     @property
@@ -426,9 +430,9 @@ class RankingBrain:
         max_tokens: int | None = None,
         system_instruction: str | None = None,
     ) -> str | None:
-        """Itera en cascada: Gemini → Groq Free → OpenRouter Free."""
+        """Usa Gemini en webhook; en polling local hace Gemini → Groq → OpenRouter."""
         text = self._generate_gemini(prompt, system_instruction=system_instruction, max_tokens=max_tokens)
-        if text:
+        if text or WEBHOOK_MODE:
             return text
 
         text = self._generate_openai_compat(
@@ -475,7 +479,7 @@ class RankingBrain:
         """Verifica configuración y estado sin consumir cuota real en cada llamada."""
         providers = self.active_providers()
         if not providers:
-            return False, "Sin claves de IA configuradas (GEMINI / GROQ / OPENROUTER)."
+            return False, "Sin claves de IA configuradas (GEMINI en modo webhook; GEMINI/GROQ/OPENROUTER en local)."
         extra = f" · último uso: {self.last_provider_used}" if self.last_provider_used else ""
         return True, (
             f"Proveedores configurados: {', '.join(providers)} "

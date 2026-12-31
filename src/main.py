@@ -1,36 +1,33 @@
-"""Punto de entrada: Agente Telegram v4 + servidor Flask (Dashboard + API pública).
+"""Punto de entrada: bot de Telegram + Dashboard/API + webhook opcional.
 
-Este módulo solo arranca el proceso. La lógica del bot vive en ``src/bot/``:
-
-- ``common``     estado compartido (``db``, ``brain``, ``updater``) y envío de mensajes.
-- ``keyboards``  teclados inline.
-- ``commands``   comandos de usuario (/start, /menu, /alertas, /seguir, /buscar, /chart…).
-- ``admin``      /status, /testalerta y /forceupdate.
-- ``briefings``  /hoy (con caché), /semanal y su envío programado.
-- ``callbacks``  botones inline.
-- ``inline``     modo inline (@bot <modelo>).
-- ``chat``       chat libre, notas de voz y /olvidar.
-- ``jobs``       error handler, jobs programados y ``post_init``.
-
-Mejoras clave v4:
-- Seguridad: /forceupdate exclusivo del administrador + sanitización HTML estricta.
-- Audio: notas de voz y archivos de audio se transcriben (Groq Whisper → Gemini) y se responden como texto libre.
-- Eficiencia de cuota: /hoy cacheado por snapshot (1 llamada LLM sirve a miles de lectores).
-- UX a 0 tokens: menús interactivos con botones Inline, buscador /buscar, gráficas /chart
-  y preferencias de alertas por categoría (/alertas).
-- Crecimiento orgánico: Modo Inline (@bot <modelo>) para compartir rankings en cualquier grupo
-  a coste cero + soporte de Telegram Mini App y Canal Público.
+La lógica del bot vive en ``src/bot/``. En producción con ``PUBLIC_URL`` se usa
+webhook; sin URL pública se conserva long polling para desarrollo local. El
+scraping horario y el briefing diario son trabajo de GitHub Actions, no jobs que
+dependan de que el servicio de Render esté despierto.
 """
 
+import asyncio
 import logging
 import os
+import signal
 import threading
 
-from src.config import APP_MODE, DISABLE_PLAYWRIGHT, SKIP_CHROMIUM_INSTALL, TELEGRAM_TOKEN
-from src.keepalive import RUNTIME_STATE, run_flask
+from telegram import Update
 
-# Se configura antes de importar ``src.bot`` (que crea la BD y el cliente LLM al cargarse)
-# para no perder los logs de arranque.
+from src.config import (
+    APP_MODE,
+    DISABLE_PLAYWRIGHT,
+    PUBLIC_URL,
+    SKIP_CHROMIUM_INSTALL,
+    TELEGRAM_TOKEN,
+    WEBHOOK_MODE,
+    WEBHOOK_SECRET,
+)
+from src.keepalive import RUNTIME_STATE, flask_app, run_flask
+from src.webhook import WEBHOOK_BRIDGE_KEY, WEBHOOK_PATH, WebhookBridge
+
+# Se configura antes de importar ``src.bot`` (que crea la BD y el cliente LLM al
+# cargarse) para no perder los logs de arranque.
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
@@ -39,7 +36,7 @@ logger = logging.getLogger(__name__)
 
 
 def ensure_chromium() -> None:
-    """Instala Chromium en segundo plano si falta (sin bloquear el puerto HTTP al arrancar)."""
+    """Instala Chromium en segundo plano si falta (solo worker local/polling)."""
     if DISABLE_PLAYWRIGHT:
         RUNTIME_STATE["chromium_ready"] = False
         logger.info("⏭️ DISABLE_PLAYWRIGHT activo: se omite descarga/uso de Chromium.")
@@ -132,33 +129,107 @@ def build_application():
     return application
 
 
+async def _wait_or_stop(stop: asyncio.Event, seconds: float) -> None:
+    try:
+        await asyncio.wait_for(stop.wait(), timeout=seconds)
+    except asyncio.TimeoutError:
+        pass
+
+
+async def _run_webhook(app, http_app, base_url: str, secret: str) -> None:
+    """Ejecuta el bot recibiendo updates por webhook hasta SIGTERM/SIGINT.
+
+    El arranque y el registro del webhook reintentan ante fallos transitorios de
+    Telegram. Al apagar no se borra el webhook: Telegram puede mantener updates
+    pendientes mientras Render está dormido o reiniciando el servicio.
+    """
+    loop = asyncio.get_running_loop()
+    stop = asyncio.Event()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        try:
+            loop.add_signal_handler(sig, stop.set)
+        except (NotImplementedError, RuntimeError):
+            pass
+
+    initialized = started = False
+    try:
+        while not stop.is_set():
+            try:
+                await app.initialize()
+                initialized = True
+                break
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("No se pudo inicializar el bot (%s); reintento en 10 s", exc)
+                await _wait_or_stop(stop, 10)
+
+        if initialized:
+            if app.post_init:
+                await app.post_init(app)
+            await app.start()
+            started = True
+
+        while initialized and not stop.is_set():
+            try:
+                registered = await app.bot.set_webhook(
+                    url=base_url.rstrip("/") + WEBHOOK_PATH,
+                    secret_token=secret,
+                    allowed_updates=Update.ALL_TYPES,
+                    drop_pending_updates=False,
+                )
+                if not registered:
+                    raise RuntimeError("Telegram rechazó el registro del webhook")
+                break
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("No se pudo registrar el webhook (%s); reintento en 10 s", exc)
+                await _wait_or_stop(stop, 10)
+
+        if started and not stop.is_set():
+            http_app.config[WEBHOOK_BRIDGE_KEY] = WebhookBridge(app, secret, loop)
+            RUNTIME_STATE["webhook_active"] = True
+            logger.info("Webhook activo en %s%s", base_url.rstrip("/"), WEBHOOK_PATH)
+            await stop.wait()
+    finally:
+        http_app.config.pop(WEBHOOK_BRIDGE_KEY, None)
+        RUNTIME_STATE["webhook_active"] = False
+        if started:
+            await app.stop()
+        if initialized:
+            await app.shutdown()
+            if app.post_shutdown:
+                await app.post_shutdown(app)
+
+
 def main() -> None:
     os.makedirs("data", exist_ok=True)
 
-    # all conserva el modo combinado; bot permite separar worker y web en despliegues escalables.
-    flask_thread = None
-    if APP_MODE in {"all", "web"}:
-        flask_thread = threading.Thread(target=run_flask, name="FlaskKeepAlive", daemon=True)
-        flask_thread.start()
-        logger.info("🌐 Servidor HTTP iniciado inmediatamente para healthcheck/dashboard")
-
+    # El modo web explícito no necesita token ni Telegram. En los demás modos con
+    # webhook hay que abrir Flask aunque APP_MODE=bot, porque recibe las peticiones.
     if APP_MODE == "web":
-        logger.info("Modo web: para producción usa Gunicorn con src.keepalive:flask_app")
+        flask_thread = threading.Thread(target=run_flask, name="FlaskWeb", daemon=True)
+        flask_thread.start()
+        logger.info("🌐 Servidor web iniciado; modo web sin worker de Telegram")
         flask_thread.join()
         return
+
     if not TELEGRAM_TOKEN:
-        logger.error("❌ Falta TELEGRAM_TOKEN para el modo bot; el modo web puede ejecutarse sin bot.")
-        if flask_thread:
-            flask_thread.join()
-            return
-        raise SystemExit(1)
+        raise SystemExit("Falta TELEGRAM_TOKEN para el modo bot")
 
-    from telegram import Update
+    if APP_MODE == "all" or WEBHOOK_MODE:
+        threading.Thread(target=run_flask, name="FlaskWebhook", daemon=True).start()
+        logger.info("🌐 Servidor HTTP iniciado para Dashboard/API/webhook")
 
-    # Playwright solo se prepara en el worker que actualiza las fuentes.
-    threading.Thread(target=ensure_chromium, name="ChromiumSetup", daemon=True).start()
+    if not WEBHOOK_MODE:
+        # El scraping de producción lo hace Actions; este worker solo necesita
+        # Chromium si se ejecuta localmente con polling y actualizaciones propias.
+        threading.Thread(target=ensure_chromium, name="ChromiumSetup", daemon=True).start()
+
     application = build_application()
-    logger.info("🤖 Bot y Dashboard Web iniciados. Polling resiliente activado...")
+    if WEBHOOK_MODE:
+        logger.info("🤖 Bot en modo webhook (%s); no se inicia long polling", PUBLIC_URL)
+        asyncio.run(_run_webhook(application, flask_app, PUBLIC_URL, WEBHOOK_SECRET))
+        return
+
+    logger.info("🤖 Bot y Dashboard Web iniciados. Polling local activado...")
     application.run_polling(
         drop_pending_updates=True,
         poll_interval=1.0,

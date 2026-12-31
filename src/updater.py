@@ -1,11 +1,11 @@
 """Orquestador de actualizaciones: fetch → validate → persist → detect → notify.
 
-Reglas del safety net y mejoras v4.1 (24/7):
+Reglas del safety net y del worker:
 - Lock asíncrono global para impedir ejecuciones solapadas de Playwright (protege RAM).
 - Cada fuente se valida ANTES de persistir; si falla, se conservan los datos previos como ``stale``.
 - Deduplicación idempotente de cambios recientes (evita alertas duplicadas si conviven bot + backup).
-- Soporte ``SKIP_TELEGRAM_BROADCAST`` para respaldo silencioso desde GitHub Actions cuando el bot
-  24/7 ya está activo, con failover automático si el bot cae.
+- ``SKIP_TELEGRAM_BROADCAST`` permite que Actions guarde cambios sin broadcasts
+  intermedios; el reporte diario se entrega desde el workflow.
 - Digest diario (anti-spam): máximo 1 broadcast cada ``ALERT_COOLDOWN_HOURS`` (24 h por defecto).
   Los cambios del cooldown se guardan y aparecen en ``/hoy`` y en el briefing diario.
   Solo los repos virales (``VIRAL_MIN_STARS`` / ``VIRAL_ACCEL_STARS``) avisan al instante,
@@ -194,6 +194,14 @@ class DataUpdater:
             self.db.set_state("repo_alerts_sent_at", recent)
         except Exception as exc:  # noqa: BLE001
             logger.warning("No se pudo registrar el último broadcast: %s", exc)
+
+    async def _set_runtime_state(self, key: str, value) -> None:
+        """Mantiene telemetría local y la comparte con el webhook mediante Turso."""
+        RUNTIME_STATE[key] = value
+        try:
+            await asyncio.to_thread(self.db.set_state, f"runtime:{key}", value)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo persistir la telemetría %s: %s", key, exc)
 
     @staticmethod
     def _error_state_key(error_msg: str) -> str:
@@ -458,8 +466,8 @@ class DataUpdater:
                     result["message"] = "Sin cambios detectados"
                     logger.info("✅ Sin cambios significativos.")
 
-                RUNTIME_STATE["last_update_check"] = snap_iso
-                RUNTIME_STATE["last_update_message"] = result["message"]
+                await self._set_runtime_state("last_update_check", snap_iso)
+                await self._set_runtime_state("last_update_message", result["message"])
 
                 await asyncio.to_thread(self.db.cleanup_old_data)
                 return result
@@ -469,8 +477,8 @@ class DataUpdater:
                 logger.error(error_msg, exc_info=True)
                 result["message"] = error_msg
                 result["error"] = str(e)
-                RUNTIME_STATE["last_update_check"] = utc_now_iso()
-                RUNTIME_STATE["last_update_message"] = error_msg[:200]
+                await self._set_runtime_state("last_update_check", utc_now_iso())
+                await self._set_runtime_state("last_update_message", error_msg[:200])
                 if not cfg.SKIP_TELEGRAM_BROADCAST:
                     should_notify = await asyncio.to_thread(self._should_notify_error, error_msg)
                     if should_notify:

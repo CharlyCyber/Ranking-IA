@@ -305,22 +305,82 @@ class Database:
             stmts.extend((elo_sql, row) for row in elo_rows[:120])
             self._turso_batch(stmts)
 
-    def get_latest_snapshot(self) -> dict | None:
+    def _get_remote_latest_snapshot(self) -> tuple[dict | None, bool]:
+        """Devuelve ``(snapshot,reachable)``; una lista vacía es una base válida y vacía."""
         sql = "SELECT created_at, data FROM snapshots ORDER BY id DESC LIMIT 1"
         remote = self._turso_exec(sql)
-        if remote:
-            return {"created_at": remote[0][0], "data": strip_retired_sources(json.loads(remote[0][1]))}
+        if remote is None:
+            return None, False
+        if not remote:
+            return None, True
+        return {"created_at": remote[0][0], "data": strip_retired_sources(json.loads(remote[0][1]))}, True
+
+    def get_latest_snapshot(self) -> dict | None:
+        if self._turso_endpoint:
+            remote, reachable = self._get_remote_latest_snapshot()
+            if reachable:
+                return remote
+        # Sin Turso o ante un error de red se mantiene el fallback SQLite legacy.
+        return self._get_local_latest_snapshot()
+
+    def _get_local_latest_snapshot(self) -> dict | None:
+        """Lee SQLite directamente para el seed inicial, sin fallback en lecturas remotas."""
+        sql = "SELECT created_at, data FROM snapshots ORDER BY id DESC LIMIT 1"
         with self._connect() as conn:
             row = conn.execute(sql).fetchone()
-            if row:
-                return {"created_at": row[0], "data": strip_retired_sources(json.loads(row[1]))}
-        return None
+        if not row:
+            return None
+        return {"created_at": row[0], "data": strip_retired_sources(json.loads(row[1]))}
+
+    @staticmethod
+    def _snapshot_timestamp(snapshot: dict | None) -> str:
+        if not snapshot:
+            return ""
+        data = snapshot.get("data") or {}
+        return str(data.get("generated_at") or snapshot.get("created_at") or "")
+
+    def _store_snapshot(self, data: dict, created: str, *, write_local: bool, write_remote: bool = True) -> None:
+        """Persiste un snapshot de inicialización en los destinos solicitados."""
+        serialized = json.dumps(data, ensure_ascii=False)
+        sql = "INSERT INTO snapshots (created_at, data) VALUES (?, ?)"
+        elo_rows = self._extract_elo_rows(data, created)
+        elo_sql = "INSERT INTO elo_history (observed_at, source, category, model, value) VALUES (?, ?, ?, ?, ?)"
+        if write_local:
+            with self._connect() as conn:
+                conn.execute(sql, (created, serialized))
+                if elo_rows:
+                    conn.executemany(elo_sql, elo_rows)
+                conn.commit()
+        if self._turso_endpoint and write_remote:
+            stmts: list[tuple[str, tuple]] = [(sql, (created, serialized))]
+            stmts.extend((elo_sql, row) for row in elo_rows[:120])
+            self._turso_batch(stmts)
 
     def get_or_seed_latest_snapshot(self, json_path: str = os.path.join("data", "rankings.json")) -> dict | None:
-        """Devuelve el último snapshot; si está vacío o el rankings.json local es más reciente, sincroniza."""
-        snap = self.get_latest_snapshot()
+        """Devuelve el último snapshot e inicializa una base remota vacía.
+
+        Un snapshot remoto existente siempre tiene prioridad. Si Turso está vacío,
+        el primer seed compara SQLite local y JSON y conserva el más reciente. Ante
+        un error de red se conserva el fallback SQLite/JSON, sin escribir a Turso.
+        """
+        remote_snap = None
+        remote_reachable = False
+        if self._turso_endpoint:
+            remote_snap, remote_reachable = self._get_remote_latest_snapshot()
+            if remote_reachable and remote_snap is not None:
+                return remote_snap
+
+        local_snap = self._get_local_latest_snapshot()
         seed_data: dict | None = None
-        if json_path and os.path.exists(json_path) and (snap is None or self.db_path == DB_PATH):
+        # En una base vacía sí hay que considerar JSON aunque exista SQLite. Con
+        # error de red y SQLite disponible se conserva el fallback legacy sin
+        # intentar una escritura remota que ya sabemos que fallará.
+        should_read_json = json_path and os.path.exists(json_path) and (
+            (self._turso_endpoint and remote_reachable)
+            or local_snap is None
+            or (not self._turso_endpoint and self.db_path == DB_PATH)
+        )
+        if should_read_json:
             try:
                 with open(json_path, "r", encoding="utf-8") as f:
                     loaded = json.load(f)
@@ -329,27 +389,33 @@ class Database:
             except (OSError, json.JSONDecodeError) as exc:
                 logger.warning("No se pudo leer %s: %s", json_path, exc)
 
-        if seed_data is not None:
-            seed_ts = str(seed_data.get("generated_at") or "")
-            snap_ts = str(((snap or {}).get("data") or {}).get("generated_at") or (snap or {}).get("created_at") or "")
-            if snap is None or (seed_ts and seed_ts > snap_ts):
-                created = seed_ts or utc_now_iso()
-                serialized = json.dumps(seed_data, ensure_ascii=False)
-                sql = "INSERT INTO snapshots (created_at, data) VALUES (?, ?)"
-                elo_rows = self._extract_elo_rows(seed_data, created)
-                elo_sql = "INSERT INTO elo_history (observed_at, source, category, model, value) VALUES (?, ?, ?, ?, ?)"
-                with self._connect() as conn:
-                    conn.execute(sql, (created, serialized))
-                    if elo_rows:
-                        conn.executemany(elo_sql, elo_rows)
-                    conn.commit()
-                if self._turso_endpoint:
-                    stmts: list[tuple[str, tuple]] = [(sql, (created, serialized))]
-                    stmts.extend((elo_sql, row) for row in elo_rows[:120])
-                    self._turso_batch(stmts)
-                return {"created_at": created, "data": seed_data}
+        seed_ts = str(seed_data.get("generated_at") or "") if seed_data is not None else ""
+        json_candidate = (
+            {"created_at": seed_ts or utc_now_iso(), "data": seed_data}
+            if seed_data is not None
+            else None
+        )
+        chosen = local_snap
+        if json_candidate is not None and (
+            chosen is None
+            or (
+                seed_ts
+                and self._snapshot_timestamp(json_candidate) > self._snapshot_timestamp(chosen)
+            )
+        ):
+            chosen = json_candidate
+        if chosen is None:
+            return None
 
-        return snap
+        created = self._snapshot_timestamp(chosen) or chosen.get("created_at") or utc_now_iso()
+        if self._turso_endpoint and remote_reachable:
+            # Base remota vacía: si el ganador es JSON también se actualiza el
+            # SQLite local; si ganó SQLite, solo se copia esa fila a Turso.
+            self._store_snapshot(chosen["data"], created, write_local=chosen is json_candidate)
+        elif chosen is json_candidate:
+            # Sin Turso o con error de red: solo se sincroniza el fallback local.
+            self._store_snapshot(chosen["data"], created, write_local=True, write_remote=False)
+        return {"created_at": created, "data": chosen["data"]}
 
     def get_elo_series(
         self,
@@ -477,8 +543,9 @@ class Database:
         sql = "SELECT preferences FROM subscribers WHERE chat_id = ?"
         raw = None
         remote = self._turso_exec(sql, (cid,))
-        if remote:
-            raw = remote[0][0]
+        if remote is not None:
+            if remote:
+                raw = remote[0][0]
         else:
             with self._connect() as conn:
                 row = conn.execute(sql, (cid,)).fetchone()
@@ -626,8 +693,8 @@ class Database:
             return None
         sql = "SELECT content FROM briefing_cache WHERE cache_key = ?"
         remote = self._turso_exec(sql, (cache_key,))
-        if remote:
-            return str(remote[0][0])
+        if remote is not None:
+            return str(remote[0][0]) if remote else None
         with self._connect() as conn:
             row = conn.execute(sql, (cache_key,)).fetchone()
             return str(row[0]) if row else None
